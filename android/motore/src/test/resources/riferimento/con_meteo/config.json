@@ -229,11 +229,13 @@
     "Daffy and Porky/porky_daffy_ufo_tetto_verticale.jpg": [],
     "Daffy and Porky/porky_daffy_lavano_denti.jpg": [
       "alba",
-      "smart",
-      "nuvole"
+      "smart"
     ],
     "Daffy and Porky/chrome/daffy_leva_gomme_super_stretchy_hd.png": [
-      "lavoro"
+      "lavoro",
+      "mattino",
+      "pomeriggio",
+      "smart"
     ],
     "Daffy and Porky/chrome/tab dark.png": [],
     "Daffy and Porky/chrome/tab.png": [],
@@ -314,7 +316,8 @@
     ],
     "Daffy and Porky/porky_daffy_abbraccio_porta.jpg": [
       "svago",
-      "mattino"
+      "mattino",
+      "nuvole"
     ],
     "Daffy and Porky/daffy_astronauta_maxischermo_citta.png": [],
     "daffy_amaca_spiaggia_ukulele.jpg": [
@@ -338,8 +341,7 @@
     ],
     "duck_dodgers_porky_marvin.jpg": [
       "sera",
-      "notte",
-      "nuvole"
+      "notte"
     ],
     "daffy_cartello_duck_xing.jpg": [
       "jolly"
@@ -375,8 +377,7 @@
     ],
     "Looney tunes christmas/natale_personaggi_comignolo_neve.jpg": [
       "natale",
-      "notte",
-      "nuvole"
+      "notte"
     ],
     "Looney tunes christmas/daffy_ho_ho_ho_quackers.jpg": [
       "natale"
@@ -440,7 +441,8 @@
     "Looney tunes christmas/cartoline_natalizie_personaggi.jpg": [
       "natale",
       "crepuscolo",
-      "sera"
+      "sera",
+      "nuvole"
     ],
     "Looney tunes christmas/taz_babbo_natale_comignolo_luna.jpg": [
       "natale",
@@ -515,9 +517,10 @@
     ],
     "Looney Tunes Sports/daffy_bugs_golf_esplosivo_bunker.jpg": [
       "alba",
+      "mattina",
       "sport",
       "svago",
-      "weekend",
+      "nuvole",
       "crepuscolo"
     ],
     "Looney Tunes Sports/baseball_stadio_battitore_bugs_taz.jpg": [
@@ -579,9 +582,9 @@
     ],
     "cane_pastore_coyote_timbrano_neve.jpg": [
       "alba",
+      "crepuscolo",
       "lavoro",
-      "inverno",
-      "nuvole"
+      "inverno"
     ],
     "mosaico_personaggi_1.jpg": [
       "jolly"
@@ -610,7 +613,8 @@
       "smart",
       "weekend",
       "sanValentino",
-      "svago"
+      "svago",
+      "nuvole"
     ],
     "personaggi_cerchio_bugs_centro.jpg": [
       "jolly",
@@ -641,7 +645,8 @@
       "spettacolo"
     ],
     "sfondo_deserto_notturno_binario.jpg": [
-      "notte"
+      "notte",
+      "nuvole"
     ],
     "moon_binary_unruly_hare.png": [
       "notte"
@@ -1076,7 +1081,6 @@
       "primavera",
       "autunno",
       "nuvole",
-      "tramonto",
       "crepuscolo"
     ],
     "Bugs_Bunny_spiaggia.jpg": [
@@ -1165,7 +1169,8 @@
     "daffy_bugs_taz_doctor.jpg": [
       "lavoro",
       "smart",
-      "pomeriggio"
+      "pomeriggio",
+      "nuvole"
     ],
     "daffy_shoot_faces.jpg": [
       "jolly"
@@ -1255,6 +1260,12 @@
       "pomeriggio",
       "jolly"
     ],
+    "daffy_porky_pidgeons.png": [
+      "primavera",
+      "weekend",
+      "pranzo",
+      "mattino"
+    ],
     "daffy_porky_new_year.jpg": [
       "capodanno",
       "sera"
@@ -1320,6 +1331,11 @@
     "porky_valentine_flowers.jpg": [
       "sanValentino"
     ],
+    "Bugs_drawing_animator.png": [
+      "lavoro",
+      "sera",
+      "crepuscolo"
+    ],
     "robin_hood_daffy_forest.jpg": [
       "pomeriggio",
       "primavera",
@@ -1329,14 +1345,26 @@
     "sylvester_tweety_christmas_present_dynamite.jpg": [
       "natale"
     ],
+    "Daffy_president_election.png": [
+      "lavoro",
+      "pomeriggio",
+      "autunno"
+    ],
+    "Bugs_door_space.jpeg": [
+      "notte"
+    ],
+    "Bugs_Coyote_kissing.jpg": [
+      "estate",
+      "pomeriggio",
+      "sanValentino"
+    ],
     "black_and_white_smocking.jpg": [
       "jolly",
       "sera",
       "spettacolo",
       "weekend",
       "inverno",
-      "autunno",
-      "nuvole"
+      "autunno"
     ],
     "Foghorn_Barnyard_Henery.jpg": [
       "jolly",
@@ -1428,7 +1456,6 @@
       "pomeriggio"
     ],
     "Daffy and Porky/Porky_daffy_storm_that'all_folks.png": [
-      "pomeriggio",
       "tramonto",
       "pioggia",
       "nuvole"
@@ -1508,7 +1535,8 @@
     ],
     "detective_study.jpg": [
       "lavoro",
-      "sera"
+      "sera",
+      "nuvole"
     ],
     "duck_amuck_background_sketch.jpg": [
       "jolly",
@@ -1652,7 +1680,8 @@
     "bad_wolf_sketch.png": [
       "lavoro",
       "crepuscolo",
-      "sera"
+      "sera",
+      "nuvole"
     ],
     "cecil_animation.png": [
       "lavoro",
@@ -1777,7 +1806,8 @@
       "spettacolo",
       "alba",
       "lavoro",
-      "crepuscolo"
+      "crepuscolo",
+      "nuvole"
     ],
     "daffy_cowboy_porky_horses.jpeg": [
       "estate",
@@ -1879,13 +1909,13 @@
     ],
     "Looney Tunes Sports/bugs_bunjee.jpg": [
       "sport",
-      "mattino"
+      "mattino",
+      "nuvole"
     ],
     "Looney Tunes Sports/climbing_sylvester.jpg": [
       "pomeriggio",
       "tramonto",
-      "sport",
-      "nuvole"
+      "sport"
     ],
     "Looney Tunes Sports/daffy_mountain_bike_falling_extreme.jpeg": [
       "crepuscolo",
@@ -1921,8 +1951,7 @@
       "lavoro",
       "autunno",
       "inverno",
-      "primavera",
-      "nuvole"
+      "primavera"
     ],
     "sylvester_tweety_fitness.jpg": [
       "sport",
@@ -1950,8 +1979,7 @@
     "scarlet_pumpernickel_thunder.png": [
       "temporale",
       "notte",
-      "spettacolo",
-      "nuvole"
+      "spettacolo"
     ],
     "dr_moron_scientist_bugs_sleep.png": [
       "horror",
@@ -1980,7 +2008,8 @@
       "temporale",
       "mattino",
       "pranzo",
-      "svago"
+      "svago",
+      "nuvole"
     ],
     "creepy_castle.jpg": [
       "horror",
@@ -2150,7 +2179,8 @@
       "tramonto",
       "sanValentino",
       "primavera",
-      "svago"
+      "svago",
+      "nuvole"
     ],
     "ralph_cave_rainy.jpg": [
       "pioggia",
@@ -2341,8 +2371,7 @@
     "tweety-and-sylvester-lobby-card.png": [
       "jolly",
       "mattino",
-      "alba",
-      "nuvole"
+      "alba"
     ],
     "unsung_tunes.png": [
       "alba",
@@ -2600,7 +2629,7 @@
       },
       {
         "from": "sunrise + 20m",
-        "to": "10:00",
+        "to": "sunrise + 2h",
         "include": [
           "alba",
           "svago"
@@ -2619,7 +2648,7 @@
         "rotate_minutes": 60
       },
       {
-        "from": "10:00",
+        "from": "sunrise + 2h",
         "to": "13:00",
         "include": [
           "mattino",
@@ -2920,7 +2949,28 @@
           "rotate_minutes": 60
         }
       ],
-      "thursday": [],
+      "thursday": [
+        {
+          "from": "23:00",
+          "to": "01:00",
+          "include": [
+            "notte"
+          ],
+          "exclude": [
+            "alba",
+            "mattino",
+            "pranzo",
+            "pomeriggio",
+            "tramonto",
+            "crepuscolo",
+            "weekend",
+            "svago",
+            "sera"
+          ],
+          "match": "all",
+          "rotate_minutes": 60
+        }
+      ],
       "friday": [
         {
           "from": "sunrise +2h",
@@ -2962,6 +3012,26 @@
         },
         {
           "from": "23:00",
+          "to": "00:00",
+          "include": [
+            "weekend",
+            "svago"
+          ],
+          "exclude": [
+            "alba",
+            "mattino",
+            "pranzo",
+            "pomeriggio",
+            "tramonto",
+            "crepuscolo"
+          ],
+          "match": "all",
+          "rotate_minutes": 60
+        }
+      ],
+      "saturday": [
+        {
+          "from": "23:00",
           "to": "01:00",
           "include": [
             "weekend",
@@ -2979,11 +3049,10 @@
           "rotate_minutes": 60
         }
       ],
-      "saturday": [],
       "sunday": [
         {
           "from": "22:00",
-          "to": "01:00",
+          "to": "00:00",
           "include": [
             "notte"
           ],
@@ -3643,7 +3712,7 @@
     "bugs_n_mickey.jpg": "2026-11-18",
     "bugs_pete_lumps.jpg": "2026-11-18",
     "daffy_n_scrooge.jpg": "2026-11-18",
-    "daffy_porky_paint_peppa.jpg": "2027-10-05",
+    "daffy_porky_paint_peppa.jpg": "2026-11-18",
     "Daffy_superman_Bugs_lois.jpg": "2026-11-18",
     "duck_amuck_real.jpg": "2026-11-18",
     "hazel_with_project.jpg": "2026-11-18",
@@ -3661,18 +3730,21 @@
     "tweety_cloudy_night.png": "2026-11-18",
     "daffy_shadow_lever.png": "2026-11-19",
     "sylvester_stork.png": "2026-11-22",
-    "pluckys_castle.png": "2027-02-30",
+    "pluckys_castle.png": "2026-11-22",
     "carrotblanca_dinner_piano.png": "2026-11-22",
     "kitty_cornered_costume.png": "2026-11-22",
-    "line_up.jpg": "2025-06-01",
+    "line_up.jpg": "2026-11-22",
     "porky_kitty_bed.png": "2026-11-22",
     "tweety-and-sylvester-lobby-card.png": "2026-11-22",
     "unsung_tunes.png": "2026-11-22",
     "Bugs_Bunny_Ocean_BookOfRhymes.jpeg": "2027-02-06",
-    "Daffy_Porky_ticket_discount.jpg": "2027-03-26",
-    "Looney tunes christmas/bugs_lola_pattinaggio_ghiaccio.jpg": "2027-05-13",
-    "bugs_bunny_arpa.jpg": "2027-07-01",
+    "Daffy and Porky/spotlight_daffy_porky.jpg": "2027-03-26",
+    "Looney tunes christmas/bugs_ghirlanda_natale.jpg": "2027-05-13",
+    "bugs_bull.png": "2027-07-01",
     "coyote_esplosione_binario.jpg": "2027-08-18",
+    "daffy_porky_picnic.jpg": "2027-10-05",
+    "logo_looney_tunes_pattern.jpg": "2025-06-01",
+    "porky_bar_apple_juice.jpg": "2027-02-30",
     "non_in_libreria.jpg": "2027-01-15"
   }
 }

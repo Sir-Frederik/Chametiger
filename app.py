@@ -1068,7 +1068,7 @@ def _window_ordinal(rule: dict, now: datetime, rotate: int, config: dict) -> int
 
 # In quanti gruppi sono divise le immagini, cioe' dopo quanti giorni un'immagine
 # puo' tornare. NON cambiarlo mai: come EPOCH, sposta tutti i mazzi.
-GRUPPI = 1
+GRUPPI = 5
 
 
 @lru_cache(maxsize=None)
