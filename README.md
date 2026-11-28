@@ -4,7 +4,7 @@
 
 > **⚠️ La 4.10.0 non è compatibile con le versioni precedenti: aggiorna tutti i PC e il telefono (app 1.1) insieme e riavvia ogni tray.**
 >
-> - **Un'immagine non torna prima di 4 giorni.** Le immagini sono divise in 4 gruppi e ogni giorno escono quelle di un gruppo, in qualunque fascia. Prima le fasce della sera, che pescano quasi dalle stesse immagini, si ripetevano l'una con l'altra da un giorno al successivo. Vedi [I gruppi](#i-gruppi-unimmagine-non-torna-prima-di-4-giorni).
+> - **Un'immagine non torna prima di 5 giorni.** Le immagini sono divise in 5 gruppi e ogni giorno escono quelle di un gruppo, in qualunque fascia. Prima le fasce della sera, che pescano quasi dalle stesse immagini, si ripetevano l'una con l'altra da un giorno al successivo. Vedi [I gruppi](#i-gruppi-unimmagine-non-torna-prima-di-5-giorni).
 > - **Le finestre si contano allo stesso modo ovunque**, alle coordinate comuni del config: un dispositivo in un altro posto mostra le stesse immagini, e cambiano solo gli orari. Vedi [Le fasce solari e il mazzo](#le-fasce-solari-e-il-mazzo).
 > - Tutti i mazzi si sono spostati, una volta sola.
 >
@@ -270,7 +270,7 @@ Non è un sorteggio. Ogni **fascia oraria** ha un **mazzo**, mescolato in modo d
 
 **Il mazzo è della fascia, non della regola.** Due regole sono la stessa fascia se hanno gli stessi `from`, `to` e `rotate_minutes` (gli spazi non contano: `sunset - 58m` e `sunset -58m` sono uguali). Il mazzo contiene tutte le immagini che una qualunque di quelle regole ammette, in qualunque giorno della settimana: l'override del lunedì `13:00 → 14:00`, quello del mercoledì e le feriali `13:00 → 14:00 -smart` pescano dallo stesso mazzo. Prima ognuna aveva il suo, e tre mazzi con quasi le stesse immagini davano la stessa carta lunedì, mercoledì e giovedì. Se la carta di turno non va bene alla regola del giorno (un'immagine `smart` di martedì), si prende quella a metà mazzo: la successiva sarebbe la carta di domani, che uscirebbe due volte di fila.
 
-Fasce con orari diversi hanno mazzi diversi, anche se pescano le stesse immagini: il pranzo del weekend `13:00 → noon+2h` e quello feriale `13:00 → 14:00` non si conoscono. A tenerle lontane pensano [i gruppi](#i-gruppi-unimmagine-non-torna-prima-di-4-giorni).
+Fasce con orari diversi hanno mazzi diversi, anche se pescano le stesse immagini: il pranzo del weekend `13:00 → noon+2h` e quello feriale `13:00 → 14:00` non si conoscono. A tenerle lontane pensano [i gruppi](#i-gruppi-unimmagine-non-torna-prima-di-5-giorni).
 
 **Ogni giro è diviso in due metà fisse**, mescolate ciascuna per conto suo: una carta torna dopo almeno mezzo giro, anche a cavallo fra un giro e il successivo. Mescolando tutto insieme, la carta uscita per ultima poteva essere la prima del giro dopo.
 
@@ -288,9 +288,11 @@ Col meteo attivo, "già uscita" si conta su una giornata che ha da mezzanotte il
 
 Il calcolo è **deterministico e senza stato**: dipende solo dalla regola, dalla libreria e dalla data. Due PC con la stessa configurazione ottengono la stessa sequenza senza parlarsi, ed è questo che fa funzionare la sincronizzazione multi-PC.
 
-#### I gruppi: un'immagine non torna prima di 4 giorni
+#### I gruppi: un'immagine non torna prima di 5 giorni
 
-Le immagini sono divise in **4 gruppi** fissi (dal nome del file, con `sha256`), e i giorni girano sui gruppi a turno: in un giorno escono le immagini del suo gruppo, **in qualunque fascia**. Un'immagine uscita oggi torna quindi fra 4 giorni, o 8, o 12.
+Le immagini sono divise in **5 gruppi** fissi (dal nome del file, con `sha256`), e i giorni girano sui gruppi a turno: in un giorno escono le immagini del suo gruppo, **in qualunque fascia**. Un'immagine uscita oggi torna quindi fra 5 giorni, o 10, o 15.
+
+Perché 5 e non 4: con 4 il martedì cadeva nello stesso gruppo del venerdì prima (distano 4 giorni), e nelle fasce "lavoro" ne ripeteva circa il 40% delle immagini. Con 5 i giorni d'ufficio (martedì, giovedì, venerdì) cadono sempre in gruppi diversi. Con 1 gruppo solo (nessuna rotazione) un'immagine tornava il giorno dopo nel 10% dei casi.
 
 Serve perché i mazzi delle fasce non si conoscono. Le fasce della sera (`16:00 → 18:00`, crepuscolo `→ 20:00`, `20:00 → 23:00`, quelle del weekend) pescano quasi dalle stesse immagini, e la carta uscita ieri alle 19 in una fascia poteva essere quella di turno oggi alle 20 in un'altra: di sera una finestra su quattro mostrava un'immagine vista nei tre giorni prima.
 
@@ -298,7 +300,7 @@ Ogni fascia ha un mazzo per gruppo, con le sole carte di quel gruppo e un suo co
 
 Resta **senza stato**: non serve sapere cosa è uscito ieri, lo dicono il giorno e il nome dell'immagine. Per questo vale uguale su ogni dispositivo.
 
-**Quando il gruppo non basta.** Se la finestra non ha (più) immagini del gruppo di oggi, pesca dal mazzo intero della fascia, cominciando dai gruppi più lontani: con 4 gruppi, quello di dopodomani. Succede coi pool piccoli (la fascia `16:00 → 18:00` ha 8 immagini, 2 per gruppo) e nelle fasce degli eventi: a Natale la sera ha una dozzina di immagini per sei finestre, e lì le ripetizioni restano. Per quelle fasce l'unico rimedio è avere più immagini.
+**Quando il gruppo non basta.** Se la finestra non ha (più) immagini del gruppo di oggi, pesca dal mazzo intero della fascia, cominciando dai gruppi più lontani: con 5 gruppi, quelli di due e tre giorni prima o dopo. Succede coi pool piccoli (la fascia `16:00 → 18:00` ha una decina di immagini, 2 per gruppo) e nelle fasce degli eventi: a Natale la sera ha una dozzina di immagini per sei finestre, e lì le ripetizioni restano. Per quelle fasce l'unico rimedio è avere più immagini.
 
 `log.json` **non** partecipa alla scelta: serve a ricordare quale immagine è stata assegnata alla finestra corrente, così lo sfondo resta fermo fra un controllo e l'altro dello scheduler, e a far durare un'estrazione forzata fino alla fine della sua finestra.
 
