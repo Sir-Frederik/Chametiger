@@ -97,3 +97,41 @@ def in_data(s: str, anno: int) -> date | None:
         return date(anno, o // 100, o % 100)
     except ValueError:
         return None
+
+
+# ── Festivi nazionali ────────────────────────────────────────────────────────
+#  Le feste "rosse" del calendario, per paese: date fisse o relative a Pasqua,
+#  scritte come quelle di stagioni ed eventi. Solo quelle nazionali: i patroni
+#  cambiano da citta' a citta' e un evento li copre gia'. La domenica di Pasqua
+#  e' in elenco anche se e' gia' domenica: cosi' l'elenco resta quello vero.
+#  Ogni voce: (data, nome, primo anno in cui vale).
+
+FESTIVI = {
+    "IT": [
+        ("01-01", "Capodanno", 0),
+        ("01-06", "Epifania", 0),
+        ("pasqua", "Pasqua", 0),
+        ("pasqua+1", "Lunedi' dell'Angelo", 0),
+        ("04-25", "Festa della Liberazione", 0),
+        ("05-01", "Festa del Lavoro", 0),
+        ("06-02", "Festa della Repubblica", 0),
+        ("08-15", "Ferragosto", 0),
+        # Tornata festa nazionale con la legge 151 del 2025, dal 2026
+        ("10-04", "San Francesco d'Assisi", 2026),
+        ("11-01", "Ognissanti", 0),
+        ("12-08", "Immacolata Concezione", 0),
+        ("12-25", "Natale", 0),
+        ("12-26", "Santo Stefano", 0),
+    ],
+}
+
+PAESI_FESTIVI = {"IT": "Italia"}
+
+
+def festivo(giorno: date, paese: str = "IT") -> str | None:
+    """Il nome della festa nazionale di quel giorno, None se non e' festivo (o il paese non e' noto)."""
+    o = giorno.month * 100 + giorno.day
+    for data, nome, dal in FESTIVI.get(str(paese).upper(), []):
+        if giorno.year >= dal and ordinale(data, giorno.year) == o:
+            return nome
+    return None

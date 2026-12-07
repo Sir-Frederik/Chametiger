@@ -118,6 +118,8 @@ data class Config(
     val meteoSogliaNuvole: Double = DEFAULT_SOGLIA_NUVOLE,
     /** meteo.priorita_nuvole: una percentuale per ora nuvolosa di fila; vuota, nessuna priorita'. */
     val meteoPrioritaNuvole: List<Int> = DEFAULT_PRIORITA_NUVOLE,
+    /** festivi.paese se festivi.attivo, altrimenti null: i festivi nazionali contano come domenica. */
+    val festivi: String? = null,
     private val latitude: JsonElement?,
     private val longitude: JsonElement?,
     private val positionMap: JsonElement?,
@@ -205,6 +207,7 @@ data class Config(
                 meteoSogliaNuvole = (m?.get("soglia_nuvole")?.let { pyFloat(it) } ?: DEFAULT_SOGLIA_NUVOLE)
                     .let { if (it > 0 && it <= 100) it else DEFAULT_SOGLIA_NUVOLE },
                 meteoPrioritaNuvole = prioritaNuvole(m),
+                festivi = paeseFestivi(cfg["festivi"]),
                 latitude = cfg["latitude"],
                 longitude = cfg["longitude"],
                 positionMap = cfg["position_map"],
@@ -233,6 +236,13 @@ data class Config(
                 val x = pyFloat(e)?.takeIf { it.isFinite() } ?: return DEFAULT_PRIORITA_NUVOLE
                 x.toInt().coerceIn(0, 100) // int(float(x)): verso lo zero
             }
+        }
+
+        /** festivo_del_giorno: str(paese or "IT") se festivi e' un oggetto con attivo vero, altrimenti null. */
+        private fun paeseFestivi(e: JsonElement?): String? {
+            val f = e as? JsonObject ?: return null
+            if (!pyBool(f["attivo"] ?: return null)) return null
+            return f["paese"]?.takeIf { pyBool(it) }?.let { pyStr(it) } ?: "IT"
         }
 
         private fun minimoMeteo(m: JsonObject?): Int {

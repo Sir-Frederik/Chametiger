@@ -423,6 +423,34 @@ def strati_del_giorno(config: dict, giorno: date) -> list[dict]:
     return strati
 
 
+def festivo_del_giorno(config: dict, giorno: date) -> str | None:
+    """
+    Il nome della festa nazionale di quel giorno, se config["festivi"] e' attivo.
+    None anche quando un evento copre il giorno: l'evento vince sul festivo, e
+    il giorno resta quello che e' (feriale o weekend), come senza festivi.
+
+    Senza la chiave i festivi sono spenti: i config vecchi danno le stesse
+    immagini di prima.
+    """
+    impostazioni = config.get("festivi")
+    if not isinstance(impostazioni, dict) or not impostazioni.get("attivo"):
+        return None
+    nome = date_mobili.festivo(giorno, str(impostazioni.get("paese") or "IT"))
+    if nome is None or eventi_attivi(config, giorno):
+        return None
+    return nome
+
+
+def nome_del_giorno(config: dict, giorno: date) -> str:
+    """
+    Il giorno della settimana per le regole: un festivo senza evento conta come
+    domenica, quindi fasce del weekend e override della domenica.
+    """
+    if festivo_del_giorno(config, giorno) is not None:
+        return "sunday"
+    return WEEKDAYS[giorno.weekday()]
+
+
 def descrivi_giorno(config: dict, giorno: date) -> str:
     """'Inverno > Natale > Capodanno': la pila letta dal basso."""
     return " > ".join(s["nome"] for s in reversed(strati_del_giorno(config, giorno)))
@@ -1256,7 +1284,8 @@ def _regole_del_giorno(config: dict, giorno: date) -> list[tuple[dict, str, int,
       1. fasce dello strato, override del giorno
       2. fasce dello strato, feriali / weekend
       3. fasce dello strato, ripiego su feriali quando il weekend non copre
-    e in fondo le regole di base, con la stessa sequenza, filtrate dalla
+    I festivi senza evento contano come domenica (nome_del_giorno).
+    E in fondo le regole di base, con la stessa sequenza, filtrate dalla
     stagione. Un evento quindi cambia solo le ore che copre con le sue fasce:
     nelle altre si scende allo strato sotto, fino alla stagione.
 
@@ -1264,7 +1293,7 @@ def _regole_del_giorno(config: dict, giorno: date) -> list[tuple[dict, str, int,
     della giornata interroga queste regole 1440 volte, e con le ancore solari
     ricalcolare alba e tramonto ogni volta costava piu' di tutto il resto.
     """
-    day_name = WEEKDAYS[giorno.weekday()]
+    day_name = nome_del_giorno(config, giorno)
     key = "weekend" if day_name in WEEKEND else "weekday"
     strati = strati_del_giorno(config, giorno)
 

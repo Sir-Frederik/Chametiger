@@ -55,4 +55,34 @@ internal object DateMobili {
         val (mese, giorno) = fissa(s) ?: return null
         return mese * 100 + giorno
     }
+
+    /** Una festa nazionale: data come quelle dei periodi, nome, primo anno in cui vale. */
+    private data class Festa(val data: String, val nome: String, val dal: Int = 0)
+
+    /** date_mobili.FESTIVI: le feste "rosse" nazionali, per paese. */
+    private val FESTIVI = mapOf(
+        "IT" to listOf(
+            Festa("01-01", "Capodanno"),
+            Festa("01-06", "Epifania"),
+            Festa("pasqua", "Pasqua"),
+            Festa("pasqua+1", "Lunedi' dell'Angelo"),
+            Festa("04-25", "Festa della Liberazione"),
+            Festa("05-01", "Festa del Lavoro"),
+            Festa("06-02", "Festa della Repubblica"),
+            Festa("08-15", "Ferragosto"),
+            // Tornata festa nazionale con la legge 151 del 2025, dal 2026
+            Festa("10-04", "San Francesco d'Assisi", 2026),
+            Festa("11-01", "Ognissanti"),
+            Festa("12-08", "Immacolata Concezione"),
+            Festa("12-25", "Natale"),
+            Festa("12-26", "Santo Stefano"),
+        ),
+    )
+
+    /** Il nome della festa nazionale di quel giorno, null se non e' festivo (o il paese non e' noto). */
+    fun festivo(giorno: LocalDate, paese: String = "IT"): String? {
+        val o = giorno.monthValue * 100 + giorno.dayOfMonth
+        return FESTIVI[paese.uppercase()].orEmpty()
+            .firstOrNull { giorno.year >= it.dal && ordinale(it.data, giorno.year) == o }?.nome
+    }
 }

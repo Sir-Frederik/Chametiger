@@ -136,4 +136,40 @@ class PezziTest {
             }
         }
     }
+
+    @Test
+    fun festiviItaliani() {
+        assertEquals("Immacolata Concezione", DateMobili.festivo(LocalDate.of(2026, 12, 8)))
+        assertNull(DateMobili.festivo(LocalDate.of(2026, 12, 9)))
+        assertEquals("Lunedi' dell'Angelo", DateMobili.festivo(LocalDate.of(2027, 3, 29)))
+        assertEquals("San Francesco d'Assisi", DateMobili.festivo(LocalDate.of(2026, 10, 4)))
+        assertNull(DateMobili.festivo(LocalDate.of(2025, 10, 4)))
+        assertNull(DateMobili.festivo(LocalDate.of(2026, 12, 8), "XX"))
+    }
+
+    @Test
+    fun festivoComeDomenicaSalvoEventi() {
+        val regole = """
+            "random_rules": {
+              "weekday": [{"from": "00:00", "to": "00:00", "include": ["a"]}],
+              "weekend": [{"from": "00:00", "to": "00:00", "include": ["b"]}],
+              "overrides": {"tuesday": [{"from": "00:00", "to": "00:00", "include": ["c"]}]}
+            },
+            "events": [{"name": "Natale", "from": "12-10", "to": "01-06"}]
+        """
+        fun origini(festivi: String, giorno: LocalDate) =
+            Motore(Config.leggi("{$festivi $regole}"), "x", ZoneId.of("Europe/Rome"))
+                .regoleDelGiorno(giorno).map { it.origine.substringBefore(" [") }
+
+        val attivi = """"festivi": {"attivo": true, "paese": "IT"},"""
+        val immacolata = LocalDate.of(2026, 12, 8) // martedi', nessun evento
+        val natale = LocalDate.of(2026, 12, 25) // venerdi', dentro l'evento Natale
+        assertEquals(listOf("override tuesday", "weekday"), origini("", immacolata))
+        assertEquals(listOf("weekend", "fallback weekday"), origini(attivi, immacolata))
+        assertEquals(listOf("weekday"), origini(attivi, natale))
+        assertEquals(
+            listOf("override tuesday", "weekday"), // 2 giugno 2026, martedi'
+            origini(""""festivi": {"attivo": false},""", LocalDate.of(2026, 6, 2)),
+        )
+    }
 }

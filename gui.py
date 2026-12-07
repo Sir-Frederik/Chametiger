@@ -80,6 +80,53 @@ FG2_LIGHT = "#555570"
 ENTRY_BG_LIGHT = "#ffffff"
 
 
+# I valori di config["theme"]: "system" segue il tema di Windows di ogni PC.
+TEMI = {"dark": "Scuro", "light": "Chiaro", "system": "Tema del dispositivo"}
+
+# Ogni quanto controllare il tema di Windows quando la GUI lo segue (ms).
+CONTROLLO_TEMA_MS = 2000
+
+
+def tema_di_sistema_scuro() -> bool:
+    """
+    Se Windows usa il tema scuro per le app (Impostazioni > Personalizzazione >
+    Colori). Scuro se non si riesce a leggerlo, che e' il default della GUI.
+    """
+    try:
+        import winreg
+
+        with winreg.OpenKey(
+            winreg.HKEY_CURRENT_USER,
+            r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize",
+        ) as chiave:
+            return winreg.QueryValueEx(chiave, "AppsUseLightTheme")[0] == 0
+    except (ImportError, OSError):
+        return True
+
+
+def tema_scuro(config: dict) -> bool:
+    """Il tema da usare ora: quello scelto, o quello di Windows con "system"."""
+    tema = config.get("theme", "dark")
+    if tema == "system":
+        return tema_di_sistema_scuro()
+    return tema != "light"
+
+
+def barra_del_titolo(finestra: tk.Misc, scura: bool):
+    """La barra del titolo di Windows scura o chiara come la finestra (Windows 10 20H1+)."""
+    try:
+        import ctypes
+
+        hwnd = ctypes.windll.user32.GetParent(finestra.winfo_id())
+        valore = ctypes.c_int(1 if scura else 0)
+        # 20 = DWMWA_USE_IMMERSIVE_DARK_MODE
+        ctypes.windll.dwmapi.DwmSetWindowAttribute(
+            hwnd, 20, ctypes.byref(valore), ctypes.sizeof(valore)
+        )
+    except Exception:
+        pass
+
+
 def apply_theme(dark: bool):
     global BG, BG2, BG3, ACCENT, ACCENT2, FG, FG2, ENTRY_BG
     if dark:
@@ -234,16 +281,44 @@ class ChametigerEditor(tk.Tk):
         self.config_data: dict = {}
         self._load_config()
         self._rebuild_ui()
+        self.after(CONTROLLO_TEMA_MS, self._segui_tema)
 
     def _rebuild_ui(self):
         # I widget leggono i colori globali (BG, FG, ...) solo quando vengono creati,
         # quindi per cambiare tema bisogna ricrearli tutti.
-        apply_theme(self.config_data.get("theme", "dark") == "dark")
+        tab = None
+        if getattr(self, "_nb", None) is not None:
+            try:
+                tab = self._nb.index("current")
+            except tk.TclError:
+                pass
+        self._scuro = tema_scuro(self.config_data)
+        apply_theme(self._scuro)
         for child in self.winfo_children():
             child.destroy()
         self.configure(bg=BG)
         self._apply_styles()
         self._build_ui()
+        if tab is not None:
+            self._nb.select(tab)  # resta sulla tab in cui si era
+        self.update_idletasks()
+        barra_del_titolo(self, self._scuro)
+
+    def _segui_tema(self):
+        """
+        Col tema del dispositivo, ricrea la GUI quando Windows passa da chiaro a
+        scuro o viceversa. Con una finestra di dialogo aperta aspetta che si
+        chiuda: ricreare la GUI la distruggerebbe a meta' di una modifica.
+        """
+        try:
+            if (
+                self.config_data.get("theme") == "system"
+                and tema_di_sistema_scuro() != self._scuro
+                and not any(isinstance(w, tk.Toplevel) for w in self.winfo_children())
+            ):
+                self._rebuild_ui()
+        finally:
+            self.after(CONTROLLO_TEMA_MS, self._segui_tema)
 
     # ── Carica / Salva config ────────────────────────────────────────────────
     def _load_config(self):
@@ -440,6 +515,7 @@ class ChametigerEditor(tk.Tk):
 
         nb = ttk.Notebook(self)
         nb.pack(fill="both", expand=True, padx=16, pady=(0, 8))
+        self._nb = nb
 
         # place(in_=nb, ...) usa il Notebook come riferimento: relx=1.0 = bordo
         # destro, rely=0.0 = bordo superiore (la linea delle tab); anchor="se"
@@ -493,10 +569,12 @@ class ChametigerEditor(tk.Tk):
         hint = (
             "Le regole di base valgono tutto l'anno, filtrate dalla stagione del giorno.\n"
             "Ordine: fasce degli eventi, fasce della stagione, override del giorno, "
-            "poi feriali/weekend. La prima che copre l'ora attuale vince."
+            "poi feriali/festivi. La prima che copre l'ora attuale vince.\n"
+            "Festivi: sabato, domenica e, se attive nelle impostazioni, le feste nazionali "
+            "che nessun evento copre."
         )
 
-        for key, label in (("weekday", "Feriali"), ("weekend", "Weekend")):
+        for key, label in (("weekday", "Feriali"), ("weekend", "Festivi")):
             frame = ttk.Frame(nb)
             nb.add(frame, text=label)
             tk.Label(
@@ -540,7 +618,8 @@ class ChametigerEditor(tk.Tk):
 
         tk.Label(
             top,
-            text="Queste regole hanno la precedenza su feriali e weekend.",
+            text="Queste regole hanno la precedenza su feriali e festivi. "
+            "Una festa nazionale usa quelle della domenica.",
             bg=BG,
             fg=FG2,
             font=("Segoe UI", 9),
@@ -674,6 +753,40 @@ class ChametigerEditor(tk.Tk):
             row=4, column=2, padx=4
         )
 
+        # Feste nazionali: nel config, cosi' valgono uguali su tutti i dispositivi
+        festivi0 = self.config_data.get("festivi")
+        festivi0 = festivi0 if isinstance(festivi0, dict) else {}
+        self._festivi_var = tk.BooleanVar(value=bool(festivi0.get("attivo")))
+        paese0 = str(festivi0.get("paese") or "IT").upper()
+        if paese0 not in date_mobili.PAESI_FESTIVI:
+            paese0 = "IT"
+
+        def applica_festivi():
+            self.config_data["festivi"] = {
+                "attivo": bool(self._festivi_var.get()),
+                "paese": paese0,
+            }
+            if hasattr(self, "_preview_tab"):
+                self._preview_tab._calcola()
+
+        ttk.Checkbutton(
+            inner,
+            text=f"Feste nazionali come festivi ({date_mobili.PAESI_FESTIVI[paese0]})",
+            variable=self._festivi_var,
+            command=applica_festivi,
+        ).grid(row=5, column=0, columnspan=3, sticky="w", pady=(8, 0))
+        tk.Label(
+            inner,
+            text="Nelle feste \"rosse\" (8 dicembre, 25 aprile, Pasquetta...) valgono le fasce "
+            "Festivi e gli override\ndella domenica, come di domenica. Se un evento copre il "
+            "giorno (es. Natale) vince l'evento,\ncome sempre. Premi \"Salva configurazione\" "
+            "per mandarlo a tutti i dispositivi.",
+            bg=BG,
+            fg=FG2,
+            font=("Segoe UI", 9),
+            justify="left",
+        ).grid(row=6, column=0, columnspan=3, sticky="w", pady=(2, 8))
+
         # Qui c'era "Memoria estrazioni (giorni)", rimossa nella 3.0: prometteva di
         # influenzare quali immagini uscivano, ma la scelta viene dal mazzo e non
         # guarda log.json. Restava un solo effetto, la potatura dello storico, che
@@ -687,19 +800,19 @@ class ChametigerEditor(tk.Tk):
         ).grid(row=7, column=0, sticky="w", pady=8)
 
         self._theme_var = tk.StringVar(
-            value="Chiaro" if self.config_data.get("theme") == "light" else "Scuro"
+            value=TEMI.get(self.config_data.get("theme"), TEMI["dark"])
         )
         ttk.Combobox(
             inner,
             textvariable=self._theme_var,
-            values=["Scuro", "Chiaro"],
-            width=10,
+            values=list(TEMI.values()),
+            width=20,
             state="readonly",
         ).grid(row=7, column=1, padx=12, sticky="w")
 
         def apply_and_restart():
-            self.config_data["theme"] = (
-                "dark" if self._theme_var.get() == "Scuro" else "light"
+            self.config_data["theme"] = next(
+                k for k, v in TEMI.items() if v == self._theme_var.get()
             )
             # after_idle: non distruggere il pulsante mentre sta ancora gestendo il click
             self.after_idle(self._rebuild_ui)
@@ -2036,7 +2149,7 @@ class RandomRulesTab(tk.Frame):
         tk.Label(
             self,
             text="Le regole vengono lette in quest'ordine: override del giorno, poi "
-            "feriali/weekend.\nLa prima che copre l'ora attuale vince.",
+            "feriali/festivi.\nLa prima che copre l'ora attuale vince.",
             bg=BG,
             fg=FG2,
             font=("Segoe UI", 9),
@@ -2046,7 +2159,7 @@ class RandomRulesTab(tk.Frame):
         nb = ttk.Notebook(self)
         nb.pack(fill="both", expand=True)
 
-        for key, label in (("weekday", "Feriali"), ("weekend", "Weekend")):
+        for key, label in (("weekday", "Feriali"), ("weekend", "Festivi")):
             frame = ttk.Frame(nb)
             nb.add(frame, text=label)
             ed = RuleEditor(frame, self.config_data, ["random_rules", key])
@@ -3789,7 +3902,7 @@ class PeriodRulesDialog(tk.Toplevel):
             sotto = "allo strato sotto (l'evento che lo contiene o la stagione)"
         else:
             dove = "della stagione"
-            sotto = "alle regole di base feriali/weekend"
+            sotto = "alle regole di base feriali/festivi"
         tk.Label(
             self,
             text=f"Valgono solo nei giorni {dove} e vengono lette prima degli strati "
@@ -3806,7 +3919,7 @@ class PeriodRulesDialog(tk.Toplevel):
 
         for chiave_regole, etichetta in (
             ("weekday", "Feriali"),
-            ("weekend", "Weekend"),
+            ("weekend", "Festivi"),
         ):
             frame = ttk.Frame(nb)
             nb.add(frame, text=etichetta)
@@ -3834,7 +3947,7 @@ class PeriodRulesDialog(tk.Toplevel):
         cb.bind("<<ComboboxSelected>>", lambda e: self._refresh_day())
         tk.Label(
             top,
-            text="Hanno la precedenza sulle fasce feriali e weekend di questo periodo.",
+            text="Hanno la precedenza sulle fasce feriali e festive di questo periodo.",
             bg=BG,
             fg=FG2,
             font=("Segoe UI", 9),
@@ -4031,6 +4144,7 @@ class PreviewTab(tk.Frame):
         lat, lon = coords_of(cfg)
         orari = sun.sun_times(giorno, lat, lon)
         pila = motore.descrivi_giorno(cfg, giorno)
+        festa = motore.festivo_del_giorno(cfg, giorno)
 
         def hm(chiave):
             v = orari.get(chiave)
@@ -4047,7 +4161,8 @@ class PreviewTab(tk.Frame):
         ]
         self._intestazione.config(
             text=f"{giorni_it[giorno.weekday()]} {giorno.strftime('%d/%m/%Y')}   "
-            f"{pila}   |   "
+            + (f"festivo: {festa}   " if festa else "")
+            + f"{pila}   |   "
             f"dawn {hm('dawn')}  alba {hm('sunrise')}  mezzogiorno {hm('noon')}  "
             f"tramonto {hm('sunset')}  dusk {hm('dusk')}",
             fg=ACCENT,

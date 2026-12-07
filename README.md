@@ -1,6 +1,8 @@
 # 🦎 Chametiger
 
-**v4.10.0** — 10 novembre 2026
+**v4.11.0** — 7 dicembre 2026
+
+> **Festivi (4.11.0, app 1.6):** accendili dalle Impostazioni solo dopo aver aggiornato tutti i PC e il telefono: una versione vecchia non li conosce, e nelle feste mostrerebbe immagini diverse.
 
 > **⚠️ La 4.10.0 non è compatibile con le versioni precedenti: aggiorna tutti i PC e il telefono (app 1.1) insieme e riavvia ogni tray.**
 >
@@ -96,6 +98,7 @@ Oppure: click destro sull'icona tray → **Apri editor config**
 
   "latitude": 40.8518,
   "longitude": 14.2681,
+  "festivi": { "attivo": true, "paese": "IT" },
 
   "base_path": "G:/Temi",
   "path_map": {
@@ -123,12 +126,14 @@ Oppure: click destro sull'icona tray → **Apri editor config**
 | Chiave                   | A cosa serve                                                                                                                                 |
 | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | `check_interval_minutes` | Ogni quanto lo scheduler ricontrolla                                                                                                         |
+| `festivi`                | Le feste nazionali contano come domenica (vedi [Festivi](#festivi)). Senza la chiave sono spente                                             |
 | `history_days`           | Per quanti giorni conservare le righe di `log.json` (default 7). Non è nell'editor: **non** influenza quale immagine esce                    |
 | `latitude` / `longitude` | Posizione, per alba, tramonto e meteo. Default: Napoli                                                                                       |
 | `position_map`           | Posizione per singolo PC (hostname), sopra `latitude`/`longitude`                                                                            |
 | `position_schedule`      | Calendario settimanale delle posizioni per singolo PC, sopra `position_map` (vedi [Calendario delle posizioni](#calendario-delle-posizioni)) |
 | `base_path` / `path_map` | Cartella base delle immagini, con override per singolo PC (hostname)                                                                         |
 | `seasons` / `events`     | Stagioni ed eventi, che filtrano i tag (vedi sotto)                                                                                          |
+| `theme`                  | Tema dell'editor: `dark`, `light` o `system`. Con `system` (**Tema del dispositivo**) ogni PC segue il tema di Windows e cambia da solo mentre l'editor è aperto |
 | `meteo`                  | `{"attivo": true, "aggiorna_ore": 5, "minimo": 2, "fonte": "met_norway"}`: previsioni sì/no, ogni quante ore riscaricarle (1–10, a orari fissi dalla mezzanotte), soglia minima del pool, fonte (`met_norway` / `open_meteo`)            |
 
 ### Dove sta `config.json`
@@ -306,7 +311,7 @@ Resta **senza stato**: non serve sapere cosa è uscito ieri, lo dicono il giorno
 
 ### Priorità (dalla più alta)
 
-1. **eventi del giorno**, dal più interno → override del giorno, poi feriali/weekend, poi feriali se il weekend non copre
+1. **eventi del giorno**, dal più interno → override del giorno, poi feriali/festivi, poi feriali se i festivi non coprono
 2. **stagione** (o le due stagioni di una transizione) → idem
 3. **regole di base** → idem, filtrate dalla stagione
 
@@ -440,6 +445,16 @@ Pasqua cade fra il 22 marzo e il 25 aprile, quindi una data fissa sarebbe giusta
 
 La data si ricalcola **ogni anno**, così l'evento dura sempre quanto hai deciso: `pasqua-5 → pasqua+2` sono 8 giorni, dal 31 marzo al 7 aprile nel 2026 e dal 23 al 30 marzo nel 2027. Una data fissa e una mobile si possono anche mescolare (`03-01 → pasqua`). Il dialogo dell'evento mostra dove cadono le date quest'anno e il prossimo; il grafico le disegna nell'anno corrente.
 
+### Festivi
+
+Con **Feste nazionali come festivi** acceso nelle Impostazioni (`"festivi": { "attivo": true, "paese": "IT" }`), le feste "rosse" contano come una **domenica**: fasce **Festivi** (la chiave `weekend`) e override della domenica, al posto delle feriali e dell'override del giorno vero.
+
+Italia: 1° gennaio, Epifania, Pasqua, lunedì dell'Angelo, 25 aprile, 1° maggio, 2 giugno, Ferragosto, San Francesco (4 ottobre, dal 2026), Ognissanti, Immacolata, Natale, Santo Stefano. I patroni restano fuori: cambiano da città a città, e un evento li copre già.
+
+**Un evento vince sul festivo.** Se un evento copre il giorno, il giorno resta quello che è, come senza festivi: il 25 dicembre è dentro l'evento Natale e usa le sue fasce e il suo pool, come sempre. L'8 dicembre, se nessun evento lo copre, è un festivo.
+
+Il nome della festa compare nell'intestazione dell'**Anteprima**.
+
 ### La pila del giorno
 
 Ogni giorno è una pila di **strati**, dall'evento più interno alla stagione. Il 1° gennaio:
@@ -547,13 +562,13 @@ Nel log e in **Anteprima** un'ora di pioggia compare come `@pioggia` (o `@tempor
 | Tag                    | Il vocabolario. Rinominare o cancellare un tag lo aggiorna anche in stagioni ed eventi          |
 | Libreria               | Assegna i tag alle immagini                                                                     |
 | **Stagioni ed eventi** | Il grafico dell'anno e le due tabelle. Avvisa sui giorni senza stagione, e ha **Verifica anno** |
-| Feriali / Weekend      | Le regole di base. Mostrano l'orario reale di oggi accanto alle ancore solari                   |
+| Feriali / Festivi      | Le regole di base. Mostrano l'orario reale di oggi accanto alle ancore solari. Festivi vale sabato, domenica e le feste nazionali |
 | Override giorno        | Regole di base per un singolo giorno della settimana                                            |
 | **Anteprima**          | Una data qualsiasi risolta ora per ora, con il motore vero                                      |
 
 Nel **grafico** ogni stagione ed evento è una riga, coi mesi in colonna: le transizioni e gli eventi annidati si vedono incolonnati, e cliccando una barra si seleziona la riga nella tabella.
 
-**Fasce** apre le fasce orarie proprie della stagione o dell'evento selezionato — feriali, weekend e override di giorno — con lo stesso editor delle regole di base, ancore solari e conteggio immagini compresi. Si aprono anche su un periodo che non ne ha: le liste rimaste vuote vengono tolte alla chiusura, così un periodo senza fasce resta pulito nel `config.json`.
+**Fasce** apre le fasce orarie proprie della stagione o dell'evento selezionato — feriali, festivi e override di giorno — con lo stesso editor delle regole di base, ancore solari e conteggio immagini compresi. Si aprono anche su un periodo che non ne ha: le liste rimaste vuote vengono tolte alla chiusura, così un periodo senza fasce resta pulito nel `config.json`.
 
 **Anteprima** è lo strumento da usare quando qualcosa non torna: per ogni finestra della giornata mostra la pila del giorno (_Inverno > Natale_), regola vincente, fascia con l'orario solare risolto, tag effettivi, dimensione del pool e immagine scelta. In fondo riporta quante immagini distinte escono e qual è il pool più piccolo.
 

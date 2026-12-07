@@ -118,6 +118,19 @@ class Motore(
             .sortedWith(compareBy({ durataPeriodo(it.value, giorno.year) }, { it.index }))
             .map { it.value }
 
+    /**
+     * festivo_del_giorno: il nome della festa nazionale, se i festivi sono
+     * attivi e nessun evento copre il giorno (l'evento vince sul festivo).
+     */
+    fun festivoDelGiorno(giorno: LocalDate): String? {
+        val nome = festaNazionale(giorno) ?: return null
+        return if (eventiAttivi(giorno).isEmpty()) nome else null
+    }
+
+    /** La festa nazionale del giorno se i festivi sono attivi, anche quando un evento la copre. */
+    fun festaNazionale(giorno: LocalDate): String? =
+        config.festivi?.let { DateMobili.festivo(giorno, it) }
+
     fun stratiDelGiorno(giorno: LocalDate): List<Strato> {
         val stagioni = config.stagioni.filter { periodoAttivo(it, giorno) }
         var ammessi: Set<String>
@@ -635,12 +648,15 @@ class Motore(
     /**
      * Le regole del giorno in ordine di priorita', coi confini risolti. Strato
      * per strato, dall'evento piu' interno alla stagione: override del giorno,
-     * feriali/weekend, e nel weekend il ripiego sulle feriali. In fondo le
+     * feriali/weekend, e nel weekend il ripiego sulle feriali (un festivo senza
+     * evento conta come domenica). In fondo le
      * regole di base, viste attraverso la stagione.
      */
     fun regoleDelGiorno(giorno: LocalDate): List<RegolaDelGiorno> = cacheRegole.getOrPut(giorno) {
-        val nomeGiorno = NOMI_GIORNI.getValue(giorno.dayOfWeek)
-        val chiave = if (giorno.dayOfWeek in WEEKEND) "weekend" else "weekday"
+        // nome_del_giorno: un festivo senza evento conta come domenica
+        val giornoSettimana = if (festivoDelGiorno(giorno) != null) DayOfWeek.SUNDAY else giorno.dayOfWeek
+        val nomeGiorno = NOMI_GIORNI.getValue(giornoSettimana)
+        val chiave = if (giornoSettimana in WEEKEND) "weekend" else "weekday"
         val strati = stratiDelGiorno(giorno)
 
         fun fontiDi(regole: RegoleCasuali, etichetta: String): List<Pair<List<Regola>?, String>> {

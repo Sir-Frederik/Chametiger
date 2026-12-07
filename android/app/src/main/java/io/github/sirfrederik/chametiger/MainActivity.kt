@@ -232,6 +232,14 @@ private fun SchermataAnteprima(modifier: Modifier = Modifier) {
                 it.toIntOrNull()?.let { mb -> ImpostazioniDrive.scriviTettoMb(context, mb) }
                 giro++
             }
+            Voce(
+                "Festivi nazionali",
+                when (val paese = (stato as? Stato.Pronta)?.anteprima?.paeseFestivi) {
+                    null -> "Spenti."
+                    else -> "Attivi (${nomePaeseFestivi(paese)})."
+                } + " Si accendono e spengono dall'editor del PC (Impostazioni): stanno nel config, " +
+                    "così valgono uguali su tutti i dispositivi.",
+            )
             Anticipo(context, abilitato = !occupato) { esegui { it.giro() } }
             Velo(context, abilitato = !occupato) { esegui { it.giro() } }
         }
@@ -474,6 +482,7 @@ private fun Oggi(a: Anteprima) {
         Voce("Fuso del telefono", "${ZoneId.systemDefault().id}: ignorato, vale ${ZONA.id} come sui PC")
     }
     Voce("Pila del giorno", a.pila)
+    Voce("Festivi", a.festivi)
     Voce("Sole", a.orariSolari.joinToString("  ") { (nome, ora) -> "$nome $ora" })
 }
 
