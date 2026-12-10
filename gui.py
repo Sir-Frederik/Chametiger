@@ -16,6 +16,7 @@ from datetime import date, datetime, timedelta
 
 import date_mobili
 import meteo
+import sfondo_attuale
 import sun
 from versione import VERSIONE
 from posizione_config import ConfigIllegibile, leggi_config, percorso_config
@@ -279,6 +280,10 @@ class ChametigerEditor(tk.Tk):
             pass
 
         self.config_data: dict = {}
+        # Le impostazioni com'erano all'ultimo salvataggio, per segnare quelle
+        # cambiate: qui e non nella tab, che il cambio di tema ricrea
+        self._impostazioni_salvate: dict = {}
+        self._sezione_impostazioni = None
         self._load_config()
         self._rebuild_ui()
         self.after(CONTROLLO_TEMA_MS, self._segui_tema)
@@ -336,12 +341,17 @@ class ChametigerEditor(tk.Tk):
             self.destroy()
 
     def _save_config(self):
+        imp = getattr(self, "_impostazioni", None)
+        if imp is not None and not imp.applica():
+            return  # un campo delle impostazioni non e' valido: l'errore e' gia' a schermo
         try:
             # Prima il testo, poi il file: se la serializzazione fallisce il
             # config.json su disco resta intatto invece che troncato a meta'.
             testo = dump_config(self.config_data) + "\n"
             with open(percorso_config(), "w", encoding="utf-8") as f:
                 f.write(testo)
+            if imp is not None:
+                imp.salvato()
             messagebox.showinfo("Salvato", "Configurazione salvata con successo!")
         except Exception as e:
             messagebox.showerror("Errore salvataggio", str(e))
@@ -423,7 +433,9 @@ class ChametigerEditor(tk.Tk):
             font=("Segoe UI", 9),
         )
         style.map(
-            "TButton", background=[("active", ACCENT)], foreground=[("active", BG)]
+            "TButton",
+            background=[("disabled", BG2), ("active", ACCENT)],
+            foreground=[("disabled", FG2), ("active", BG)],
         )
         style.configure(
             "Accent.TButton",
@@ -431,7 +443,11 @@ class ChametigerEditor(tk.Tk):
             foreground=BG,
             font=("Segoe UI Semibold", 9),
         )
-        style.map("Accent.TButton", background=[("active", ACCENT2)])
+        style.map(
+            "Accent.TButton",
+            background=[("disabled", BG3), ("active", ACCENT2)],
+            foreground=[("disabled", FG2)],
+        )
         style.configure(
             "Danger.TButton", background=DANGER, foreground=BG, font=("Segoe UI", 9)
         )
@@ -532,6 +548,7 @@ class ChametigerEditor(tk.Tk):
         self._build_preview_tab(nb)
         self._build_settings_tab(nb)
         nb.select(nb.index("end") - 1)  # tab predefinita all'avvio: Impostazioni
+        nb.bind("<<NotebookTabChanged>>", self._cambio_tab)
 
         footer = tk.Frame(self, bg=BG, pady=8)
         # before=nb: il footer riceve il suo spazio prima del Notebook, cosi'
@@ -678,65 +695,403 @@ class ChametigerEditor(tk.Tk):
     def _build_settings_tab(self, nb: ttk.Notebook):
         frame = ttk.Frame(nb)
         nb.add(frame, text="Impostazioni")
+        self._impostazioni = ImpostazioniTab(frame, self.config_data, self)
+        self._impostazioni.pack(fill="both", expand=True)
 
-        # Scorrevole come l'area dei tag: con la sezione Meteo le impostazioni
-        # non stanno piu' in una finestra di altezza normale.
-        canvas = tk.Canvas(frame, bg=BG, highlightthickness=0, borderwidth=0)
-        sb = ttk.Scrollbar(frame, orient="vertical", command=canvas.yview)
-        contenuto = tk.Frame(canvas, bg=BG)
-        contenuto.bind(
-            "<Configure>",
-            lambda e: canvas.configure(scrollregion=canvas.bbox("all")),
+    def _cambio_tab(self, _event=None):
+        # Cambiando tab i campi delle impostazioni passano nel config, senza
+        # salvare: cosi' l'anteprima e le altre tab li vedono subito
+        imp = getattr(self, "_impostazioni", None)
+        if imp is not None:
+            try:
+                imp.applica(silenzioso=True)
+            except tk.TclError:
+                pass
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+#  Tab: impostazioni
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# La risposta del tray a un comando che non conosce (versione precedente)
+NON_RICONOSCIUTO = "Comando non riconosciuto"
+
+# Le chiavi del config che toccano le impostazioni: per sapere se applica()
+# ha cambiato qualcosa, e solo allora ricalcolare l'anteprima.
+CHIAVI_IMPOSTAZIONI = (
+    "check_interval_minutes",
+    "festivi",
+    "theme",
+    "base_path",
+    "path_map",
+    "latitude",
+    "longitude",
+    "position_map",
+    "position_schedule",
+    "meteo",
+)
+
+
+def chiedi_al_tray(comando: str, timeout: float = 2) -> str | None:
+    """La risposta del tray a un comando, o None se non risponde (non e' avviato)."""
+    try:
+        with socket.create_connection((IPC_HOST, IPC_PORT), timeout=timeout) as c:
+            c.sendall(comando.encode("utf-8") + b"\n")
+            with c.makefile("r", encoding="utf-8") as stream:
+                return stream.readline().strip()
+    except OSError:
+        return None
+
+
+def dimensione_leggibile(byte: int | None) -> str:
+    if byte is None:
+        return "?"
+    if byte < 1024 * 1024:
+        return f"{byte / 1024:.0f} KB"
+    return f"{byte / 1024 / 1024:.1f} MB".replace(".", ",")
+
+
+def descrivi_impronta(voce: dict | None) -> str:
+    if not voce:
+        return "?"
+    parti = []
+    if voce.get("larghezza"):
+        parti.append(f"{voce['larghezza']}x{voce['altezza']}")
+    parti.append(dimensione_leggibile(voce.get("byte")))
+    try:
+        quando = datetime.fromisoformat(voce["modificato"])
+        parti.append(f"modificata il {quando:%d/%m/%Y alle %H:%M}")
+    except (KeyError, ValueError):
+        pass
+    return ", ".join(parti)
+
+
+class ImpostazioniTab(tk.Frame):
+    """
+    Le impostazioni divise in sezioni, scelte dalla colonna a sinistra: se ne
+    vede una alla volta, senza scorrere una pagina lunga.
+
+    Le sezioni della configurazione non hanno un "Applica" ciascuna: i campi
+    passano nel config tutti insieme con "Salva configurazione", in basso
+    (applica()), e anche cambiando tab, cosi' l'anteprima li vede subito.
+    Una sezione con modifiche non ancora salvate ha un pallino accanto al nome.
+
+    Le azioni dello sfondo e del tray (le voci del menu del tray) valgono
+    subito e non toccano il config.json.
+    """
+
+    CONFIGURAZIONE = (
+        ("generale", "Generale"),
+        ("cartella", "Cartella immagini"),
+        ("posizione", "Posizione"),
+        ("calendario", "Calendario posizioni"),
+        ("meteo", "Meteo"),
+    )
+    AZIONI = (
+        ("sfondo", "Sfondo attuale"),
+        ("tray", "Tray e avvio"),
+    )
+    LARGHEZZA_TESTO = 640
+
+    def __init__(self, parent, config_data: dict, app):
+        super().__init__(parent, bg=BG)
+        self.config_data = config_data
+        self.app = app
+        self.hostname = socket.gethostname()
+        # Ogni sezione della configurazione: stato() e' la fotografia dei suoi
+        # campi, scrivi() li porta nel config e ritorna un errore o None.
+        self._sezioni: dict[str, tuple] = {}
+        self._pagine: dict[str, tk.Frame] = {}
+        self._voci: dict[str, tk.Label] = {}
+        self._attuale = None
+        self._ultimo_controllo = None
+        self._build()
+
+    # ── Struttura ────────────────────────────────────────────────────────────
+    def _build(self):
+        lato = tk.Frame(self, bg=BG2, width=210)
+        lato.pack(side="left", fill="y")
+        lato.pack_propagate(False)
+
+        def gruppo(testo, nota):
+            tk.Label(
+                lato,
+                text=testo,
+                bg=BG2,
+                fg=FG2,
+                font=("Segoe UI Semibold", 8),
+                anchor="w",
+            ).pack(fill="x", padx=14, pady=(16, 0))
+            tk.Label(
+                lato,
+                text=nota,
+                bg=BG2,
+                fg=FG2,
+                font=("Segoe UI", 8),
+                anchor="w",
+                justify="left",
+                wraplength=180,
+            ).pack(fill="x", padx=14, pady=(0, 4))
+
+        gruppo("CONFIGURAZIONE", "si salva con Salva configurazione")
+        for chiave, nome in self.CONFIGURAZIONE:
+            self._voce(lato, chiave, nome)
+        gruppo("AZIONI", "valgono subito")
+        for chiave, nome in self.AZIONI:
+            self._voce(lato, chiave, nome)
+
+        self._avviso = tk.Label(
+            lato,
+            text="",
+            bg=BG2,
+            fg=ACCENT,
+            font=("Segoe UI", 9),
+            justify="left",
+            anchor="w",
+            wraplength=180,
         )
-        finestra = canvas.create_window((0, 0), window=contenuto, anchor="nw")
+        self._avviso.pack(side="bottom", fill="x", padx=14, pady=14)
+
+        # Area a destra, scorrevole solo se una sezione non ci sta
+        destra = tk.Frame(self, bg=BG)
+        destra.pack(side="left", fill="both", expand=True)
+        canvas = tk.Canvas(destra, bg=BG, highlightthickness=0, borderwidth=0)
+        sb = ttk.Scrollbar(destra, orient="vertical", command=canvas.yview)
+        self._contenuto = tk.Frame(canvas, bg=BG)
+        finestra = canvas.create_window((0, 0), window=self._contenuto, anchor="nw")
         canvas.configure(yscrollcommand=sb.set)
-
-        # la scrollbar va impacchettata per prima, altrimenti il canvas la spinge fuori
-        sb.pack(side="right", fill="y")
         canvas.pack(side="left", fill="both", expand=True)
-        canvas.bind(
-            "<Configure>", lambda e: canvas.itemconfigure(finestra, width=e.width)
-        )
 
-        def _on_wheel(event):
-            # Solo se il contenuto non sta tutto nella finestra: altrimenti la
-            # rotellina lo farebbe saltellare senza motivo.
+        def adatta(_=None):
+            # La barra solo quando la sezione non ci sta
+            canvas.configure(scrollregion=canvas.bbox("all"))
+            serve = self._contenuto.winfo_reqheight() > canvas.winfo_height() > 1
+            if serve and not sb.winfo_ismapped():
+                sb.pack(side="right", fill="y", before=canvas)
+            elif not serve and sb.winfo_ismapped():
+                sb.pack_forget()
+                canvas.yview_moveto(0)
+
+        def ridimensiona(e):
+            canvas.itemconfigure(finestra, width=e.width)
+            adatta()
+
+        self._contenuto.bind("<Configure>", adatta)
+        canvas.bind("<Configure>", ridimensiona)
+        self._canvas = canvas
+
+        def rotella(event):
             if canvas.bbox("all")[3] > canvas.winfo_height():
                 canvas.yview_scroll(int(-event.delta / 120), "units")
 
-        # bind_all solo col mouse sopra la tab, come per i tag: cosi' la
-        # rotellina non scorre le impostazioni mentre si e' in un'altra tab.
-        def _esci(event):
-            # Tk manda <Leave> al canvas anche quando il puntatore passa su un
-            # campo al suo interno: si sgancia solo se e' uscito davvero.
+        # bind_all solo col mouse sopra l'area, come nelle altre tab
+        def esci(event):
             w = canvas.winfo_containing(*canvas.winfo_pointerxy())
             dentro = str(canvas)
             if w is None or not (str(w) == dentro or str(w).startswith(dentro + ".")):
                 canvas.unbind_all("<MouseWheel>")
 
-        canvas.bind("<Enter>", lambda e: canvas.bind_all("<MouseWheel>", _on_wheel))
-        canvas.bind("<Leave>", _esci)
+        canvas.bind("<Enter>", lambda e: canvas.bind_all("<MouseWheel>", rotella))
+        canvas.bind("<Leave>", esci)
 
-        inner = tk.Frame(contenuto, bg=BG)
-        inner.pack(padx=24, pady=24, anchor="nw", fill="x")
+        for chiave, _ in self.CONFIGURAZIONE + self.AZIONI:
+            pagina = tk.Frame(self._contenuto, bg=BG)
+            getattr(self, f"_pagina_{chiave}")(pagina)
+            self._pagine[chiave] = pagina
 
-        # Intervallo
-        tk.Label(
-            inner,
-            text="Intervallo controllo (minuti):",
-            bg=BG,
+        # Le fotografie "salvate" stanno nella finestra principale, cosi'
+        # sopravvivono al cambio di tema, che ricrea la tab
+        salvate = self.app._impostazioni_salvate
+        for chiave, (stato, _) in self._sezioni.items():
+            salvate.setdefault(chiave, stato())
+        self._segna()
+
+        self.mostra(getattr(self.app, "_sezione_impostazioni", None) or "generale")
+
+    def _voce(self, lato, chiave, nome):
+        voce = tk.Label(
+            lato,
+            text=nome,
+            bg=BG2,
             fg=FG,
             font=("Segoe UI", 10),
-        ).grid(row=4, column=0, sticky="w", pady=8)
+            anchor="w",
+            padx=14,
+            pady=6,
+            cursor="hand2",
+        )
+        voce.pack(fill="x")
+        voce.bind("<Button-1>", lambda e: self.mostra(chiave))
+        voce.bind("<Enter>", lambda e: chiave != self._attuale and voce.config(bg=BG3))
+        voce.bind("<Leave>", lambda e: chiave != self._attuale and voce.config(bg=BG2))
+        voce.nome = nome
+        self._voci[chiave] = voce
 
-        self._interval_var = tk.IntVar(
-            value=self.config_data.get("check_interval_minutes", 5)
+    def mostra(self, chiave: str):
+        if chiave not in self._pagine:
+            chiave = "generale"
+        if self._attuale in self._pagine:
+            self._pagine[self._attuale].pack_forget()
+        self._attuale = chiave
+        self.app._sezione_impostazioni = chiave
+        self._pagine[chiave].pack(fill="both", expand=True, padx=24, pady=20)
+        self._canvas.yview_moveto(0)
+        for k, voce in self._voci.items():
+            scelta = k == chiave
+            voce.config(
+                bg=BG if scelta else BG2,
+                fg=ACCENT if scelta else FG,
+                font=("Segoe UI Semibold", 10) if scelta else ("Segoe UI", 10),
+            )
+        if chiave == "sfondo":
+            self._aggiorna_info_sfondo()
+        elif chiave == "tray":
+            self._aggiorna_stato_tray()
+
+    # ── Mattoni delle pagine ─────────────────────────────────────────────────
+    def _titolo(self, pagina, testo, sotto=""):
+        tk.Label(
+            pagina, text=testo, bg=BG, fg=ACCENT, font=("Segoe UI Semibold", 14)
+        ).pack(anchor="w")
+        if sotto:
+            self._nota(pagina).config(text=sotto)
+
+    def _riquadro(self, pagina, testo) -> tk.Frame:
+        tk.Label(pagina, text=testo, bg=BG, fg=FG, font=("Segoe UI Semibold", 11)).pack(
+            anchor="w", pady=(18, 4)
+        )
+        f = tk.Frame(pagina, bg=BG)
+        f.pack(anchor="w", fill="x", padx=(10, 0))
+        return f
+
+    def _nota(self, parent, testo="", **pack) -> tk.Label:
+        lbl = tk.Label(
+            parent,
+            text=testo,
+            bg=BG,
+            fg=FG2,
+            font=("Segoe UI", 9),
+            justify="left",
+            anchor="w",
+            wraplength=self.LARGHEZZA_TESTO,
+        )
+        pack.setdefault("anchor", "w")
+        pack.setdefault("pady", (2, 0))
+        lbl.pack(**pack)
+        return lbl
+
+    def _campo(self, parent, var, width, **kw) -> tk.Entry:
+        return tk.Entry(
+            parent,
+            textvariable=var,
+            bg=ENTRY_BG,
+            fg=FG,
+            insertbackground=FG,
+            relief="flat",
+            width=width,
+            font=("Segoe UI", 10),
+            **kw,
+        )
+
+    def _etichetta(self, parent, testo) -> tk.Label:
+        return tk.Label(parent, text=testo, bg=BG, fg=FG, font=("Segoe UI", 10))
+
+    def _sezione(self, chiave, stato, scrivi, variabili):
+        """Registra una sezione della configurazione e ne segue le modifiche."""
+        self._sezioni[chiave] = (stato, scrivi)
+        for v in variabili:
+            v.trace_add("write", lambda *_: self.after_idle(self._segna))
+
+    # ── Salvataggio ──────────────────────────────────────────────────────────
+    def applica(self, silenzioso: bool = False) -> bool:
+        """
+        Porta nel config i campi di tutte le sezioni. Con un campo non valido
+        mostra la sezione e l'errore e ritorna False; silenzioso=True (al
+        cambio di tab) salta quella sezione senza dire niente.
+
+        Ogni scrivi() tocca il config solo se il valore e' davvero diverso,
+        cosi' un salvataggio non riscrive chiavi che nessuno ha cambiato.
+        """
+        prima = json.dumps(
+            {k: self.config_data.get(k) for k in CHIAVI_IMPOSTAZIONI}, sort_keys=True
+        )
+        for chiave, (_, scrivi) in self._sezioni.items():
+            errore = scrivi()
+            if errore and not silenzioso:
+                self.app._nb.select(self.master)
+                self.mostra(chiave)
+                messagebox.showerror("Impostazioni", errore)
+                return False
+        dopo = json.dumps(
+            {k: self.config_data.get(k) for k in CHIAVI_IMPOSTAZIONI}, sort_keys=True
+        )
+        if dopo != prima:
+            self._stato_calendario()
+            if hasattr(self.app, "_preview_tab"):
+                self.app._preview_tab._calcola()
+        return True
+
+    def salvato(self):
+        """Dopo il salvataggio su file: niente piu' pallini."""
+        for chiave, (stato, _) in self._sezioni.items():
+            self.app._impostazioni_salvate[chiave] = stato()
+        self._segna()
+
+    def _segna(self):
+        """Il pallino accanto alle sezioni con modifiche non salvate."""
+        try:
+            salvate = self.app._impostazioni_salvate
+            sporche = [
+                k
+                for k, (stato, _) in self._sezioni.items()
+                if stato() != salvate.get(k)
+            ]
+            for k, voce in self._voci.items():
+                voce.config(text=voce.nome + ("  ●" if k in sporche else ""))
+            self._avviso.config(
+                text=(
+                    "● Modifiche non salvate: premi Salva configurazione, in basso a destra."
+                    if sporche
+                    else ""
+                )
+            )
+        except tk.TclError:
+            pass  # tab gia' distrutta (cambio di tema)
+
+    # ── Generale ─────────────────────────────────────────────────────────────
+    def _pagina_generale(self, p):
+        self._titolo(p, "Generale")
+
+        griglia = tk.Frame(p, bg=BG)
+        griglia.pack(anchor="w", pady=(14, 0))
+
+        self._etichetta(griglia, "Tema dell'editor:").grid(
+            row=0, column=0, sticky="w", pady=6
+        )
+        self._tema_var = tk.StringVar(
+            value=TEMI.get(self.config_data.get("theme"), TEMI["dark"])
+        )
+        cb = ttk.Combobox(
+            griglia,
+            textvariable=self._tema_var,
+            values=list(TEMI.values()),
+            width=22,
+            state="readonly",
+        )
+        cb.grid(row=0, column=1, sticky="w", padx=12)
+        cb.bind("<<ComboboxSelected>>", self._cambia_tema)
+
+        self._etichetta(griglia, "Ricalcola lo sfondo ogni (minuti):").grid(
+            row=1, column=0, sticky="w", pady=6
+        )
+        self._intervallo_var = tk.StringVar(
+            value=str(self.config_data.get("check_interval_minutes", 5))
         )
         tk.Spinbox(
-            inner,
+            griglia,
             from_=1,
             to=60,
-            textvariable=self._interval_var,
+            textvariable=self._intervallo_var,
             width=6,
             bg=ENTRY_BG,
             fg=FG,
@@ -744,112 +1099,101 @@ class ChametigerEditor(tk.Tk):
             buttonbackground=BG3,
             relief="flat",
             font=("Segoe UI", 10),
-        ).grid(row=4, column=1, padx=12, sticky="w")
+        ).grid(row=1, column=1, sticky="w", padx=12)
 
-        def apply_interval():
-            self.config_data["check_interval_minutes"] = self._interval_var.get()
-
-        ttk.Button(inner, text="Applica", command=apply_interval).grid(
-            row=4, column=2, padx=4
+        self._nota(
+            p,
+            "Il tema cambia subito, per provarlo; resta ai prossimi avvii dopo "
+            "Salva configurazione. L'intervallo dice ogni quanto il tray controlla "
+            "la fascia attiva: un cambio di fascia arriva al massimo con questo ritardo.",
         )
 
-        # Feste nazionali: nel config, cosi' valgono uguali su tutti i dispositivi
         festivi0 = self.config_data.get("festivi")
         festivi0 = festivi0 if isinstance(festivi0, dict) else {}
+        paese = str(festivi0.get("paese") or "IT").upper()
+        if paese not in date_mobili.PAESI_FESTIVI:
+            paese = "IT"
         self._festivi_var = tk.BooleanVar(value=bool(festivi0.get("attivo")))
-        paese0 = str(festivi0.get("paese") or "IT").upper()
-        if paese0 not in date_mobili.PAESI_FESTIVI:
-            paese0 = "IT"
 
-        def applica_festivi():
-            self.config_data["festivi"] = {
-                "attivo": bool(self._festivi_var.get()),
-                "paese": paese0,
-            }
-            if hasattr(self, "_preview_tab"):
-                self._preview_tab._calcola()
-
+        f = self._riquadro(p, "Feste nazionali")
         ttk.Checkbutton(
-            inner,
-            text=f"Feste nazionali come festivi ({date_mobili.PAESI_FESTIVI[paese0]})",
+            f,
+            text=f"Feste nazionali come festivi ({date_mobili.PAESI_FESTIVI[paese]})",
             variable=self._festivi_var,
-            command=applica_festivi,
-        ).grid(row=5, column=0, columnspan=3, sticky="w", pady=(8, 0))
-        tk.Label(
-            inner,
-            text="Nelle feste \"rosse\" (8 dicembre, 25 aprile, Pasquetta...) valgono le fasce "
-            "Festivi e gli override\ndella domenica, come di domenica. Se un evento copre il "
-            "giorno (es. Natale) vince l'evento,\ncome sempre. Premi \"Salva configurazione\" "
-            "per mandarlo a tutti i dispositivi.",
-            bg=BG,
-            fg=FG2,
-            font=("Segoe UI", 9),
-            justify="left",
-        ).grid(row=6, column=0, columnspan=3, sticky="w", pady=(2, 8))
-
-        # Qui c'era "Memoria estrazioni (giorni)", rimossa nella 3.0: prometteva di
-        # influenzare quali immagini uscivano, ma la scelta viene dal mazzo e non
-        # guarda log.json. Restava un solo effetto, la potatura dello storico, che
-        # non e' una decisione da lasciare all'utente. La chiave history_days nel
-        # config continua a essere rispettata se c'e'; senza, vale il default di
-        # app.DEFAULT_HISTORY_DAYS.
-
-        # Tema
-        tk.Label(
-            inner, text="Tema interfaccia:", bg=BG, fg=FG, font=("Segoe UI", 10)
-        ).grid(row=7, column=0, sticky="w", pady=8)
-
-        self._theme_var = tk.StringVar(
-            value=TEMI.get(self.config_data.get("theme"), TEMI["dark"])
-        )
-        ttk.Combobox(
-            inner,
-            textvariable=self._theme_var,
-            values=list(TEMI.values()),
-            width=20,
-            state="readonly",
-        ).grid(row=7, column=1, padx=12, sticky="w")
-
-        def apply_and_restart():
-            self.config_data["theme"] = next(
-                k for k, v in TEMI.items() if v == self._theme_var.get()
-            )
-            # after_idle: non distruggere il pulsante mentre sta ancora gestendo il click
-            self.after_idle(self._rebuild_ui)
-            messagebox.showinfo(
-                "Tema",
-                'Tema applicato.\nPremi "Salva configurazione" per mantenerlo ai prossimi avvii.',
-            )
-
-        ttk.Button(inner, text="Applica", command=apply_and_restart).grid(
-            row=7, column=2, padx=4
+        ).pack(anchor="w")
+        self._nota(
+            f,
+            'Nelle feste "rosse" (8 dicembre, 25 aprile, Pasquetta...) valgono le '
+            "fasce Festivi e gli override della domenica, come di domenica. Se un evento "
+            "copre il giorno (es. Natale) vince l'evento, come sempre. Accendile solo "
+            "quando tutti i PC e il telefono sono aggiornati.",
         )
 
-        # Cartella base
-        # Cartella base delle immagini
-        hostname = socket.gethostname()
+        def stato():
+            return (
+                self._intervallo_var.get().strip(),
+                self._festivi_var.get(),
+                self._tema_var.get(),
+            )
 
-        tk.Label(
-            inner,
-            text="Cartella base delle immagini:",
-            bg=BG,
-            fg=FG,
-            font=("Segoe UI", 10),
-        ).grid(row=8, column=0, sticky="w", pady=(16, 4))
+        def scrivi():
+            try:
+                minuti = int(self._intervallo_var.get().strip())
+            except ValueError:
+                return "Generale: l'intervallo di controllo deve essere un numero di minuti."
+            if not 1 <= minuti <= 60:
+                return "Generale: l'intervallo di controllo va da 1 a 60 minuti."
+            if self.config_data.get("check_interval_minutes", 5) != minuti:
+                self.config_data["check_interval_minutes"] = minuti
 
+            attivo = bool(self._festivi_var.get())
+            vecchio = self.config_data.get("festivi")
+            vecchio = vecchio if isinstance(vecchio, dict) else None
+            if vecchio is None and not attivo:
+                return None  # spente e mai accese: niente chiave nel config
+            if (
+                vecchio is None
+                or bool(vecchio.get("attivo")) != attivo
+                or vecchio.get("paese") != paese
+            ):
+                nuovo = dict(vecchio or {})
+                nuovo.update(attivo=attivo, paese=paese)
+                self.config_data["festivi"] = nuovo
+            return None
+
+        self._sezione(
+            "generale",
+            stato,
+            scrivi,
+            (self._intervallo_var, self._festivi_var, self._tema_var),
+        )
+
+    def _cambia_tema(self, _=None):
+        chiave = next(k for k, v in TEMI.items() if v == self._tema_var.get())
+        if self.config_data.get("theme", "dark") == chiave:
+            return
+        # Il tema ricrea tutta la GUI: prima i campi delle altre sezioni nel
+        # config, altrimenti le modifiche non salvate andrebbero perse
+        self.applica(silenzioso=True)
+        self.config_data["theme"] = chiave
+        # after_idle: non distruggere la combobox mentre gestisce l'evento
+        self.app.after_idle(self.app._rebuild_ui)
+
+    # ── Cartella immagini ────────────────────────────────────────────────────
+    def _pagina_cartella(self, p):
+        self._titolo(
+            p,
+            "Cartella immagini",
+            "La cartella dove stanno le immagini su questo PC: la copia sincronizzata da "
+            "Google Drive. I nomi nella libreria sono relativi a questa cartella.",
+        )
+        f = self._riquadro(p, "Percorso")
+        riga = tk.Frame(f, bg=BG)
+        riga.pack(anchor="w", fill="x")
         self._base_var = tk.StringVar(value=current_base_path(self.config_data))
-        tk.Entry(
-            inner,
-            textvariable=self._base_var,
-            bg=ENTRY_BG,
-            fg=FG,
-            insertbackground=FG,
-            relief="flat",
-            width=52,
-            font=("Segoe UI", 9),
-        ).grid(row=9, column=0, columnspan=2, sticky="w", pady=2)
+        self._campo(riga, self._base_var, 60).pack(side="left")
 
-        def browse_base():
+        def sfoglia():
             path = filedialog.askdirectory(
                 title="Scegli la cartella base delle immagini",
                 initialdir=self._base_var.get() or None,
@@ -857,208 +1201,218 @@ class ChametigerEditor(tk.Tk):
             if path:
                 self._base_var.set(path)
 
-        ttk.Button(inner, text="Sfoglia...", command=browse_base).grid(
-            row=9, column=2, padx=4
-        )
+        ttk.Button(riga, text="Sfoglia...", command=sfoglia).pack(side="left", padx=8)
 
-        self._base_only_here = tk.BooleanVar(
-            value=hostname in self.config_data.get("path_map", {})
+        self._base_qui = tk.BooleanVar(
+            value=self.hostname in (self.config_data.get("path_map") or {})
         )
         ttk.Checkbutton(
-            inner,
-            text=f"Vale solo per questo PC ({hostname})",
-            variable=self._base_only_here,
-        ).grid(row=10, column=0, columnspan=3, sticky="w", pady=(4, 0))
+            f,
+            text=f"Vale solo per questo PC ({self.hostname})",
+            variable=self._base_qui,
+        ).pack(anchor="w", pady=(8, 0))
+        stato_cartella = self._nota(f, pady=(6, 0))
+        self._nota(
+            f,
+            "Senza la casella si cambia la cartella comune (base_path), che vale per "
+            "tutti i PC che non ne hanno una propria.",
+            pady=(6, 0),
+        )
 
-        def apply_base():
-            path = self._base_var.get().strip().replace("\\", "/").rstrip("/")
+        def normalizza(testo):
+            return testo.strip().replace("\\", "/").rstrip("/")
+
+        def controlla(*_):
+            path = normalizza(self._base_var.get())
             if not path:
-                self._base_status.config(text="Percorso vuoto.", fg=DANGER)
-                return
-
-            path_map = self.config_data.setdefault("path_map", {})
-            if self._base_only_here.get():
-                path_map[hostname] = path
+                stato_cartella.config(text="Percorso vuoto.", fg=DANGER)
+            elif Path(path).is_dir():
+                stato_cartella.config(
+                    text="La cartella esiste su questo PC.", fg=SUCCESS
+                )
             else:
-                self.config_data["base_path"] = path
-                path_map.pop(hostname, None)
-
-            if Path(path).is_dir():
-                self._base_status.config(text=f"Cartella impostata: {path}", fg=SUCCESS)
-            else:
-                self._base_status.config(
-                    text=f"Impostata, ma la cartella non esiste: {path}", fg=DANGER
+                stato_cartella.config(
+                    text="La cartella non esiste su questo PC.", fg=DANGER
                 )
 
-        ttk.Button(inner, text="Applica cartella", command=apply_base).grid(
-            row=11, column=0, sticky="w", pady=(8, 0)
+        self._base_var.trace_add("write", controlla)
+        controlla()
+
+        def stato():
+            return (normalizza(self._base_var.get()), self._base_qui.get())
+
+        def scrivi():
+            path, qui = stato()
+            if not path:
+                return "Cartella immagini: il percorso e' vuoto."
+            path_map = self.config_data.get("path_map") or {}
+            attuale = (
+                normalizza(current_base_path(self.config_data)),
+                self.hostname in path_map,
+            )
+            if (path, qui) == attuale:
+                return None
+            path_map = self.config_data.setdefault("path_map", {})
+            if qui:
+                path_map[self.hostname] = path
+            else:
+                self.config_data["base_path"] = path
+                path_map.pop(self.hostname, None)
+            return None
+
+        self._sezione("cartella", stato, scrivi, (self._base_var, self._base_qui))
+
+    # ── Posizione ────────────────────────────────────────────────────────────
+    def _pagina_posizione(self, p):
+        self._titolo(
+            p,
+            "Posizione",
+            "Per alba, tramonto e crepuscolo, e per il meteo. Servono alle fasce ancorate al "
+            "sole (sunset-40m, dawn-20m): con le coordinate sbagliate le fasce serali cadono "
+            "nell'ora sbagliata. In posti diversi le immagini restano le stesse e cambiano "
+            "solo gli orari.",
         )
-
-        # ── Coordinate per gli orari solari ─────────────────────────────────
-        tk.Label(
-            inner,
-            text="Posizione (per alba, tramonto e crepuscolo)",
-            bg=BG,
-            fg=ACCENT,
-            font=("Segoe UI Semibold", 11),
-        ).grid(row=13, column=0, columnspan=3, sticky="w", pady=(24, 6))
-
-        coord = tk.Frame(inner, bg=BG)
-        coord.grid(row=14, column=0, columnspan=3, sticky="w")
+        f = self._riquadro(p, "Coordinate")
+        riga = tk.Frame(f, bg=BG)
+        riga.pack(anchor="w")
 
         # I campi mostrano le coordinate di QUESTO PC, comprese quelle proprie,
-        # ma non quelle del calendario: applica_coord le salverebbe come fisse
+        # ma non quelle del calendario: scrivi() le salverebbe come fisse
         lat_pc, lon_pc = sun.coords(self.config_data, calendario=False)
-
-        tk.Label(coord, text="Latitudine", bg=BG, fg=FG, font=("Segoe UI", 10)).pack(
-            side="left"
-        )
         self._lat_var = tk.StringVar(value=str(lat_pc))
-        tk.Entry(
-            coord,
-            textvariable=self._lat_var,
-            bg=ENTRY_BG,
-            fg=FG,
-            insertbackground=FG,
-            relief="flat",
-            width=11,
-            font=("Segoe UI", 10),
-        ).pack(side="left", padx=(6, 16))
-
-        tk.Label(coord, text="Longitudine", bg=BG, fg=FG, font=("Segoe UI", 10)).pack(
-            side="left"
-        )
         self._lon_var = tk.StringVar(value=str(lon_pc))
-        tk.Entry(
-            coord,
-            textvariable=self._lon_var,
-            bg=ENTRY_BG,
-            fg=FG,
-            insertbackground=FG,
-            relief="flat",
-            width=11,
-            font=("Segoe UI", 10),
-        ).pack(side="left", padx=6)
+        self._etichetta(riga, "Latitudine").pack(side="left")
+        self._campo(riga, self._lat_var, 11).pack(side="left", padx=(6, 16))
+        self._etichetta(riga, "Longitudine").pack(side="left")
+        self._campo(riga, self._lon_var, 11).pack(side="left", padx=6)
 
-        citta = CITTA
-
-        def imposta_citta(_=None):
-            nome = self._citta_var.get()
-            if nome in citta:
-                lat, lon = citta[nome]
-                self._lat_var.set(str(lat))
-                self._lon_var.set(str(lon))
-                applica_coord()
-
-        tk.Label(coord, text="oppure", bg=BG, fg=FG2, font=("Segoe UI", 9)).pack(
+        tk.Label(riga, text="oppure", bg=BG, fg=FG2, font=("Segoe UI", 9)).pack(
             side="left", padx=(16, 6)
         )
-        self._citta_var = tk.StringVar()
-        cb_citta = ttk.Combobox(
-            coord,
-            textvariable=self._citta_var,
-            values=sorted(citta),
+        citta_var = tk.StringVar()
+        cb = ttk.Combobox(
+            riga,
+            textvariable=citta_var,
+            values=sorted(CITTA),
             width=12,
             state="readonly",
         )
-        cb_citta.pack(side="left")
-        cb_citta.bind("<<ComboboxSelected>>", imposta_citta)
+        cb.pack(side="left")
 
-        self._coord_status = tk.Label(
-            inner, bg=BG, fg=FG2, font=("Segoe UI", 9), justify="left", anchor="w"
+        def scegli_citta(_=None):
+            if citta_var.get() in CITTA:
+                lat, lon = CITTA[citta_var.get()]
+                self._lat_var.set(str(lat))
+                self._lon_var.set(str(lon))
+
+        cb.bind("<<ComboboxSelected>>", scegli_citta)
+
+        self._coord_qui = tk.BooleanVar(
+            value=self.hostname in (self.config_data.get("position_map") or {})
         )
-        self._coord_status.grid(row=16, column=0, columnspan=3, sticky="w", pady=(6, 0))
+        ttk.Checkbutton(
+            f,
+            text=f"Vale solo per questo PC ({self.hostname})",
+            variable=self._coord_qui,
+        ).pack(anchor="w", pady=(8, 0))
+        orari = self._nota(f, pady=(8, 0))
+        self._nota(
+            f,
+            "Senza la casella si cambiano le coordinate comuni, che sono anche il "
+            "riferimento del conteggio: i mazzi di tutti i dispositivi si spostano, una volta.",
+            pady=(6, 0),
+        )
 
-        def applica_coord():
+        def leggi():
+            lat = float(self._lat_var.get().strip().replace(",", "."))
+            lon = float(self._lon_var.get().strip().replace(",", "."))
+            return lat, lon
+
+        def mostra_orari(*_):
             try:
-                lat = float(self._lat_var.get().strip().replace(",", "."))
-                lon = float(self._lon_var.get().strip().replace(",", "."))
+                lat, lon = leggi()
             except ValueError:
-                self._coord_status.config(text="Coordinate non numeriche.", fg=DANGER)
+                orari.config(text="Coordinate non numeriche.", fg=DANGER)
                 return
             if not (-90 <= lat <= 90 and -180 <= lon <= 180):
-                self._coord_status.config(
+                orari.config(
                     text="Latitudine fra -90 e 90, longitudine fra -180 e 180.",
                     fg=DANGER,
                 )
                 return
-            posizioni = self.config_data.setdefault("position_map", {})
-            if self._coord_only_here.get():
-                posizioni[hostname] = {"latitude": lat, "longitude": lon}
-            else:
-                self.config_data["latitude"] = lat
-                self.config_data["longitude"] = lon
-                posizioni.pop(hostname, None)
-            if not posizioni:
-                self.config_data.pop("position_map")  # niente chiave vuota nel config
-            orari = sun.sun_times(date.today(), lat, lon)
+            t = sun.sun_times(date.today(), lat, lon)
 
             def hm(k):
-                v = orari.get(k)
+                v = t.get(k)
                 return v.strftime("%H:%M") if v else "n.d."
 
-            self._coord_status.config(
-                text=f"Oggi qui: crepuscolo {hm('dawn')}, alba {hm('sunrise')}, "
-                f"mezzogiorno solare {hm('noon')}, tramonto {hm('sunset')}, "
-                f"crepuscolo serale {hm('dusk')}.\n"
+            orari.config(
+                text=f"Oggi qui: crepuscolo {hm('dawn')}, alba {hm('sunrise')}, mezzogiorno "
+                f"solare {hm('noon')}, tramonto {hm('sunset')}, crepuscolo serale {hm('dusk')}. "
                 "L'ora legale e' gia' compresa: la applica il sistema operativo.",
                 fg=SUCCESS,
             )
-            if hasattr(self, "_preview_tab"):
-                self._preview_tab._calcola()
 
-        # Riga del pulsante: un frame suo, perche' la casella e' lunga e in
-        # colonna 1 allargherebbe la griglia di tutte le impostazioni.
-        riga_coord = tk.Frame(inner, bg=BG)
-        riga_coord.grid(row=15, column=0, columnspan=3, sticky="w", pady=(8, 0))
-        ttk.Button(riga_coord, text="Applica posizione", command=applica_coord).pack(
-            side="left"
+        self._lat_var.trace_add("write", mostra_orari)
+        self._lon_var.trace_add("write", mostra_orari)
+        mostra_orari()
+
+        def stato():
+            return (
+                self._lat_var.get().strip(),
+                self._lon_var.get().strip(),
+                self._coord_qui.get(),
+            )
+
+        def scrivi():
+            try:
+                lat, lon = leggi()
+            except ValueError:
+                return "Posizione: le coordinate devono essere numeri."
+            if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+                return "Posizione: latitudine fra -90 e 90, longitudine fra -180 e 180."
+            qui = self._coord_qui.get()
+            lat0, lon0 = sun.coords(self.config_data, calendario=False)
+            gia_qui = self.hostname in (self.config_data.get("position_map") or {})
+            if abs(lat - lat0) < 1e-9 and abs(lon - lon0) < 1e-9 and qui == gia_qui:
+                return None
+            posizioni = self.config_data.setdefault("position_map", {})
+            if qui:
+                posizioni[self.hostname] = {"latitude": lat, "longitude": lon}
+            else:
+                self.config_data["latitude"] = lat
+                self.config_data["longitude"] = lon
+                posizioni.pop(self.hostname, None)
+            if not posizioni:
+                self.config_data.pop("position_map")  # niente chiave vuota nel config
+            return None
+
+        self._sezione(
+            "posizione", stato, scrivi, (self._lat_var, self._lon_var, self._coord_qui)
         )
-        self._coord_only_here = tk.BooleanVar(
-            value=hostname in (self.config_data.get("position_map") or {})
+
+    # ── Calendario delle posizioni ───────────────────────────────────────────
+    def _pagina_calendario(self, p):
+        self._titolo(
+            p,
+            "Calendario delle posizioni",
+            "Una posizione per giorno della settimana, solo per questo PC: il telefono usa "
+            "sempre la sua. Per i giorni scelti vale la posizione del calendario, per gli "
+            "altri quella normale. Si passa alla posizione del giorno dopo a mezzanotte.",
         )
+        cal = (self.config_data.get("position_schedule") or {}).get(self.hostname) or {}
+        salvati = cal.get("days") or {}
+
+        f = self._riquadro(p, "Giorni")
+        self._cal_attivo = tk.BooleanVar(value=bool(cal.get("enabled")))
         ttk.Checkbutton(
-            riga_coord,
-            text=f"Vale solo per questo PC ({hostname})",
-            variable=self._coord_only_here,
-        ).pack(side="left", padx=(16, 0))
-
-        tk.Label(
-            inner,
-            text="Servono alle fasce ancorate al sole (sunset-40m, dawn-20m) e al meteo:\n"
-            "con le coordinate sbagliate le fasce serali cadono nell'ora sbagliata.\n"
-            "In posti diversi le immagini restano le stesse e cambiano solo gli orari.\n"
-            "Senza la casella si cambiano le coordinate comuni, che sono anche il\n"
-            "riferimento del conteggio: i mazzi di tutti i dispositivi si spostano, una volta.",
-            bg=BG,
-            fg=FG2,
-            font=("Segoe UI", 9),
-            justify="left",
-        ).grid(row=17, column=0, columnspan=3, sticky="w", pady=(4, 0))
-
-        applica_coord()
-
-        # ── Calendario delle posizioni (solo PC) ────────────────────────────
-        tk.Label(
-            inner,
-            text="Calendario delle posizioni (solo PC)",
-            bg=BG,
-            fg=ACCENT,
-            font=("Segoe UI Semibold", 11),
-        ).grid(row=18, column=0, columnspan=3, sticky="w", pady=(24, 6))
-
-        cal_salvato = (self.config_data.get("position_schedule") or {}).get(hostname) or {}
-        giorni_salvati = cal_salvato.get("days") or {}
-
-        self._cal_attivo = tk.BooleanVar(value=bool(cal_salvato.get("enabled")))
-        ttk.Checkbutton(
-            inner,
-            text=f"Usa il calendario su questo PC ({hostname})",
+            f,
+            text=f"Usa il calendario su questo PC ({self.hostname})",
             variable=self._cal_attivo,
-        ).grid(row=19, column=0, columnspan=3, sticky="w")
+        ).pack(anchor="w")
 
-        griglia = tk.Frame(inner, bg=BG)
-        griglia.grid(row=20, column=0, columnspan=3, sticky="w", pady=(6, 0))
+        griglia = tk.Frame(f, bg=BG)
+        griglia.pack(anchor="w", pady=(8, 0))
 
         NORMALE = "(posizione normale)"
         ALTRA = "Altra (coordinate)"
@@ -1075,38 +1429,36 @@ class ChametigerEditor(tk.Tk):
                 row=0, column=col, sticky="w", padx=(8, 0)
             )
 
-        self._cal_righe = {}
+        righe = {}
+        variabili = [self._cal_attivo]
         for i, chiave in enumerate(sun.GIORNI, start=1):
-            voce = giorni_salvati.get(chiave) or {}
+            voce = salvati.get(chiave) or {}
             try:
-                lat0 = float(voce["latitude"])
-                lon0 = float(voce["longitude"])
-                scelta0 = nome_di(lat0, lon0)
-                testo_lat, testo_lon = str(lat0), str(lon0)
+                lat0, lon0 = float(voce["latitude"]), float(voce["longitude"])
+                scelta0, t_lat, t_lon = nome_di(lat0, lon0), str(lat0), str(lon0)
             except (KeyError, TypeError, ValueError):
-                scelta0, testo_lat, testo_lon = NORMALE, "", ""
+                scelta0, t_lat, t_lon = NORMALE, "", ""
 
-            tk.Label(
-                griglia, text=WEEKDAYS_IT[chiave], bg=BG, fg=FG, font=("Segoe UI", 10)
-            ).grid(row=i, column=0, sticky="w", pady=2)
-            v_scelta = tk.StringVar(value=scelta0)
-            v_lat = tk.StringVar(value=testo_lat)
-            v_lon = tk.StringVar(value=testo_lon)
+            self._etichetta(griglia, WEEKDAYS_IT[chiave]).grid(
+                row=i, column=0, sticky="w", pady=2
+            )
+            v_scelta, v_lat, v_lon = (
+                tk.StringVar(value=scelta0),
+                tk.StringVar(value=t_lat),
+                tk.StringVar(value=t_lon),
+            )
             cb = ttk.Combobox(
-                griglia, textvariable=v_scelta, values=scelte, width=18, state="readonly"
+                griglia,
+                textvariable=v_scelta,
+                values=scelte,
+                width=18,
+                state="readonly",
             )
             cb.grid(row=i, column=1, sticky="w", padx=(8, 0), pady=2)
             for col, var in ((2, v_lat), (3, v_lon)):
-                tk.Entry(
-                    griglia,
-                    textvariable=var,
-                    bg=ENTRY_BG,
-                    fg=FG,
-                    insertbackground=FG,
-                    relief="flat",
-                    width=11,
-                    font=("Segoe UI", 10),
-                ).grid(row=i, column=col, sticky="w", padx=(8, 0), pady=2)
+                self._campo(griglia, var, 11).grid(
+                    row=i, column=col, sticky="w", padx=(8, 0), pady=2
+                )
 
             def scelta_cambiata(_=None, v_scelta=v_scelta, v_lat=v_lat, v_lon=v_lon):
                 nome = v_scelta.get()
@@ -1118,109 +1470,97 @@ class ChametigerEditor(tk.Tk):
                     v_lon.set("")
 
             cb.bind("<<ComboboxSelected>>", scelta_cambiata)
-            self._cal_righe[chiave] = (v_scelta, v_lat, v_lon)
+            righe[chiave] = (v_scelta, v_lat, v_lon)
+            variabili += [v_scelta, v_lat, v_lon]
 
-        self._cal_status = tk.Label(
-            inner, bg=BG, fg=FG2, font=("Segoe UI", 9), justify="left", anchor="w"
+        self._cal_stato = self._nota(f, pady=(8, 0))
+        self._nota(
+            f,
+            "La posizione cambia gli orari delle fasce solari e il meteo, non le "
+            "immagini: quelle sono le stesse in ogni posto.",
+            pady=(6, 0),
         )
 
-        def stato_calendario(prefisso="", colore=FG2):
-            lat, lon = sun.coords(self.config_data)
-            voce = sun.posizione_del_calendario(self.config_data)
-            oggi = WEEKDAYS_IT[sun.GIORNI[date.today().weekday()]].lower()
-            if voce is not None:
-                nome = str(voce.get("name") or "").strip()
-                da_dove = f"dal calendario ({oggi}{' ' + nome if nome else ''})"
-            else:
-                da_dove = "posizione normale"
-            self._cal_status.config(
-                text=f"{prefisso}Oggi questo PC usa {lat:.4f}, {lon:.4f}: {da_dove}.",
-                fg=colore,
+        def stato():
+            return (self._cal_attivo.get(),) + tuple(
+                (s.get(), la.get().strip(), lo.get().strip())
+                for s, la, lo in righe.values()
             )
 
-        def applica_calendario():
+        def scrivi():
             giorni = {}
-            for chiave, (v_scelta, v_lat, v_lon) in self._cal_righe.items():
-                nome = v_scelta.get()
-                testo_lat = v_lat.get().strip().replace(",", ".")
-                testo_lon = v_lon.get().strip().replace(",", ".")
-                if nome == NORMALE or (not testo_lat and not testo_lon):
+            for chiave, (v_scelta, v_lat, v_lon) in righe.items():
+                t_lat = v_lat.get().strip().replace(",", ".")
+                t_lon = v_lon.get().strip().replace(",", ".")
+                if v_scelta.get() == NORMALE or (not t_lat and not t_lon):
                     continue
                 try:
-                    lat, lon = float(testo_lat), float(testo_lon)
+                    lat, lon = float(t_lat), float(t_lon)
                 except ValueError:
-                    self._cal_status.config(
-                        text=f"{WEEKDAYS_IT[chiave]}: coordinate non numeriche.", fg=DANGER
+                    return (
+                        f"Calendario, {WEEKDAYS_IT[chiave]}: coordinate non numeriche."
                     )
-                    return
                 if not (-90 <= lat <= 90 and -180 <= lon <= 180):
-                    self._cal_status.config(
-                        text=f"{WEEKDAYS_IT[chiave]}: latitudine fra -90 e 90, "
-                        "longitudine fra -180 e 180.",
-                        fg=DANGER,
+                    return (
+                        f"Calendario, {WEEKDAYS_IT[chiave]}: latitudine fra -90 e 90, "
+                        "longitudine fra -180 e 180."
                     )
-                    return
                 voce = {"latitude": lat, "longitude": lon}
                 # Il nome solo se le coordinate sono ancora quelle della citta'
-                citta = nome_di(lat, lon)
-                if citta != ALTRA:
-                    voce["name"] = citta
+                if nome_di(lat, lon) != ALTRA:
+                    voce["name"] = nome_di(lat, lon)
                 giorni[chiave] = voce
 
+            attivo = self._cal_attivo.get()
+            nuovo = {"enabled": attivo, "days": giorni} if giorni or attivo else None
+            calendari = self.config_data.get("position_schedule") or {}
+            if calendari.get(self.hostname) == nuovo:
+                return None
             calendari = self.config_data.setdefault("position_schedule", {})
-            if giorni or self._cal_attivo.get():
-                calendari[hostname] = {"enabled": self._cal_attivo.get(), "days": giorni}
+            if nuovo:
+                calendari[self.hostname] = nuovo
             else:
-                calendari.pop(hostname, None)
+                calendari.pop(self.hostname, None)
             if not calendari:
-                self.config_data.pop("position_schedule")  # niente chiave vuota nel config
-            stato_calendario("Calendario applicato. ", SUCCESS)
-            if hasattr(self, "_preview_tab"):
-                self._preview_tab._calcola()
+                self.config_data.pop(
+                    "position_schedule"
+                )  # niente chiave vuota nel config
+            return None
 
-        riga_cal = tk.Frame(inner, bg=BG)
-        riga_cal.grid(row=21, column=0, columnspan=3, sticky="w", pady=(8, 0))
-        ttk.Button(riga_cal, text="Applica calendario", command=applica_calendario).pack(
-            side="left"
+        self._sezione("calendario", stato, scrivi, variabili)
+        self._stato_calendario()
+
+    def _stato_calendario(self):
+        lat, lon = sun.coords(self.config_data)
+        voce = sun.posizione_del_calendario(self.config_data)
+        oggi = WEEKDAYS_IT[sun.GIORNI[date.today().weekday()]].lower()
+        if voce is not None:
+            nome = str(voce.get("name") or "").strip()
+            da_dove = f"dal calendario ({oggi}{' ' + nome if nome else ''})"
+        else:
+            da_dove = "posizione normale"
+        self._cal_stato.config(
+            text=f"Oggi questo PC usa {lat:.4f}, {lon:.4f}: {da_dove}."
         )
-        self._cal_status.grid(row=22, column=0, columnspan=3, sticky="w", pady=(6, 0))
 
-        tk.Label(
-            inner,
-            text="Per i giorni scelti vale la posizione del calendario, per gli altri quella\n"
-            "normale qui sopra. Si passa alla posizione del giorno dopo a mezzanotte.\n"
-            "Vale solo per i PC: il telefono usa sempre la sua posizione.\n"
-            "La posizione cambia gli orari delle fasce solari e il meteo, non le immagini:\n"
-            "quelle sono le stesse in ogni posto.",
-            bg=BG,
-            fg=FG2,
-            font=("Segoe UI", 9),
-            justify="left",
-        ).grid(row=23, column=0, columnspan=3, sticky="w", pady=(4, 0))
-
-        stato_calendario()
-
-        # ── Meteo ───────────────────────────────────────────────────────────
-        tk.Label(
-            inner,
-            text="Meteo (immagini di pioggia e temporale)",
-            bg=BG,
-            fg=ACCENT,
-            font=("Segoe UI Semibold", 11),
-        ).grid(row=28, column=0, columnspan=3, sticky="w", pady=(24, 6))
-
-        tk.Label(
-            inner,
-            text="Scarica le previsioni ogni (ore):",
-            bg=BG,
-            fg=FG,
-            font=("Segoe UI", 10),
-        ).grid(row=29, column=0, sticky="w", pady=8)
+    # ── Meteo ────────────────────────────────────────────────────────────────
+    def _pagina_meteo(self, p):
+        self._titolo(
+            p,
+            "Meteo",
+            "Le previsioni ora per ora scelgono le immagini di pioggia e temporale. Valgono "
+            "anche per il telefono, che legge lo stesso config.",
+        )
+        griglia = tk.Frame(p, bg=BG)
+        griglia.pack(anchor="w", pady=(14, 0))
 
         _, ore = meteo.impostazioni(self.config_data)
-        self._meteo_ore_var = tk.IntVar(value=int(ore))
+        self._meteo_ore_var = tk.StringVar(value=str(int(ore)))
+        self._etichetta(griglia, "Scarica le previsioni ogni (ore):").grid(
+            row=0, column=0, sticky="w", pady=6
+        )
         tk.Spinbox(
-            inner,
+            griglia,
             from_=meteo.ORE_MIN,
             to=meteo.ORE_MAX,
             textvariable=self._meteo_ore_var,
@@ -1231,85 +1571,425 @@ class ChametigerEditor(tk.Tk):
             buttonbackground=BG3,
             relief="flat",
             font=("Segoe UI", 10),
-        ).grid(row=29, column=1, padx=12, sticky="w")
+        ).grid(row=0, column=1, sticky="w", padx=12)
 
-        tk.Label(
-            inner,
-            text="Fonte delle previsioni:",
-            bg=BG,
-            fg=FG,
-            font=("Segoe UI", 10),
-        ).grid(row=30, column=0, sticky="w", pady=8)
-
-        # Il nome a schermo, la chiave nel config
+        self._etichetta(griglia, "Fonte delle previsioni:").grid(
+            row=1, column=0, sticky="w", pady=6
+        )
         self._meteo_fonte_var = tk.StringVar(
             value=meteo.FONTI[meteo.fonte(self.config_data)]
         )
-        cb_fonte = ttk.Combobox(
-            inner,
+        ttk.Combobox(
+            griglia,
             textvariable=self._meteo_fonte_var,
             values=list(meteo.FONTI.values()),
-            width=20,
+            width=22,
             state="readonly",
-        )
-        cb_fonte.grid(row=30, column=1, padx=12, sticky="w")
+        ).grid(row=1, column=1, sticky="w", padx=12)
 
-        self._meteo_status = tk.Label(
-            inner, bg=BG, fg=FG2, font=("Segoe UI", 9), justify="left", anchor="w"
+        f = self._riquadro(p, "Scarica adesso")
+        ttk.Button(
+            f,
+            text="Carica meteo",
+            command=lambda: self._azione_tray(
+                "carica_meteo", "Carica meteo", self._stato_meteo
+            ),
+        ).pack(anchor="w")
+        self._meteo_stato = self._nota(f, pady=(6, 0))
+        self._nota(
+            f,
+            "Scarica subito le previsioni senza aspettare l'orario fisso, e adegua lo "
+            "sfondo al tempo. Fino all'orario dopo questo PC avra' una previsione diversa "
+            "dagli altri dispositivi.",
+            pady=(6, 0),
         )
-        self._meteo_status.grid(row=32, column=0, columnspan=3, sticky="w", pady=(4, 0))
+        self._stato_meteo()
 
-        def stato_meteo(prefisso: str = "", colore=FG2):
-            ultimo = meteo.ultimo_download()
-            quando = ultimo.strftime("%d/%m alle %H:%M") if ultimo else "mai"
-            self._meteo_status.config(
-                text=f"{prefisso}Ultimo download: {quando}.\n"
-                'Vale dopo "Salva configurazione"; "Carica Meteo" qui o nel '
-                "menu del tray scarica subito.",
-                fg=colore,
+        def stato():
+            return (self._meteo_ore_var.get(), self._meteo_fonte_var.get())
+
+        def scrivi():
+            ore = int(self._meteo_ore_var.get())
+            fonte = next(
+                k for k, v in meteo.FONTI.items() if v == self._meteo_fonte_var.get()
             )
-
-        def applica_meteo():
-            ore = self._meteo_ore_var.get()
-            nome = self._meteo_fonte_var.get()
-            fonte = next(k for k, v in meteo.FONTI.items() if v == nome)
+            if ore == meteo.impostazioni(self.config_data)[1] and fonte == meteo.fonte(
+                self.config_data
+            ):
+                return None
             self.config_data.setdefault("meteo", {}).update(
                 aggiorna_ore=ore, fonte=fonte
             )
-            stato_meteo(f"Previsioni da {nome} ogni {ore} ore. ", SUCCESS)
+            return None
 
-        cb_fonte.bind("<<ComboboxSelected>>", lambda _=None: applica_meteo())
-
-        ttk.Button(inner, text="Applica", command=applica_meteo).grid(
-            row=29, column=2, padx=4
+        self._sezione(
+            "meteo", stato, scrivi, (self._meteo_ore_var, self._meteo_fonte_var)
         )
 
-        def carica_meteo():
+    def _stato_meteo(self):
+        try:
+            ultimo = meteo.ultimo_download()
+            quando = ultimo.strftime("%d/%m alle %H:%M") if ultimo else "mai"
+            self._meteo_stato.config(text=f"Ultimo download su questo PC: {quando}.")
+        except tk.TclError:
+            pass
+
+    # ── Comandi al tray ──────────────────────────────────────────────────────
+    def _azione_tray(self, comando: str, nome: str, dopo=None) -> bool:
+        """Manda una voce del menu al tray. Il risultato arriva nel log."""
+        risposta = chiedi_al_tray(comando)
+        if risposta is None:
+            messagebox.showerror(
+                nome,
+                "Chametiger non e' in esecuzione nel tray.\n"
+                "Avvialo da Impostazioni > Tray e avvio.",
+            )
+            return False
+        if risposta != "OK":
+            if risposta == NON_RICONOSCIUTO:
+                risposta = (
+                    "Il tray in esecuzione e' di una versione precedente.\n"
+                    "Riavvialo da Impostazioni > Tray e avvio."
+                )
+            messagebox.showerror(nome, risposta)
+            return False
+        if dopo:
+            # Il tray lavora in un suo thread: il risultato si vede fra poco
+            self.after(3000, dopo)
+        return True
+
+    def _in_background(self, lavoro, fatto):
+        """lavoro() in un thread, fatto(risultato, errore) di nuovo nel thread di Tk."""
+        esito = {}
+
+        def corri():
             try:
-                with socket.create_connection(
-                    (IPC_HOST, IPC_PORT), timeout=2
-                ) as connessione:
-                    connessione.sendall(b"carica_meteo\n")
-                    with connessione.makefile("r", encoding="utf-8") as stream:
-                        risposta = stream.readline().strip()
-            except OSError as e:
+                esito["ok"] = lavoro()
+            except Exception as e:
+                esito["errore"] = e
+
+        t = threading.Thread(target=corri, daemon=True)
+        t.start()
+
+        def attendi():
+            if t.is_alive():
+                self.after(100, attendi)
+                return
+            try:
+                fatto(esito.get("ok"), esito.get("errore"))
+            except tk.TclError:
+                pass  # tab ricreata nel frattempo (cambio di tema)
+
+        self.after(100, attendi)
+
+    # ── Sfondo attuale ───────────────────────────────────────────────────────
+    def _pagina_sfondo(self, p):
+        self._titolo(
+            p,
+            "Sfondo attuale",
+            "Le voci del menu del tray. Valgono subito e non "
+            "toccano il config.json.",
+        )
+
+        f = self._riquadro(p, "Sullo schermo adesso")
+        self._sfondo_info = self._nota(f)
+        self._sfondo_info.config(fg=FG)
+        riga = tk.Frame(f, bg=BG)
+        riga.pack(anchor="w", pady=(10, 0))
+        ttk.Button(
+            riga,
+            text="Applica adesso",
+            command=lambda: self._azione_tray(
+                "applica", "Applica adesso", self._aggiorna_info_sfondo
+            ),
+        ).pack(side="left")
+        ttk.Button(
+            riga,
+            text="Cambia immagine adesso",
+            command=lambda: self._azione_tray(
+                "cambia", "Cambia immagine adesso", self._aggiorna_info_sfondo
+            ),
+        ).pack(side="left", padx=8)
+        self._nota(
+            f,
+            "Applica adesso ricalcola la fascia attiva e reimposta lo sfondo, anche se "
+            "nel frattempo Windows l'ha cambiato. Cambia immagine adesso fa una nuova "
+            "estrazione dalla fascia attiva, senza aspettare la rotazione.",
+            pady=(6, 0),
+        )
+
+        f = self._riquadro(p, "Versione su Drive")
+        self._nota(
+            f,
+            "Se su Drive carichi una versione nuova di un'immagine con lo stesso nome "
+            "(una risoluzione piu' alta, un ritocco), Windows continua a mostrare quella "
+            "vecchia. Il controllo confronta byte per byte (md5) il file nella cartella "
+            "di Drive con quello applicato come sfondo.",
+        )
+        riga = tk.Frame(f, bg=BG)
+        riga.pack(anchor="w", pady=(10, 0))
+        self._btn_controlla = ttk.Button(
+            riga,
+            text="Controlla se e' cambiata su Drive",
+            style="Accent.TButton",
+            command=self._controlla_drive,
+        )
+        self._btn_controlla.pack(side="left")
+        self._btn_riapplica = ttk.Button(
+            riga,
+            text="Riapplica la versione di Drive",
+            command=self._riapplica,
+            state="disabled",
+        )
+        self._btn_riapplica.pack(side="left", padx=8)
+        self._esito_drive = self._nota(f, pady=(8, 0))
+        self._nota(
+            f,
+            "Conta la copia che Google Drive per desktop ha gia' sincronizzato su "
+            "questo PC: se hai appena caricato il file, aspetta che finisca la "
+            "sincronizzazione e ricontrolla.",
+            pady=(6, 0),
+        )
+
+    def _aggiorna_info_sfondo(self):
+        try:
+            windows = sfondo_attuale.sfondo_di_windows()
+            registrata = sfondo_attuale.leggi()
+            percorso = windows or (registrata or {}).get("percorso")
+            if not percorso:
+                self._sfondo_info.config(
+                    text="Non so quale sia: Windows non lo dice e Chametiger non ne ha "
+                    "ancora registrato uno."
+                )
+                return
+            righe = [Path(percorso).name, str(Path(percorso).parent)]
+            if registrata and sfondo_attuale.stesso_percorso(
+                registrata["percorso"], percorso
+            ):
+                try:
+                    quando = datetime.fromisoformat(registrata["applicato"])
+                    righe.append(
+                        f"Applicato da Chametiger il {quando:%d/%m alle %H:%M} "
+                        f"({descrivi_impronta(registrata)})."
+                    )
+                except (KeyError, ValueError):
+                    pass
+            self._sfondo_info.config(text="\n".join(righe))
+        except tk.TclError:
+            pass
+
+    def _controlla_drive(self):
+        self._btn_controlla.config(state="disabled")
+        self._btn_riapplica.config(state="disabled")
+        self._esito_drive.config(text="Controllo in corso...", fg=FG2)
+        self._in_background(sfondo_attuale.controlla, self._mostra_controllo)
+
+    def _mostra_controllo(self, esito, errore):
+        self._btn_controlla.config(state="normal")
+        self._ultimo_controllo = esito
+        if errore is not None:
+            self._esito_drive.config(
+                text=f"Controllo non riuscito: {errore}", fg=DANGER
+            )
+            return
+        prima, adesso = esito["prima"], esito["adesso"]
+        nome = Path(esito["percorso"]).name if esito["percorso"] else ""
+        nota = f"\n{esito['nota']}" if esito["nota"] else ""
+        tipo = esito["esito"]
+        if tipo == sfondo_attuale.UGUALE:
+            testo, colore = (
+                f"Uguale: {nome} su Drive e' identica a quella sullo schermo "
+                f"({descrivi_impronta(adesso)})."
+            ), SUCCESS
+        elif tipo == sfondo_attuale.DIVERSO:
+            testo, colore = (
+                f"Diversa: su Drive c'e' una versione nuova di {nome}.\n"
+                f"Sullo schermo: {descrivi_impronta(prima)}.\n"
+                f"Su Drive: {descrivi_impronta(adesso)}."
+            ), DANGER
+        elif tipo == sfondo_attuale.FORSE_DIVERSO:
+            testo, colore = (
+                f"Probabilmente diversa: {nome} su Drive e' piu' recente dello "
+                f"sfondo applicato ({descrivi_impronta(adesso)}).{nota}"
+            ), DANGER
+        elif tipo == sfondo_attuale.FORSE_UGUALE:
+            testo, colore = (
+                f"Probabilmente uguale: {nome} su Drive non e' cambiata dopo "
+                f"l'applicazione ({descrivi_impronta(adesso)}).{nota}\n"
+                "Riapplicandola il prossimo controllo sara' esatto."
+            ), SUCCESS
+        elif tipo == sfondo_attuale.MANCANTE:
+            testo, colore = (
+                f"Il file dello sfondo non c'e' piu' nella cartella:\n"
+                f"{esito['percorso']}"
+            ), DANGER
+        else:
+            testo, colore = (
+                "Non so quale sia lo sfondo attuale: Windows non lo dice e "
+                "Chametiger non ne ha ancora registrato uno."
+            ), FG2
+        self._esito_drive.config(text=testo, fg=colore)
+        if adesso is not None and tipo != sfondo_attuale.UGUALE:
+            self._btn_riapplica.config(state="normal")
+
+    def _riapplica(self):
+        esito = self._ultimo_controllo or {}
+        percorso = esito.get("percorso")
+        if not percorso:
+            return
+        self._btn_riapplica.config(state="disabled")
+        risposta = chiedi_al_tray("riapplica")
+        if risposta != "OK":
+            # Tray spento o di una versione precedente: lo imposta l'editor.
+            # Il tray, se c'e', lo lascia stare finche' non cambia fascia.
+            if not sfondo_attuale.imposta(percorso):
                 messagebox.showerror(
-                    "Meteo",
-                    "Impossibile comunicare con Chametiger nel tray. "
-                    f"Verifica che sia in esecuzione.\n\n{e}",
+                    "Riapplica", f"Impossibile impostare lo sfondo:\n{percorso}"
                 )
                 return
 
-            if risposta != "OK":
-                messagebox.showerror("Meteo", risposta or "Nessuna risposta dal tray.")
+        def dopo():
+            self._aggiorna_info_sfondo()
+            self._controlla_drive()
 
-        ttk.Button(inner, text="Carica Meteo", command=carica_meteo).grid(
-            row=30, column=2, padx=4
+        self.after(2000 if risposta == "OK" else 200, dopo)
+
+    # ── Tray e avvio ─────────────────────────────────────────────────────────
+    def _pagina_tray(self, p):
+        self._titolo(
+            p,
+            "Tray e avvio",
+            "Chametiger nel tray e' il programma che cambia lo "
+            "sfondo; questo editor ne modifica la configurazione.",
         )
-        stato_meteo()
+        f = self._riquadro(p, "Stato")
+        self._tray_stato = self._nota(f)
+        riga = tk.Frame(f, bg=BG)
+        riga.pack(anchor="w", pady=(10, 0))
+        self._btn_avvia = ttk.Button(riga, text="Avvia", command=self._avvia_tray)
+        self._btn_avvia.pack(side="left")
+        self._btn_riavvia = ttk.Button(riga, text="Riavvia", command=self._riavvia_tray)
+        self._btn_riavvia.pack(side="left", padx=8)
+        self._btn_chiudi = ttk.Button(
+            riga,
+            text="Chiudi",
+            command=lambda: messagebox.askyesno(
+                "Chiudi Chametiger",
+                "Chiudere Chametiger nel tray?\nLo sfondo smette di cambiare finche' non lo riavvii.",
+            )
+            and self._chiudi_tray(),
+        )
+        self._btn_chiudi.pack(side="left")
+        ttk.Button(riga, text="Aggiorna stato", command=self._aggiorna_stato_tray).pack(
+            side="left", padx=8
+        )
+        self._nota(
+            f,
+            "Dopo un aggiornamento del codice il tray va riavviato: fino ad allora "
+            "lavora con la versione vecchia.",
+            pady=(6, 0),
+        )
 
-        self._base_status = tk.Label(inner, bg=BG, fg=FG2, font=("Segoe UI", 9))
-        self._base_status.grid(row=12, column=0, columnspan=3, sticky="w", pady=(4, 0))
+        f = self._riquadro(p, "Avvio con Windows")
+        self._avvio_var = tk.BooleanVar(value=False)
+        ttk.Checkbutton(
+            f,
+            text="Avvia Chametiger all'accensione del PC",
+            variable=self._avvio_var,
+            command=self._cambia_avvio,
+        ).pack(anchor="w")
+        self._nota(
+            f,
+            "Vale solo per questo PC e si applica subito. Se la spegni, Chametiger la "
+            "riaccende la prossima volta che lo avvii.",
+            pady=(6, 0),
+        )
+
+    def _aggiorna_stato_tray(self):
+        risposta = chiedi_al_tray("ping", timeout=1)
+        attivo = risposta is not None
+        if not attivo:
+            testo, colore = "Non in esecuzione: lo sfondo non cambia.", DANGER
+        elif risposta.startswith("OK"):
+            versione = risposta[2:].strip()
+            if versione == VERSIONE:
+                testo, colore = f"In esecuzione, versione {versione}.", SUCCESS
+            else:
+                testo, colore = (
+                    f"In esecuzione con la versione {versione}, l'editor e' la "
+                    f"{VERSIONE}: riavvialo."
+                ), ACCENT
+        else:
+            testo, colore = (
+                f"In esecuzione con una versione precedente alla 4.12.0: chiudilo "
+                "dal menu del tray (Esci) e premi Avvia."
+            ), ACCENT
+        self._tray_stato.config(text=testo, fg=colore)
+        self._btn_avvia.config(state="disabled" if attivo else "normal")
+        self._btn_riavvia.config(state="normal" if attivo else "disabled")
+        self._btn_chiudi.config(state="normal" if attivo else "disabled")
+
+        motore = carica_motore()
+        if motore is not None:
+            try:
+                self._avvio_var.set(motore.is_autostart_enabled())
+            except Exception:
+                pass
+
+    def _avvia_tray(self):
+        pythonw = Path(sys.executable).with_name("pythonw.exe")
+        interprete = pythonw if pythonw.exists() else Path(sys.executable)
+        try:
+            subprocess.Popen(
+                [str(interprete), str(BASE_DIR / "app.py")], cwd=str(BASE_DIR)
+            )
+        except OSError as e:
+            messagebox.showerror("Avvia", f"Impossibile avviare Chametiger:\n{e}")
+            return
+        self._tray_stato.config(text="Avvio in corso...", fg=FG2)
+        self.after(2500, self._aggiorna_stato_tray)
+
+    def _chiudi_tray(self, poi=None) -> bool:
+        risposta = chiedi_al_tray("esci")
+        if risposta == NON_RICONOSCIUTO:
+            messagebox.showinfo(
+                "Chametiger",
+                "Il tray in esecuzione e' di una versione precedente e non si "
+                "chiude da qui: chiudilo dal menu del tray (Esci), poi premi Avvia.",
+            )
+            return False
+        self._tray_stato.config(text="Chiusura in corso...", fg=FG2)
+        inizio = datetime.now()
+
+        def attendi():
+            # Chiuso quando non risponde piu'; poi un attimo perche' il
+            # processo finisca e liberi il blocco dell'istanza unica
+            ancora = chiedi_al_tray("ping", timeout=1) is not None
+            if ancora and (datetime.now() - inizio).total_seconds() < 8:
+                self.after(300, attendi)
+            elif poi and not ancora:
+                self.after(1500, poi)
+            else:
+                self._aggiorna_stato_tray()
+
+        self.after(300, attendi)
+        return True
+
+    def _riavvia_tray(self):
+        self._chiudi_tray(poi=self._avvia_tray)
+
+    def _cambia_avvio(self):
+        motore = carica_motore()
+        if motore is None:
+            return
+        try:
+            if self._avvio_var.get():
+                motore.enable_autostart()
+            else:
+                motore.disable_autostart()
+        except Exception as e:
+            messagebox.showerror("Avvio con Windows", str(e))
+        self._avvio_var.set(motore.is_autostart_enabled())
 
 
 # ═══════════════════════════════════════════════════════════════════════════════

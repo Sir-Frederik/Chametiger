@@ -1,6 +1,8 @@
 # 🦎 Chametiger
 
-**v4.11.0** — 7 dicembre 2026
+**v4.12.0** — 10 dicembre 2026
+
+> **Impostazioni riorganizzate (4.12.0):** la tab Impostazioni dell'editor è divisa in sezioni, scelte dalla colonna a sinistra, e non ha più un _Applica_ per ogni campo: tutto si salva con **Salva configurazione**. Le voci del menu del tray sono anche nell'editor (**Sfondo attuale** e **Tray e avvio**), e **Controlla se è cambiata su Drive** si accorge quando su Drive c'è una versione nuova dell'immagine dello sfondo, con lo stesso nome. Vedi [Impostazioni dell'editor](#impostazioni-delleditor). Riavvia il tray dopo l'aggiornamento.
 
 > **Festivi (4.11.0, app 1.6):** accendili dalle Impostazioni solo dopo aver aggiornato tutti i PC e il telefono: una versione vecchia non li conosce, e nelle feste mostrerebbe immagini diverse.
 
@@ -40,10 +42,12 @@ Ogni fascia oraria pesca fra le immagini che hanno certi **tag**, e le fa scorre
 ├── meteo.py        ← Meteo delle prossime 10 ore (Met Norway + METAR) per le immagini di pioggia
 ├── posizione_config.py ← Trova e legge config.json nella cartella delle immagini
 ├── cartella_config.json ← Dove sta quella cartella su ogni PC
+├── sfondo_attuale.py ← Impronta dello sfondo applicato, per accorgersi delle versioni nuove su Drive
 ├── config.json     ← Solo backup: la copia buona sta su Drive (vedi sotto)
 ├── log.json        ← Storico delle estrazioni casuali (generato)
 ├── chametiger.log  ← Log testuale (generato)
 ├── meteo.json      ← Previsioni scaricate (generato)
+├── sfondo_attuale.json ← md5 e risoluzione dello sfondo applicato (generato)
 ├── requirements.txt
 └── README.md
 ```
@@ -206,7 +210,7 @@ Un PC che cambia posto durante la settimana (ufficio, casa, trasferta) può aver
 - La posizione del giorno decide **gli orari** delle fasce solari e il meteo. Non decide le immagini: quelle sono le stesse in ogni posto.
 - Il cambio avviene **a mezzanotte**.
 
-Nell'editor: **Impostazioni → Calendario delle posizioni (solo PC)**. Per ogni giorno si sceglie una città o si scrivono le coordinate, poi _Applica calendario_. La casella _Usa il calendario su questo PC_ lo accende e lo spegne senza perdere i giorni. Il tray scrive nel log la posizione in uso quando cambia:
+Nell'editor: **Impostazioni → Calendario delle posizioni (solo PC)**. Per ogni giorno si sceglie una città o si scrivono le coordinate, poi **Salva configurazione**. La casella _Usa il calendario su questo PC_ lo accende e lo spegne senza perdere i giorni. Il tray scrive nel log la posizione in uso quando cambia:
 
 ```
 [INFO] Posizione 40.8196,14.3470 (calendario, martedi' Portici).
@@ -574,9 +578,29 @@ Nel **grafico** ogni stagione ed evento è una riga, coi mesi in colonna: le tra
 
 In **Impostazioni → Posizione** si impostano latitudine e longitudine, per tutti i PC o solo per quello su cui gira l'editor, con un elenco delle principali città italiane e gli orari solari di oggi come conferma. In **Impostazioni → Meteo** si sceglie ogni quante ore scaricare le previsioni (da 1 a 10).
 
+### Impostazioni dell'editor
+
+La tab **Impostazioni** è divisa in sezioni, scelte dalla colonna a sinistra:
+
+| Sezione              | Cosa contiene                                                                    |
+| -------------------- | -------------------------------------------------------------------------------- |
+| Generale             | Tema dell'editor, ogni quanti minuti ricalcolare lo sfondo, feste nazionali      |
+| Cartella immagini    | La cartella delle immagini, comune o solo per questo PC                          |
+| Posizione            | Latitudine e longitudine, con gli orari solari di oggi                           |
+| Calendario posizioni | Una posizione per giorno della settimana (solo PC)                               |
+| Meteo                | Ogni quante ore scaricare le previsioni, la fonte, **Carica meteo**              |
+| Sfondo attuale       | **Applica adesso**, **Cambia immagine adesso**, il controllo della versione su Drive |
+| Tray e avvio         | Stato del tray (Avvia, Riavvia, Chiudi) e **Avvio con Windows**                  |
+
+Le prime cinque sezioni sono configurazione: i campi non hanno un _Applica_ ciascuno, passano nel config tutti insieme con **Salva configurazione**, in basso. Una sezione con modifiche non salvate ha un pallino accanto al nome. Un campo non valido blocca il salvataggio e la GUI mostra la sezione con l'errore. Le ultime due sono le voci del menu del tray: valgono subito e non toccano il config. Passano dal tray, quindi il tray deve essere in esecuzione (e della stessa versione: altrimenti _Riavvia_).
+
+**La versione su Drive.** Quando su Drive si carica una versione nuova di un'immagine con lo stesso nome (una risoluzione più alta, un ritocco), Windows continua a mostrare quella vecchia: dello sfondo tiene una copia sua, e il tray non lo riapplica perché il percorso non è cambiato. Per accorgersene il tray, a ogni sfondo applicato, scrive in `sfondo_attuale.json` (accanto a `app.py`, uno per PC) md5, dimensione e risoluzione del file. **Controlla se è cambiata su Drive** rilegge il file dalla cartella di Drive e confronta l'md5: se è diverso mostra le due versioni (risoluzione, peso, data) e **Riapplica la versione di Drive** la rimette come sfondo. Conta la copia che Google Drive per desktop ha già sincronizzato sul PC: subito dopo il caricamento può non essere ancora arrivata. Per uno sfondo applicato prima della 4.12.0 l'impronta non c'è, e il controllo confronta le date del file e della copia di Windows (lo dice).
+
 ---
 
 ## Menu tray (tasto destro sull'icona)
+
+Le stesse voci sono nell'editor, in **Impostazioni → Sfondo attuale** e **Tray e avvio**.
 
 | Voce                   | Descrizione                                         |
 | ---------------------- | --------------------------------------------------- |

@@ -15,3 +15,7 @@ build/
 dist/
 *.spec
 /.idea
+
+# Impronta dello sfondo applicato, una per PC
+sfondo_attuale.json
+sfondo_attuale.tmp

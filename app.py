@@ -22,6 +22,7 @@ from pathlib import Path
 
 import date_mobili
 import meteo
+import sfondo_attuale
 import sun
 from versione import VERSIONE
 from posizione_config import leggi_config_e_impronta
@@ -1902,6 +1903,12 @@ def set_wallpaper(path: str, category: str = "", forza: bool = False) -> bool:
         _last_wallpaper = path
         suffix = f" ({category})" if category else ""
         log(f"[OK] Sfondo {'riapplicato' if stessa else 'impostato'}{suffix}: {path}")
+        # L'impronta del file applicato: la GUI la confronta col file su Drive
+        # per accorgersi di una versione nuova con lo stesso nome
+        try:
+            sfondo_attuale.registra(path)
+        except OSError as e:
+            log(f"[WARN] Impronta dello sfondo non salvata: {e}")
     else:
         log(f"[ERR] Impossibile impostare lo sfondo: {path}")
     return bool(result)
@@ -2075,18 +2082,53 @@ class ChametigerTray:
                                     break
                                 richiesta.extend(blocco)
 
-                            if (
-                                len(richiesta) <= 128
-                                and bytes(richiesta).strip() == b"carica_meteo"
-                            ):
-                                self.carica_meteo()
-                                connessione.sendall(b"OK\n")
-                            else:
-                                connessione.sendall(b"Comando non riconosciuto\n")
+                            risposta = "Comando non riconosciuto"
+                            if len(richiesta) <= 128:
+                                comando = bytes(richiesta).decode("utf-8", "replace")
+                                risposta = self._esegui_comando(comando.strip())
+                            connessione.sendall(risposta.encode("utf-8") + b"\n")
                         except OSError as e:
                             log(f"[ERR] Richiesta IPC: {e}")
         except OSError as e:
             log(f"[ERR] Server IPC: {e}")
+
+    def _esegui_comando(self, comando: str) -> str:
+        """
+        I comandi della GUI: le stesse voci del menu del tray. Le azioni lunghe
+        vanno in un thread e rispondono subito OK: la GUI aspetta al massimo
+        un paio di secondi, e il risultato lo legge nel log o sullo schermo.
+        """
+        azioni = {
+            "carica_meteo": self._carica_meteo_ora,
+            "applica": lambda: self._apply_now(None, None),
+            "cambia": lambda: self._shuffle_now(None, None),
+            "riapplica": self._riapplica_sfondo,
+        }
+        if comando == "ping":
+            return f"OK {VERSIONE}"
+        if comando in azioni:
+            threading.Thread(target=azioni[comando], daemon=True).start()
+            return "OK"
+        if comando == "esci":
+            # Dopo aver risposto: chiudere subito taglierebbe la risposta
+            threading.Timer(0.5, self._quit, args=(self._icon, None)).start()
+            return "OK"
+        return "Comando non riconosciuto"
+
+    def _riapplica_sfondo(self):
+        """
+        Rilegge dalla cartella il file dello sfondo attuale e lo reimposta,
+        anche se il percorso e' lo stesso: serve quando su Drive e' arrivata
+        una versione nuova dell'immagine con lo stesso nome.
+        """
+        try:
+            percorso = sfondo_attuale.sfondo_di_windows() or _last_wallpaper
+            if not percorso:
+                log("[INFO] Nessuno sfondo da riapplicare.")
+                return
+            set_wallpaper(percorso, "versione aggiornata da Drive", forza=True)
+        except Exception as e:
+            log(f"[ERR] Riapplica sfondo: {e}")
 
     def _report_no_slot(self, always: bool = False):
         """
@@ -2271,7 +2313,8 @@ class ChametigerTray:
 
     def _quit(self, icon, item):
         self._stop_event.set()
-        icon.stop()
+        if icon is not None:
+            icon.stop()
 
     # ── Build menu ───────────────────────────────────────────────────────────
     def _build_menu(self):
