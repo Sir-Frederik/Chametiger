@@ -1,6 +1,6 @@
 # 🦎 Chametiger
 
-**v4.12.0** — 10 dicembre 2026
+**v4.12.1** — 11 dicembre 2026
 
 > **Impostazioni riorganizzate (4.12.0):** la tab Impostazioni dell'editor è divisa in sezioni, scelte dalla colonna a sinistra, e non ha più un _Applica_ per ogni campo: tutto si salva con **Salva configurazione**. Le voci del menu del tray sono anche nell'editor (**Sfondo attuale** e **Tray e avvio**), e **Controlla se è cambiata su Drive** si accorge quando su Drive c'è una versione nuova dell'immagine dello sfondo, con lo stesso nome. Vedi [Impostazioni dell'editor](#impostazioni-delleditor). Riavvia il tray dopo l'aggiornamento.
 
@@ -543,6 +543,8 @@ Il meteo è l'**ultimo setaccio**: sceglie fra le immagini che fascia, stagione,
 
 **Carica meteo**, dal pulsante nella GUI o dal menu del tray, scarica subito le previsioni senza aspettare l'intervallo. Se il tempo dell'ora cambia, lo sfondo passa all'immagine che quel tempo assegna alla finestra, la stessa degli altri PC; resta solo un'immagine estratta a mano.
 
+**Previsioni scaricate.** In **Impostazioni → Meteo** l'editor mostra le ore di `meteo.json` da adesso in poi, fino a 10, con fonte e ora del download, come la schermata del telefono: niente download in più, legge il file che scrive il tray, e lo rilegge ogni minuto. Se il tray non le sta usando (fonte o posizione cambiate, download di più di 12 ore fa) lo dice in rosso: fino al download dopo sceglie come col sereno.
+
 **Nuvoloso.** Fra asciutto e pioggia c'è un terzo stato: `nuvoloso`, cioè cielo coperto o pioggia leggera. Con Met Norway sono i simboli `cloudy` e la pioggia leggera (`lightrain`, `lightrainshowers`, `lightsleet`); con Open-Meteo le ore sotto `soglia_mm` con almeno 0,1 mm. In più, con tutte e due le fonti, le ore in cui le **nubi basse e medie** coprono almeno `soglia_nuvole` del cielo (default 90%): le nubi alte (cirri, velature) non contano, perché il cielo resta chiaro anche quando lo coprono tutto. Per questo da Met Norway si scarica la risposta `complete`, l'unica con le nubi per strato: un `cloudy` fatto solo di nubi alte conta come asciutto. Le immagini di cielo coperto hanno il tag **`nuvole`**. A differenza della pioggia il nuvoloso **non restringe** il pool: mette da parte le immagini `pioggia`/`temporale` e ammette quelle `nuvole` **accanto** a quelle di sempre. Sono poche, e così in una giornata coperta escono ogni tanto, in proporzione, invece che a ogni finestra. Col tempo asciutto le immagini `nuvole` restano da parte, come quelle di pioggia. Come per la pioggia, col nuvoloso un'immagine `nuvole` entra in una fascia anche senza i tag che questa richiede, purché abbia il suo momento della giornata.
 
 **Priorità delle nuvole.** Nelle prime ore nuvolose di fila le immagini `nuvole` passano avanti: ogni finestra che comincia (o diventa nuvolosa) nella prima ora pesca **solo** fra le immagini `nuvole` della fascia, nella seconda ora con probabilità 60%, nella terza 40%; dalla quarta in poi il pool è quello misto. Le percentuali sono `"nuvole_priorita": [100, 60, 40]` nel blocco `meteo` del config: una per ora, quante se ne vuole; `[]` toglie la priorità. Il tiro è fisso per finestra (uno SHA-256 di fascia e numero della finestra), quindi è lo stesso su ogni dispositivo, e la finestra decide una volta sola: non cambia immagine quando l'ora dopo ha un'altra percentuale. Le finestre con la priorità pescano da un mazzo fatto solo delle immagini `nuvole` della fascia, che gira con le finestre: quelle di fila prendono immagini diverse, e una torna solo dopo che sono uscite tutte le altre (con una o due immagini `nuvole` nella fascia, quindi, si ripetono presto). Se la fascia non ha immagini `nuvole` si pesca dal pool misto. Il conto delle ore riparte a mezzanotte, dalla prima ora di cui ci sono previsioni e dopo ogni ora non nuvolosa (una pioggia in mezzo lo azzera).
@@ -588,7 +590,7 @@ La tab **Impostazioni** è divisa in sezioni, scelte dalla colonna a sinistra:
 | Cartella immagini    | La cartella delle immagini, comune o solo per questo PC                          |
 | Posizione            | Latitudine e longitudine, con gli orari solari di oggi                           |
 | Calendario posizioni | Una posizione per giorno della settimana (solo PC)                               |
-| Meteo                | Ogni quante ore scaricare le previsioni, la fonte, **Carica meteo**              |
+| Meteo                | Ogni quante ore scaricare le previsioni, la fonte, le previsioni scaricate, **Carica meteo** |
 | Sfondo attuale       | **Applica adesso**, **Cambia immagine adesso**, il controllo della versione su Drive |
 | Tray e avvio         | Stato del tray (Avvia, Riavvia, Chiudi) e **Avvio con Windows**                  |
 
