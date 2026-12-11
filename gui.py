@@ -1548,7 +1548,7 @@ class ImpostazioniTab(tk.Frame):
         self._titolo(
             p,
             "Meteo",
-            "Le previsioni ora per ora scelgono le immagini di pioggia e temporale. Valgono "
+            "Le previsioni ora per ora scelgono le immagini di pioggia, nuvole e temporale. Valgono "
             "anche per il telefono, che legge lo stesso config.",
         )
         griglia = tk.Frame(p, bg=BG)
