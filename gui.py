@@ -87,6 +87,9 @@ TEMI = {"dark": "Scuro", "light": "Chiaro", "system": "Tema del dispositivo"}
 # Ogni quanto controllare il tema di Windows quando la GUI lo segue (ms).
 CONTROLLO_TEMA_MS = 2000
 
+# Ogni quanto rileggere meteo.json nella sezione Meteo delle impostazioni (ms).
+AGGIORNA_METEO_MS = 60_000
+
 
 def tema_di_sistema_scuro() -> bool:
     """
@@ -947,6 +950,8 @@ class ImpostazioniTab(tk.Frame):
             self._aggiorna_info_sfondo()
         elif chiave == "tray":
             self._aggiorna_stato_tray()
+        elif chiave == "meteo":
+            self._stato_meteo()
 
     # ── Mattoni delle pagine ─────────────────────────────────────────────────
     def _titolo(self, pagina, testo, sotto=""):
@@ -1587,6 +1592,18 @@ class ImpostazioniTab(tk.Frame):
             state="readonly",
         ).grid(row=1, column=1, sticky="w", padx=12)
 
+        f = self._riquadro(p, f"Previsioni scaricate (prossime {meteo.ORE_PREVISTE} ore)")
+        self._meteo_info = self._nota(f, pady=(0, 6))
+        self._meteo_ore = tk.Frame(f, bg=BG)
+        self._meteo_ore.pack(anchor="w")
+        self._meteo_problema = self._nota(f, pady=(6, 0))
+        self._nota(
+            f,
+            "Sono quelle che il tray ha scaricato e usa per scegliere le immagini. Si "
+            "aggiornano da sole mentre questa pagina e' aperta.",
+            pady=(6, 0),
+        )
+
         f = self._riquadro(p, "Scarica adesso")
         ttk.Button(
             f,
@@ -1627,12 +1644,83 @@ class ImpostazioniTab(tk.Frame):
         )
 
     def _stato_meteo(self):
+        # Un solo giro di aggiornamento alla volta, anche se lo chiamano in tanti
+        if getattr(self, "_meteo_giro", None):
+            self.after_cancel(self._meteo_giro)
+            self._meteo_giro = None
         try:
             ultimo = meteo.ultimo_download()
             quando = ultimo.strftime("%d/%m alle %H:%M") if ultimo else "mai"
             self._meteo_stato.config(text=f"Ultimo download su questo PC: {quando}.")
+            self._mostra_previsioni(ultimo)
         except tk.TclError:
-            pass
+            return  # pagina distrutta (cambio di tema): la nuova riparte da sola
+        # Il tray riscarica a orari fissi e l'ora attuale avanza
+        self._meteo_giro = self.after(AGGIORNA_METEO_MS, self._stato_meteo)
+
+    def _mostra_previsioni(self, ultimo):
+        ore, problema = meteo.previste(self.config_data)
+        nome = meteo.nome_fonte_scaricata()
+        if ultimo and nome:
+            self._meteo_info.config(
+                text=f"{nome}, scaricate il {ultimo.strftime('%d/%m alle %H:%M')}."
+            )
+        else:
+            self._meteo_info.config(text="")
+        self._meteo_problema.config(
+            text=(
+                f"Il tray non le usa: {problema}. Sceglie come col sereno fino al "
+                "prossimo download."
+                if problema and ore
+                else (f"Niente da mostrare: {problema}." if problema else "")
+            ),
+            fg=DANGER if problema else FG2,
+        )
+        # Senza problemi la riga sparisce, cosi' non lascia un buco
+        if problema:
+            self._meteo_problema.pack(anchor="w", pady=(6, 0), after=self._meteo_ore)
+        else:
+            self._meteo_problema.pack_forget()
+        for w in self._meteo_ore.winfo_children():
+            w.destroy()
+        if not ore and not problema:
+            self._nota(
+                self._meteo_ore, "Le ore scaricate sono gia' passate: aspetta il prossimo download."
+            )
+            return
+        # Qui e non fra le costanti: i colori cambiano col tema
+        colori = {
+            meteo.ASCIUTTO: FG2,
+            meteo.NUVOLOSO: FG,
+            meteo.PIOGGIA: ACCENT,
+            meteo.TEMPORALE: ACCENT2,
+        }
+        oggi = date.today()
+        for riga, (inizio, stato) in enumerate(ore):
+            giorno = inizio.date()
+            if giorno == oggi:
+                quando = "oggi"
+            elif giorno == oggi + timedelta(days=1):
+                quando = "domani"
+            else:
+                quando = giorno.strftime("%d/%m")
+            tk.Label(
+                self._meteo_ore,
+                text=f"{quando} {inizio:%H}-{(inizio + timedelta(hours=1)):%H}",
+                bg=BG,
+                fg=FG2,
+                font=("Segoe UI", 10),
+            ).grid(row=riga, column=0, sticky="w", padx=(0, 16))
+            tk.Label(
+                self._meteo_ore,
+                text=stato,
+                bg=BG,
+                fg=colori.get(stato, FG),
+                font=(
+                    "Segoe UI Semibold" if stato != meteo.ASCIUTTO else "Segoe UI",
+                    10,
+                ),
+            ).grid(row=riga, column=1, sticky="w")
 
     # ── Comandi al tray ──────────────────────────────────────────────────────
     def _azione_tray(self, comando: str, nome: str, dopo=None) -> bool:

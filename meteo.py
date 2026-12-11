@@ -244,18 +244,31 @@ def _carica() -> dict | None:
 
 def _valide(dati: dict | None, config: dict) -> bool:
     """Dati recenti, scaricati per la posizione attuale dalla fonte scelta."""
-    if not dati or not impostazioni(config)[0]:
-        return False
+    return _problema(dati, config) is None
+
+
+def _problema(dati: dict | None, config: dict) -> str | None:
+    """Perche' i dati non valgono, per la GUI; None se valgono."""
+    if not impostazioni(config)[0]:
+        return 'meteo disattivato nel config ("attivo": false)'
+    if not dati:
+        return "nessuna previsione scaricata su questo PC"
     # I meteo.json di prima non hanno "fonte": erano di Met Norway
-    if dati.get("fonte", MET_NORWAY) != fonte(config):
-        return False
+    scaricate = dati.get("fonte", MET_NORWAY)
+    if scaricate != fonte(config):
+        return (
+            f"scaricate da {FONTI.get(scaricate, scaricate)}, ma la fonte scelta e' "
+            f"{FONTI[fonte(config)]}"
+        )
     if [dati.get("lat"), dati.get("lon")] != list(_coords(config)):
-        return False
+        return "scaricate per un'altra posizione"
     try:
         eta = time.time() - float(dati.get("scaricato", 0))
     except (TypeError, ValueError):
-        return False
-    return 0 <= eta <= MAX_ETA_ORE * 3600
+        return "data del download illeggibile"
+    if not 0 <= eta <= MAX_ETA_ORE * 3600:
+        return f"scaricate piu' di {MAX_ETA_ORE} ore fa"
+    return None
 
 
 def del_giorno(config: dict, giorno: date) -> dict[int, str] | None:
@@ -285,6 +298,37 @@ def ultimo_download() -> datetime | None:
         return datetime.fromtimestamp(float((_carica() or {})["scaricato"]))
     except (KeyError, TypeError, ValueError, OSError):
         return None
+
+
+def previste(config: dict) -> tuple[list[tuple[datetime, str]], str | None]:
+    """
+    Per la GUI: le ore di meteo.json dall'ora attuale in poi, al massimo
+    ORE_PREVISTE, come [(inizio dell'ora, stato)], e perche' il motore non le
+    usa (None se le usa). Le ore si danno anche quando non valgono, per
+    vedere cosa c'e' nel file; senza file la lista e' vuota.
+    """
+    dati = _carica()
+    adesso = _chiave(datetime.now())
+    ore = []
+    for chiave, stato in sorted(((dati or {}).get("ore") or {}).items()):
+        if chiave < adesso:
+            continue
+        try:
+            ore.append((datetime.strptime(chiave, "%Y-%m-%dT%H"), str(stato)))
+        except (TypeError, ValueError):
+            continue
+        if len(ore) == ORE_PREVISTE:
+            break
+    return ore, _problema(dati, config)
+
+
+def nome_fonte_scaricata() -> str | None:
+    """Il nome della fonte da cui vengono i dati in meteo.json, se ci sono."""
+    dati = _carica()
+    if not dati:
+        return None
+    f = dati.get("fonte", MET_NORWAY)
+    return FONTI.get(f, str(f))
 
 
 # ── Download ────────────────────────────────────────────────────────────────
