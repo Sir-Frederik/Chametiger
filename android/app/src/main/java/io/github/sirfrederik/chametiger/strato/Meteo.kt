@@ -44,24 +44,31 @@ import java.util.Locale
 // del PC: i due file si confrontano a occhio.
 
 const val ORE_PREVISTE = 10
+
+/**
+ * meteo._fine: la prima ora da non tenere in un download, ORE_PREVISTE ore dopo
+ * quella attuale, una in piu' negli ultimi ANTICIPO_MINUTI dell'ora: il
+ * download delle 14:55 serve dalle 15 in poi.
+ */
+private fun fine(adesso: LocalDateTime): String =
+    chiaveOra(adesso.plusMinutes(ANTICIPO_MINUTI.toLong()).plusHours(ORE_PREVISTE.toLong()))
 private const val MAX_ETA_ORE = 12
 private const val RIPROVA_MINUTI = 30
-/** meteo.MARGINE_MINUTI: i download a orari fissi dalla mezzanotte, ogni aggiorna_ore, piu' questi minuti. */
-const val MARGINE_MINUTI = 5
+/** meteo.ANTICIPO_MINUTI: i download a orari fissi dalla mezzanotte, ogni aggiorna_ore, questi minuti prima dell'ora. */
+const val ANTICIPO_MINUTI = 5
 
 /**
  * meteo.ultimo_orario: l'ultimo orario fisso di download non dopo `adesso`,
- * dalla mezzanotte ogni `ore` ore piu' MARGINE_MINUTI; prima del primo orario
- * del giorno vale l'ultimo di ieri. Su ore di orologio come sul PC, cosi' PC e
- * telefono scaricano nello stesso quarto d'ora e usano la stessa previsione.
+ * dalla mezzanotte ogni `ore` ore meno ANTICIPO_MINUTI (il primo del giorno e'
+ * alle 23:55 di ieri). Su ore di orologio come sul PC, cosi' PC e telefono
+ * scaricano nello stesso quarto d'ora e usano la stessa previsione.
  */
 fun ultimoOrario(ore: Double, adesso: LocalDateTime): LocalDateTime {
     val passo = maxOf(1, (ore * 60 + 0.5).toInt())
-    val ultimoDelGiorno = (24 * 60 - 1 - MARGINE_MINUTI) / passo
-    val minuti = adesso.hour * 60 + adesso.minute - MARGINE_MINUTI
-    val (giorno, k) = if (minuti < 0) adesso.toLocalDate().minusDays(1) to ultimoDelGiorno
-    else adesso.toLocalDate() to minOf(minuti / passo, ultimoDelGiorno)
-    return giorno.atStartOfDay().plusMinutes((k * passo + MARGINE_MINUTI).toLong())
+    // Spostati avanti di ANTICIPO_MINUTI gli orari cadono alla mezzanotte e ogni `passo` minuti da li'
+    val spostato = adesso.plusMinutes(ANTICIPO_MINUTI.toLong())
+    val k = (spostato.hour * 60 + spostato.minute) / passo
+    return spostato.toLocalDate().atStartOfDay().plusMinutes((k * passo - ANTICIPO_MINUTI).toLong())
 }
 // "complete" e non "compact": solo lui ha le nubi per strato, che servono al nuvoloso
 private const val URL_PREVISIONI = "https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=%.2f&lon=%.2f"
@@ -113,7 +120,7 @@ fun chiaveOra(t: LocalDateTime): String = t.format(CHIAVE)
 
 /**
  * _previsioni: {ora locale: stato} dalla risposta di locationforecast,
- * dall'ora di `adesso` per ORE_PREVISTE ore. Gli orari arrivano in UTC e
+ * dall'ora di `adesso` fino a fine(adesso). Gli orari arrivano in UTC e
  * passano a ZONA, come fromtimestamp sul PC. Solleva se la risposta non ha la
  * forma attesa, come meteo.py. Un 'cloudy' e' nuvoloso solo se le nubi basse
  * e medie coprono almeno `nuvole` %; senza gli strati resta nuvoloso.
@@ -126,6 +133,7 @@ fun previsioni(
     val serie = Json.parseToJsonElement(risposta).jsonObject
         .getValue("properties").jsonObject.getValue("timeseries").jsonArray
     val ora = chiaveOra(adesso)
+    val fine = fine(adesso)
     val ore = LinkedHashMap<String, StatoMeteo>()
     for (passo in serie) {
         val dati = passo.jsonObject.getValue("data").jsonObject
@@ -135,6 +143,7 @@ fun previsioni(
         if (simbolo.isNullOrEmpty()) continue // oltre le prime ~60 ore si passa a passi di 6 ore
         val utc = Instant.parse(passo.jsonObject.getValue("time").jsonPrimitive.content)
         val chiave = chiaveOra(LocalDateTime.ofInstant(utc, ZONA))
+        if (chiave >= fine) break
         if (chiave >= ora) {
             var stato = statoDaSimbolo(simbolo)
             if (simbolo.split("_")[0] == "cloudy") {
@@ -147,14 +156,13 @@ fun previsioni(
             }
             ore[chiave] = stato
         }
-        if (ore.size == ORE_PREVISTE) break
     }
     return ore
 }
 
 /**
  * _previsioni_open_meteo: {ora locale: stato} dalla risposta di Open-Meteo,
- * dall'ora di `adesso` per ORE_PREVISTE ore. I mm di un orario sono quelli
+ * dall'ora di `adesso` fino a fine(adesso). I mm di un orario sono quelli
  * caduti nell'ora prima: il valore delle 15:00 e' la pioggia dell'ora 14.
  * Temporale coi codici WMO 95-99, pioggia da `soglia` mm in su; sotto,
  * nuvoloso da PIOGGIA_LEGGERA_MM o con le nubi basse e medie da `nuvole` % in
@@ -175,11 +183,13 @@ fun previsioniOpenMeteo(
     val basse = orari.getValue("cloud_cover_low").jsonArray
     val medie = orari.getValue("cloud_cover_mid").jsonArray
     val ora = chiaveOra(adesso)
+    val fine = fine(adesso)
     val ore = LinkedHashMap<String, StatoMeteo>()
     for (i in 0 until listOf(tempi.size, pioggia.size, codici.size, basse.size, medie.size).min()) { // come zip
         val t = LocalDateTime.ofInstant(Instant.ofEpochSecond(tempi[i].jsonPrimitive.long), ZONA)
         val chiave = chiaveOra(t.minusHours(1))
         val mm = pioggia[i].jsonPrimitive.doubleOrNull
+        if (chiave >= fine) break
         if (chiave < ora || mm == null) continue
         val codice = codici[i].jsonPrimitive.intOrNull
         val coperto = coperturaBassa(basse[i].jsonPrimitive.doubleOrNull, medie[i].jsonPrimitive.doubleOrNull)
@@ -189,7 +199,6 @@ fun previsioniOpenMeteo(
             mm >= PIOGGIA_LEGGERA_MM || (coperto != null && coperto >= nuvole) -> StatoMeteo.NUVOLOSO
             else -> StatoMeteo.ASCIUTTO
         }
-        if (ore.size == ORE_PREVISTE) break
     }
     check(ore.isNotEmpty()) { "nessuna ora nella risposta (fuori dall'area di ICON-2I?)" }
     return ore
@@ -364,8 +373,8 @@ class Meteo(
         val fonte = fonteDi(config)
         val ore = try {
             if (fonte == FONTE_OPEN_METEO) {
-                // Due ore in piu': la prima risposta e' l'ora attuale, che parla di quella prima
-                val url = URL_OPEN_METEO.format(Locale.ROOT, lat, lon, ORE_PREVISTE + 2)
+                // Tre ore in piu': la prima risposta e' l'ora attuale, che parla di quella prima, e fine() puo' tenerne una in piu'
+                val url = URL_OPEN_METEO.format(Locale.ROOT, lat, lon, ORE_PREVISTE + 3)
                 previsioniOpenMeteo(rete.scarica(url, userAgent), adesso, config.meteoSogliaMm, config.meteoSogliaNuvole)
             } else {
                 previsioni(rete.scarica(URL_PREVISIONI.format(Locale.ROOT, lat, lon), userAgent), adesso, config.meteoSogliaNuvole)
@@ -378,7 +387,8 @@ class Meteo(
             return false
         }
 
-        val tutte = passateDiOggi(leggi(), config, adesso) + ore
+        // Le ore tenute vincono: l'ora attuale, se manca poco alla fine, resta quella del download di prima
+        val tutte = ore + passateDiOggi(leggi(), config, adesso)
         val nuovo = buildJsonObject {
             // Per esteso come lo scrive json.dump sul PC, non 1.79E9: i due file si confrontano a occhio
             put("scaricato", JsonUnquotedLiteral(BigDecimal.valueOf(ora).toPlainString()))
@@ -394,7 +404,7 @@ class Meteo(
             return false
         }
         fileErrore.delete()
-        diario.scrivi("[METEO] Aggiornato (${nomeFonte(fonte)}): ${riassunto(ore, adesso)}.")
+        diario.scrivi("[METEO] Aggiornato (${nomeFonte(fonte)}): ${riassunto(tutte, adesso)}.")
         return true
     }
 
@@ -403,14 +413,17 @@ class Meteo(
      * tenere nel nuovo. Il motore rifa' la sequenza del giorno dalla mezzanotte
      * col tempo di ogni ora: se il download buttasse le ore passate, queste
      * tornerebbero asciutte e la finestra di adesso potrebbe cambiare immagine
-     * anche col tempo di quest'ora invariato. Solo se i dati di prima valevano
-     * ancora: altrimenti il motore le vedeva gia' asciutte.
+     * anche col tempo di quest'ora invariato. Con loro l'ora attuale, se
+     * mancano al massimo ANTICIPO_MINUTI alla fine: il download delle 14:55 deve
+     * preparare le 15, non cambiare lo sfondo per gli ultimi minuti delle 14.
+     * Solo se i dati di prima valevano ancora: altrimenti il motore le vedeva
+     * gia' asciutte.
      */
     private fun passateDiOggi(dati: DatiMeteo?, config: Config, adesso: LocalDateTime): Map<String, StatoMeteo> {
         if (!valide(dati, config, adesso)) return emptyMap()
-        val ora = chiaveOra(adesso)
-        val oggi = ora.take(10) + "T"
-        return dati!!.ore.filterKeys { it.startsWith(oggi) && it < ora }
+        val oggi = chiaveOra(adesso).take(10) + "T"
+        val limite = chiaveOra(adesso.plusMinutes(ANTICIPO_MINUTI.toLong()))
+        return dati!!.ore.filterKeys { it.startsWith(oggi) && it < limite }
     }
 
     /** Lo stato del meteo in una riga, per la schermata. La posizione la mostra la schermata a parte. */

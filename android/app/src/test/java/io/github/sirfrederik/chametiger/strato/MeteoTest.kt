@@ -99,7 +99,7 @@ class MeteoTest {
         assertTrue(meteo(rete, diario).aggiornaSeServe(openMeteo, adesso))
         assertEquals(
             "https://api.open-meteo.com/v1/forecast?latitude=40.82&longitude=14.34&hourly=precipitation,weather_code,cloud_cover_low,cloud_cover_mid" +
-                "&models=italia_meteo_arpae_icon_2i&forecast_hours=12&timeformat=unixtime&timezone=GMT",
+                "&models=italia_meteo_arpae_icon_2i&forecast_hours=13&timeformat=unixtime&timezone=GMT",
             rete.chiamate.single().first,
         )
         assertTrue(diario.righe.single(), diario.righe.single().startsWith("[METEO] Aggiornato (Open-Meteo ICON-2I): ") && "pioggia 21-22" in diario.righe.single())
@@ -183,10 +183,10 @@ class MeteoTest {
         assertEquals("[METEO] Aggiornato (Met Norway): niente pioggia nelle prossime 10 ore.", diario.righe.single())
 
         // Ogni processo nuovo, come un risveglio: con aggiorna_ore 5 gli orari
-        // fissi sono 10:05, 15:05, 20:05... Fino alle 15:05 non riscarica, poi si'
-        assertFalse(meteo(rete, diario).aggiornaSeServe(config, LocalDateTime.of(2026, 10, 28, 15, 4)))
-        assertTrue(meteo(rete, diario).aggiornaSeServe(config, LocalDateTime.of(2026, 10, 28, 15, 5)))
-        assertFalse(meteo(rete, diario).aggiornaSeServe(config, LocalDateTime.of(2026, 10, 28, 20, 0)))
+        // fissi sono 09:55, 14:55, 19:55... Fino alle 14:55 non riscarica, poi si'
+        assertFalse(meteo(rete, diario).aggiornaSeServe(config, LocalDateTime.of(2026, 10, 28, 14, 54)))
+        assertTrue(meteo(rete, diario).aggiornaSeServe(config, LocalDateTime.of(2026, 10, 28, 14, 55)))
+        assertFalse(meteo(rete, diario).aggiornaSeServe(config, LocalDateTime.of(2026, 10, 28, 19, 54)))
         assertEquals(2, rete.chiamate.size)
 
         // Le ore scaricate alle 15:05 arrivano al motore giorno per giorno, come
@@ -202,16 +202,22 @@ class MeteoTest {
     fun orariFissiComeIlPc() {
         // Gli stessi casi di meteo.ultimo_orario: PC e telefono devono scaricare agli stessi orari
         fun t(g: Int, h: Int, m: Int) = LocalDateTime.of(2026, 11, g, h, m)
+        // Gli orari sono 5 minuti prima dell'ora: il primo del giorno e' alle 23:55 di ieri
         val casi = listOf(
-            Triple(3.0, t(20, 0, 3), t(19, 21, 5)),
-            Triple(3.0, t(20, 0, 5), t(20, 0, 5)),
-            Triple(3.0, t(20, 3, 4), t(20, 0, 5)),
-            Triple(3.0, t(20, 14, 40), t(20, 12, 5)),
-            Triple(3.0, t(20, 15, 59), t(20, 15, 5)),
-            Triple(3.0, t(20, 17, 12), t(20, 15, 5)),
-            Triple(5.0, t(20, 23, 59), t(20, 20, 5)),
-            Triple(5.0, t(20, 0, 1), t(19, 20, 5)),
-            Triple(1.5, t(20, 22, 40), t(20, 22, 35)),
+            Triple(3.0, t(20, 0, 3), t(19, 23, 55)),
+            Triple(3.0, t(19, 23, 54), t(19, 20, 55)),
+            Triple(3.0, t(19, 23, 55), t(19, 23, 55)),
+            Triple(3.0, t(20, 2, 54), t(19, 23, 55)),
+            Triple(3.0, t(20, 2, 55), t(20, 2, 55)),
+            Triple(3.0, t(20, 14, 40), t(20, 11, 55)),
+            Triple(3.0, t(20, 14, 55), t(20, 14, 55)),
+            Triple(3.0, t(20, 17, 12), t(20, 14, 55)),
+            Triple(5.0, t(20, 23, 59), t(20, 23, 55)),
+            Triple(5.0, t(20, 23, 54), t(20, 19, 55)),
+            Triple(5.0, t(20, 0, 1), t(19, 23, 55)),
+            Triple(1.5, t(20, 22, 40), t(20, 22, 25)),
+            Triple(10.0, t(20, 9, 54), t(19, 23, 55)),
+            Triple(10.0, t(20, 9, 55), t(20, 9, 55)),
         )
         for ((ore, adesso, atteso) in casi) assertEquals("$ore ore alle $adesso", atteso, ultimoOrario(ore, adesso))
     }
@@ -306,6 +312,37 @@ class MeteoTest {
         prima(adesso.minusHours(13))
         assertTrue(meteo(ReteFinta(risorsa("reale.json")), DiarioFinto()).aggiornaSeServe(config, adesso, forza = true))
         assertEquals((11..20).toSet(), meteo(ReteFinta(null), DiarioFinto()).fonte(config, adesso).ore(LocalDate.of(2026, 10, 28)).keys)
+    }
+
+    @Test
+    fun ilDownloadPrimaDellOraNonCambiaLOraCheFinisce() {
+        // Il caso del 18/12: il download deve preparare l'ora nuova. Alle 11:57
+        // l'ora 11 resta quella di prima (pioggia), le nuove arrivano dalle 12 e
+        // vanno un'ora piu' in la' (fino alle 21), per coprire fino al download dopo
+        val adesso = LocalDateTime.of(2026, 10, 28, 11, 57)
+        File(tmp.root, "meteo.json").writeText(
+            """{"scaricato": ${adesso.minusHours(2).atZone(ZONA).toEpochSecond()}, "lat": 40.82, "lon": 14.34, "ore": {
+                "2026-10-28T10": "temporale", "2026-10-28T11": "pioggia", "2026-10-28T12": "pioggia"}}""",
+        )
+        val diario = DiarioFinto()
+        assertTrue(meteo(ReteFinta(risorsa("reale.json")), diario).aggiornaSeServe(config, adesso, forza = true))
+        val oggi = meteo(ReteFinta(null), DiarioFinto()).fonte(config, adesso).ore(LocalDate.of(2026, 10, 28))
+        assertEquals(StatoMeteo.TEMPORALE, oggi[10])
+        assertEquals(StatoMeteo.PIOGGIA, oggi[11])
+        assertEquals(StatoMeteo.ASCIUTTO, oggi[12])
+        assertEquals((10..21).toSet(), oggi.keys)
+        // Il log riassume le ore salvate: la pioggia delle 11 e' quella che resta
+        assertTrue(diario.righe.single(), "pioggia 11-12" in diario.righe.single())
+
+        // Alle 11:54 manca piu' di ANTICIPO_MINUTI: l'ora attuale e' quella nuova
+        File(tmp.root, "meteo.json").writeText(
+            """{"scaricato": ${adesso.minusHours(2).atZone(ZONA).toEpochSecond()}, "lat": 40.82, "lon": 14.34, "ore": {
+                "2026-10-28T11": "pioggia"}}""",
+        )
+        assertTrue(meteo(ReteFinta(risorsa("reale.json")), DiarioFinto()).aggiornaSeServe(config, adesso.minusMinutes(3), forza = true))
+        val prima = meteo(ReteFinta(null), DiarioFinto()).fonte(config, adesso).ore(LocalDate.of(2026, 10, 28))
+        assertEquals(StatoMeteo.ASCIUTTO, prima[11])
+        assertEquals((11..20).toSet(), prima.keys)
     }
 
     @Test
