@@ -62,16 +62,19 @@ URL_OPEN_METEO = (
 # Met Norway rifiuta (403) le richieste senza un'identita' dell'applicazione.
 USER_AGENT = f"Chametiger/{VERSIONE} github.com/Sir-Frederik/Chametiger"
 
-ORE_PREVISTE = 10  # quante ore tenere, quella attuale compresa
+ORE_PREVISTE = 10  # quante ore tenere, quella attuale compresa (vedi _fine)
 DEFAULT_ORE = 5  # ogni quante ore riscaricare
 ORE_MIN, ORE_MAX = 1, 10  # limiti di aggiorna_ore, gli stessi della GUI
 MAX_ETA_ORE = 12  # oltre, i dati non si usano piu'
 DEFAULT_MINIMO = 2  # immagini sotto cui il meteo non restringe il pool
 RIPROVA_MINUTI = 30  # dopo un download fallito, prima di riprovare
 # I download vanno a orari fissi contati dalla mezzanotte, ogni `aggiorna_ore`,
-# con questo margine in minuti (00:05, 03:05, ... con 3 ore): PC e telefono
-# scaricano cosi' nello stesso quarto d'ora e usano la stessa previsione.
-MARGINE_MINUTI = 5
+# questi minuti PRIMA dell'ora (23:55, 02:55, 05:55, ... con 3 ore): PC e
+# telefono scaricano nello stesso quarto d'ora e usano la stessa previsione, e
+# quando comincia l'ora nuova la previsione e' gia' quella nuova. Con lo scarico
+# dopo l'ora (00:05, 03:05...) alle 15:00 lo sfondo seguiva ancora la previsione
+# delle 12 e alle 15:05 poteva cambiare di nuovo.
+ANTICIPO_MINUTI = 5
 
 # Le fonti delle previsioni: chiave nel config -> nome per log e GUI.
 MET_NORWAY = "met_norway"
@@ -351,9 +354,19 @@ def _chiave(t: datetime) -> str:
     return t.strftime("%Y-%m-%dT%H")
 
 
+def _fine(adesso: datetime) -> str:
+    """
+    La prima ora da non tenere in un download: ORE_PREVISTE ore dopo quella
+    attuale, una in piu' negli ultimi ANTICIPO_MINUTI dell'ora. Il download
+    delle 14:55 serve dalle 15 in poi: senza l'ora in piu' con aggiorna_ore 10
+    le previsioni finirebbero un'ora prima del download dopo.
+    """
+    return _chiave(adesso + timedelta(minutes=ANTICIPO_MINUTI, hours=ORE_PREVISTE))
+
+
 def _previsioni(lat: float, lon: float, nuvole: float = DEFAULT_SOGLIA_NUVOLE) -> dict[str, str]:
     """
-    {ora locale: stato} da Met Norway, dall'ora attuale per ORE_PREVISTE ore.
+    {ora locale: stato} da Met Norway, dall'ora attuale fino a _fine.
     Gli orari arrivano in UTC: fromtimestamp applica il fuso e l'ora legale
     del sistema, come per gli orari solari.
 
@@ -364,6 +377,7 @@ def _previsioni(lat: float, lon: float, nuvole: float = DEFAULT_SOGLIA_NUVOLE) -
     """
     risposta = _scarica(URL_PREVISIONI.format(lat=lat, lon=lon))
     adesso = _chiave(datetime.now())
+    fine = _fine(datetime.now())
     ore = {}
     for passo in risposta["properties"]["timeseries"]:
         simbolo = (
@@ -373,6 +387,8 @@ def _previsioni(lat: float, lon: float, nuvole: float = DEFAULT_SOGLIA_NUVOLE) -
             continue  # oltre le prime ~60 ore Met Norway passa a passi di 6 ore
         utc = datetime.fromisoformat(passo["time"].replace("Z", "+00:00"))
         chiave = _chiave(datetime.fromtimestamp(utc.timestamp()))
+        if chiave >= fine:
+            break
         if chiave >= adesso:
             stato = stato_da_simbolo(simbolo)
             if simbolo.split("_")[0] == "cloudy":
@@ -384,8 +400,6 @@ def _previsioni(lat: float, lon: float, nuvole: float = DEFAULT_SOGLIA_NUVOLE) -
                 if coperto is not None and coperto < nuvole:
                     stato = ASCIUTTO
             ore[chiave] = stato
-        if len(ore) == ORE_PREVISTE:
-            break
     return ore
 
 
@@ -393,8 +407,8 @@ def _previsioni_open_meteo(
     lat: float, lon: float, soglia: float, nuvole: float = DEFAULT_SOGLIA_NUVOLE
 ) -> dict[str, str]:
     """
-    {ora locale: stato} da Open-Meteo (ICON-2I), dall'ora attuale per
-    ORE_PREVISTE ore. I mm di un orario sono quelli caduti nell'ora prima:
+    {ora locale: stato} da Open-Meteo (ICON-2I), dall'ora attuale fino a
+    _fine. I mm di un orario sono quelli caduti nell'ora prima:
     il valore delle 15:00 e' la pioggia dell'ora 14. Temporale coi codici
     WMO 95-99, pioggia da `soglia` mm in su; sotto, nuvoloso da
     PIOGGIA_LEGGERA_MM o con le nubi basse e medie da `nuvole` % in su
@@ -402,10 +416,12 @@ def _previsioni_open_meteo(
     Fuori dall'area del modello i valori sono null: allora solleva, e si
     sceglie come col sereno.
     """
-    # Due ore in piu': la prima risposta e' l'ora attuale, che parla di quella prima
-    risposta = _scarica(URL_OPEN_METEO.format(lat=lat, lon=lon, ore=ORE_PREVISTE + 2))
+    # Tre ore in piu': la prima risposta e' l'ora attuale, che parla di quella
+    # prima, e _fine puo' tenere un'ora in piu'
+    risposta = _scarica(URL_OPEN_METEO.format(lat=lat, lon=lon, ore=ORE_PREVISTE + 3))
     orari = risposta["hourly"]
     adesso = _chiave(datetime.now())
+    fine = _fine(datetime.now())
     ore = {}
     for t, mm, codice, basse, medie in zip(
         orari["time"],
@@ -415,6 +431,8 @@ def _previsioni_open_meteo(
         orari["cloud_cover_mid"],
     ):
         chiave = _chiave(datetime.fromtimestamp(t) - timedelta(hours=1))
+        if chiave >= fine:
+            break
         if chiave < adesso or mm is None:
             continue
         coperto = copertura_bassa(basse, medie)
@@ -426,8 +444,6 @@ def _previsioni_open_meteo(
             ore[chiave] = NUVOLOSO
         else:
             ore[chiave] = ASCIUTTO
-        if len(ore) == ORE_PREVISTE:
-            break
     if not ore:
         raise RuntimeError("nessuna ora nella risposta (fuori dall'area di ICON-2I?)")
     return ore
@@ -491,21 +507,17 @@ def aggiorna_se_serve(config: dict, log, forza: bool = False) -> bool:
 def ultimo_orario(ore: float, adesso: datetime) -> datetime:
     """
     L'ultimo orario fisso di download non dopo `adesso`: dalla mezzanotte ogni
-    `ore` ore, piu' MARGINE_MINUTI. Prima del primo orario del giorno vale
-    l'ultimo di ieri. Su ore di orologio, come ultimoOrario in Meteo.kt sul
-    telefono: i due devono dare gli stessi orari.
+    `ore` ore, meno ANTICIPO_MINUTI (il primo del giorno e' alle 23:55 di
+    ieri). Su ore di orologio, come ultimoOrario in Meteo.kt sul telefono: i
+    due devono dare gli stessi orari.
     """
     passo = max(1, int(ore * 60 + 0.5))
-    ultimo_del_giorno = (24 * 60 - 1 - MARGINE_MINUTI) // passo
-    giorno = adesso.date()
-    minuti = adesso.hour * 60 + adesso.minute - MARGINE_MINUTI
-    if minuti < 0:
-        giorno -= timedelta(days=1)
-        k = ultimo_del_giorno
-    else:
-        k = min(minuti // passo, ultimo_del_giorno)
-    return datetime.combine(giorno, datetime.min.time()) + timedelta(
-        minutes=k * passo + MARGINE_MINUTI
+    # Spostati avanti di ANTICIPO_MINUTI gli orari cadono alla mezzanotte e
+    # ogni `passo` minuti da li': basta l'ultimo multiplo nel giorno spostato.
+    spostato = adesso + timedelta(minutes=ANTICIPO_MINUTI)
+    k = (spostato.hour * 60 + spostato.minute) // passo
+    return datetime.combine(spostato.date(), datetime.min.time()) + timedelta(
+        minutes=k * passo - ANTICIPO_MINUTI
     )
 
 
@@ -568,7 +580,9 @@ def _aggiorna(config: dict, log, forza: bool) -> bool:
         "fonte": scelta,
         # "osservato": osservato[0] if osservato else None,
         "ore": dict(
-            sorted({**passate_di_oggi(_carica(), config), **ore_meteo}.items())
+            # Le ore tenute vincono: l'ora attuale, se manca poco alla fine,
+            # resta quella del download di prima
+            sorted({**ore_meteo, **passate_di_oggi(_carica(), config)}.items())
         ),
     }
     try:
@@ -583,27 +597,31 @@ def _aggiorna(config: dict, log, forza: bool) -> bool:
     # if osservato:
     #     fonti.append(f"adesso METAR {osservato[0]}")
     nota = f" Non disponibile: {'; '.join(errori)}." if errori else ""
-    log(f"[METEO] Aggiornato ({', '.join(fonti)}): {riassunto(ore_meteo)}.{nota}")
+    log(f"[METEO] Aggiornato ({', '.join(fonti)}): {riassunto(nuovo['ore'])}.{nota}")
     return True
 
 
 def passate_di_oggi(dati: dict | None, config: dict) -> dict[str, str]:
     """
-    Le ore di oggi gia' passate nel meteo.json di prima, da tenere nel nuovo.
+    Le ore di oggi gia' passate nel meteo.json di prima, da tenere nel nuovo,
+    e con loro l'ora attuale se mancano al massimo ANTICIPO_MINUTI alla fine.
 
     Il motore rifa' la sequenza del giorno dalla mezzanotte, ora per ora col
     suo tempo: se un download butta le ore passate, queste tornano asciutte,
     le finestre di stamattina cambiano mazzo e la finestra di adesso puo'
-    cambiare immagine anche se il tempo di quest'ora e' lo stesso
+    cambiare immagine anche se il tempo di quest'ora e' lo stesso. L'ora
+    attuale si tiene per il download delle 14:55: deve preparare le 15, non
+    cambiare lo sfondo per gli ultimi minuti delle 14.
     """
     if not _valide(dati, config):
         return {}
-    adesso = _chiave(datetime.now())
-    oggi = adesso[:10] + "T"
+    adesso = datetime.now()
+    oggi = _chiave(adesso)[:10] + "T"
+    limite = _chiave(adesso + timedelta(minutes=ANTICIPO_MINUTI))
     return {
         chiave: stato
         for chiave, stato in (dati.get("ore") or {}).items()
-        if chiave.startswith(oggi) and chiave < adesso
+        if chiave.startswith(oggi) and chiave < limite
     }
 
 
