@@ -521,6 +521,24 @@ def ultimo_orario(ore: float, adesso: datetime) -> datetime:
     )
 
 
+def prossimo_orario(config: dict, adesso: datetime) -> datetime | None:
+    """
+    Il prossimo orario fisso di download dopo `adesso`, None col meteo spento.
+    Il giorno ricomincia alle 23:55 anche quando l'ultimo passo non e' finito
+    (con 5 ore: 19:55 e poi 23:55, non 00:55), come in ultimo_orario.
+    """
+    attivo, ore = impostazioni(config)
+    if not attivo:
+        return None
+    passo = max(1, int(ore * 60 + 0.5))
+    dopo = ultimo_orario(ore, adesso) + timedelta(minutes=passo)
+    spostato = adesso + timedelta(minutes=ANTICIPO_MINUTI)
+    domani = datetime.combine(
+        spostato.date() + timedelta(days=1), datetime.min.time()
+    ) - timedelta(minutes=ANTICIPO_MINUTI)
+    return min(dopo, domani)
+
+
 def _aggiorna(config: dict, log, forza: bool) -> bool:
     global _ultimo_errore
 
