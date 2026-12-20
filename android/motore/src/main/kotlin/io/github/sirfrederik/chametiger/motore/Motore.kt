@@ -170,7 +170,7 @@ class Motore(
             r = r.copy(seasonExclude = vietate.ordinate(), seasonal = vocabolario.ordinate())
         }
         if (strato.veto.isNotEmpty()) r = r.copy(veto = strato.veto.ordinate())
-        // Gli eventi vengono prima del meteo: col tempo escono prima le loro immagini
+        // Gli eventi vengono prima del meteo: col tempo entrano solo le loro immagini
         if (strato.tipo == "evento") {
             val propri = strato.periodi.flatMapTo(mutableSetOf()) { it.tags }
             if (propri.isNotEmpty()) r = r.copy(meteoCon = propri.ordinate())
@@ -217,12 +217,13 @@ class Motore(
 
         // Quando piove, un'immagine di pioggia entra anche senza i tag della
         // fascia, purche' abbia uno dei suoi momenti (lo stesso col nuvoloso per
-        // le immagini di nuvole). In quelle degli eventi passano avanti le sue
-        // (vedi primaLaFesta)
+        // le immagini di nuvole). In quelle degli eventi solo le sue, e quelle
+        // col tempo che fa passano avanti (vedi primaIlMeteo)
         val entra = when {
             regola.meteo?.piove == true -> tags.any { it in TAG_METEO }
             else -> regola.meteo == StatoMeteo.NUVOLOSO && TAG_NUVOLE in tags
         }
+        if (regola.meteoCon.isNotEmpty() && tags.none { it in regola.meteoCon }) return false
         return entra && tags.any { it in regola.momenti }
     }
 
@@ -238,11 +239,16 @@ class Motore(
             // Si restringe solo se ne resta abbastanza
             if (scelti.size >= minimo) out = scelti
         }
-        return secondoMeteo(out, regola.meteo, regola.nuvole)
+        return secondoMeteo(out, regola.meteo, regola.nuvole, regola.meteoCon.isNotEmpty())
     }
 
     /** _secondo_meteo: il pool visto attraverso il tempo che fa, sopra prefer. */
-    private fun secondoMeteo(pool: List<String>, stato: StatoMeteo?, soloNuvole: Boolean = false): List<String> {
+    private fun secondoMeteo(
+        pool: List<String>,
+        stato: StatoMeteo?,
+        soloNuvole: Boolean = false,
+        evento: Boolean = false,
+    ): List<String> {
         stato ?: return pool
         val libreria = config.libreria
         val minimo = config.meteoMinimo
@@ -256,7 +262,7 @@ class Motore(
         // le immagini di nuvole stanno nel pool accanto a quelle di sempre
         if (stato == StatoMeteo.NUVOLOSO) {
             // Con la priorita' delle nuvole restano solo quelle, se ce n'e' almeno una
-            if (soloNuvole) {
+            if (soloNuvole && !evento) {
                 val nuvole = pool.filter { TAG_NUVOLE in libreria[it].orEmpty() }
                 if (nuvole.isNotEmpty()) return nuvole
             }
@@ -266,6 +272,8 @@ class Motore(
             }
             return if (scelti.size >= minimo) scelti else pool
         }
+        // Negli eventi pioggia e temporale non restringono: decide primaIlMeteo
+        if (evento) return pool
         val gruppi = if (stato == StatoMeteo.TEMPORALE) {
             listOf(setOf(StatoMeteo.TEMPORALE.tag), TAG_METEO)
         } else {
@@ -611,7 +619,7 @@ class Motore(
             val (mazzo, pos) = giroDi(pool, ingresso, firma, ordinale)
             val ordine = ordineDiRicerca(mazzo, pos)
             val visti = ordine.toSet()
-            return primaLaFesta(regola, ordine + pool.filter { it !in visti })
+            return primaIlMeteo(regola, ordine + pool.filter { it !in visti })
         }
         val chiave = chiaveFascia(regola)
         val universo = universi(giorno)[chiave].orEmpty()
@@ -642,29 +650,37 @@ class Motore(
             .sortedByDescending { distanzaGruppi(gruppoImmagine(it), gruppo) }
         ordine += altre
         visti += altre
-        return primaLaFesta(regola, ordine + pool.filter { it !in visti })
+        return primaIlMeteo(regola, ordine + pool.filter { it !in visti })
     }
-
-    /** _della_festa: col brutto tempo, nella fascia di un evento, i suoi tag. */
-    private fun dellaFesta(regola: Regola): Set<String>? {
-        if (regola.meteoCon.isEmpty() || regola.meteo?.colTempo != true) return null
-        return regola.meteoCon.toSet()
-    }
-
-    /** Se l'immagine ha uno dei tag dell'evento. */
-    private fun ePropria(img: String, propri: Set<String>) = config.libreria[img].orEmpty().any { it in propri }
 
     /**
-     * _prima_la_festa: l'ordine di ricerca con davanti le immagini dell'evento,
-     * ognuna nel suo ordine di mazzo. Quelle del tempo senza i suoi tag escono
-     * solo quando le sue sono gia' uscite oggi.
+     * _prima_il_meteo: nella fascia di un evento, col brutto tempo, l'ordine di
+     * ricerca con davanti le sue immagini col tempo che fa (pioggia; temporale
+     * poi pioggia; nuvole nelle ore con la priorita'), poi le altre sue, e in
+     * fondo quelle senza i suoi tag che la fascia ammette coi propri.
      */
-    private fun primaLaFesta(regola: Regola, ordine: List<String>): List<String> {
-        val propri = dellaFesta(regola) ?: return ordine
-        val sue = ordine.filter { ePropria(it, propri) }
-        if (sue.isEmpty() || sue.size == ordine.size) return ordine
-        val resto = sue.toSet()
-        return sue + ordine.filter { it !in resto }
+    private fun primaIlMeteo(regola: Regola, ordine: List<String>): List<String> {
+        if (regola.meteoCon.isEmpty()) return ordine
+        val gruppi = when {
+            regola.meteo == StatoMeteo.TEMPORALE -> listOf(setOf(StatoMeteo.TEMPORALE.tag), setOf(StatoMeteo.PIOGGIA.tag))
+            regola.meteo == StatoMeteo.PIOGGIA -> listOf(setOf(StatoMeteo.PIOGGIA.tag))
+            regola.meteo == StatoMeteo.NUVOLOSO && regola.nuvole -> listOf(setOf(TAG_NUVOLE))
+            else -> return ordine
+        }
+        val libreria = config.libreria
+        val propri = regola.meteoCon.toSet()
+        val sue = ordine.filter { img -> libreria[img].orEmpty().any { it in propri } }
+        val davanti = mutableListOf<String>()
+        val presi = mutableSetOf<String>()
+        for (gruppo in gruppi + listOf(null)) {
+            for (c in sue) {
+                if (c !in presi && (gruppo == null || libreria[c].orEmpty().any { it in gruppo })) {
+                    davanti += c
+                    presi += c
+                }
+            }
+        }
+        return davanti + ordine.filter { it !in presi }
     }
 
     // ── Priorita' ────────────────────────────────────────────────────────────
@@ -878,17 +894,10 @@ class Motore(
             // giorni misti le "uscite" sono quelle della giornata di riferimento,
             // che le nuvole le ha date nelle sue prime ore, non in queste.
             val ricerca = ricercaFinestra(giorno, regola, firma, pool, ordinale)
-            val propri = dellaFesta(regola)
-            val scelta = if (regola.nuvole) {
-                // In un evento: le sue immagini di nuvole finche' non sono uscite
-                // tutte oggi, poi le altre di nuvole nell'ordine del loro mazzo
-                val sue = if (propri != null) ricerca.filter { ePropria(it, propri) } else emptyList()
-                if (sue.isEmpty()) {
-                    ricerca[0]
-                } else {
-                    val altre = ricerca.filter { it !in sue.toSet() }
-                    sue.firstOrNull { it !in usate } ?: altre.firstOrNull() ?: ricerca[0]
-                }
+            // Negli eventi il pool e' quello intero, con davanti le immagini di
+            // nuvole (primaIlMeteo): si cerca la prima non uscita, come sempre
+            val scelta = if (regola.nuvole && regola.meteoCon.isEmpty()) {
+                ricerca[0]
             } else {
                 ricerca.firstOrNull { it !in usate } ?: ricerca.firstOrNull { it !in proprie } ?: ricerca[0]
             }
