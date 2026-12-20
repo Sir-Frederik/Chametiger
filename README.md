@@ -1,6 +1,8 @@
 # 🦎 Chametiger
 
-**v4.13.2** — 20 dicembre 2026
+**v4.14.0** — 20 dicembre 2026
+
+> **Il PC cambia all'inizio esatto della finestra (4.14.0, solo PC):** dopo ogni controllo il tray calcola quando comincia la prossima finestra (anche di un'altra fascia, o di un'ora con un altro meteo) e quando tocca il prossimo download del meteo, e si risveglia proprio a quell'ora, un secondo dopo. Prima se ne accorgeva fino a `check_interval_minutes` dopo, e un cambio alle 21:04 poteva arrivare alle 21:10. L'intervallo resta come rete di sicurezza. Il telefono non cambia. Riavvia il tray dopo l'aggiornamento.
 
 > **Eventi prima del meteo (4.13.2, app 1.10):** con nuvole o pioggia, nelle fasce di un evento entrano solo le immagini coi suoi tag. Escono prima quelle col tempo che fa (a Natale le `natale` con `pioggia`, o con `nuvole` nelle prime ore nuvolose), e quando sono uscite tutte oggi le altre dell'evento: un evento dura pochi giorni, e così le sue immagini si vedono anche col brutto tempo che dura. Vale per tutti gli eventi, Halloween compreso. Aggiorna insieme i PC e il telefono. Vedi [Meteo](#meteo).
 
@@ -133,7 +135,7 @@ Oppure: click destro sull'icona tray → **Apri editor config**
 
 | Chiave                   | A cosa serve                                                                                                                                 |
 | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `check_interval_minutes` | Ogni quanto lo scheduler ricontrolla                                                                                                         |
+| `check_interval_minutes` | Ogni quanto lo scheduler ricontrolla comunque. Lo sfondo cambia all'inizio esatto di ogni finestra: l'intervallo serve per il config cambiato su Drive, un download del meteo fallito, il PC uscito dalla sospensione |
 | `festivi`                | Le feste nazionali contano come domenica (vedi [Festivi](#festivi)). Senza la chiave sono spente                                             |
 | `history_days`           | Per quanti giorni conservare le righe di `log.json` (default 7). Non è nell'editor: **non** influenza quale immagine esce                    |
 | `latitude` / `longitude` | Posizione, per alba, tramonto e meteo. Default: Napoli                                                                                       |
@@ -592,7 +594,7 @@ La tab **Impostazioni** è divisa in sezioni, scelte dalla colonna a sinistra:
 
 | Sezione              | Cosa contiene                                                                    |
 | -------------------- | -------------------------------------------------------------------------------- |
-| Generale             | Tema dell'editor, ogni quanti minuti ricalcolare lo sfondo, feste nazionali      |
+| Generale             | Tema dell'editor, ogni quanti minuti ricontrollare comunque, feste nazionali     |
 | Cartella immagini    | La cartella delle immagini, comune o solo per questo PC                          |
 | Posizione            | Latitudine e longitudine, con gli orari solari di oggi                           |
 | Calendario posizioni | Una posizione per giorno della settimana (solo PC)                               |

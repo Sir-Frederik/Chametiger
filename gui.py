@@ -1086,7 +1086,7 @@ class ImpostazioniTab(tk.Frame):
         cb.grid(row=0, column=1, sticky="w", padx=12)
         cb.bind("<<ComboboxSelected>>", self._cambia_tema)
 
-        self._etichetta(griglia, "Ricalcola lo sfondo ogni (minuti):").grid(
+        self._etichetta(griglia, "Ricontrolla comunque ogni (minuti):").grid(
             row=1, column=0, sticky="w", pady=6
         )
         self._intervallo_var = tk.StringVar(
@@ -1109,8 +1109,10 @@ class ImpostazioniTab(tk.Frame):
         self._nota(
             p,
             "Il tema cambia subito, per provarlo; resta ai prossimi avvii dopo "
-            "Salva configurazione. L'intervallo dice ogni quanto il tray controlla "
-            "la fascia attiva: un cambio di fascia arriva al massimo con questo ritardo.",
+            "Salva configurazione. Lo sfondo cambia all'inizio esatto di ogni "
+            "finestra; l'intervallo dice ogni quanto il tray ricontrolla comunque, "
+            "per accorgersi di un config cambiato su Drive o del PC uscito dalla "
+            "sospensione.",
         )
 
         festivi0 = self.config_data.get("festivi")

@@ -52,6 +52,9 @@ DEFAULT_HISTORY_DAYS = 7
 # Se config.json non si legge (all'avvio Drive puo' non aver ancora montato la
 # cartella) si riprova dopo questi secondi, non dopo l'intervallo intero.
 RIPROVA_CONFIG_S = 30
+# Lo scheduler si sveglia questi secondi dopo l'inizio della finestra nuova: un
+# timer che scatta un attimo prima la troverebbe ancora chiusa.
+MARGINE_RISVEGLIO_S = 1
 # Origine del conteggio delle finestre. NON cambiarla mai dopo il primo avvio:
 # spostarla trasla l'intero mazzo e i PC gia' allineati si disallineano.
 EPOCH = date(2026, 1, 1)
@@ -1813,6 +1816,23 @@ def _scelta_giornaliera(config: dict, now: datetime) -> str | None:
     return sequenza[-1]["image"] if sequenza else None
 
 
+def prossimo_cambio(config: dict, adesso: datetime) -> datetime:
+    """
+    L'inizio della prossima finestra di rotazione dopo `adesso`, anche di
+    un'altra fascia o di un'altra ora di meteo, o la mezzanotte se oggi non ce
+    ne sono piu'. Le finestre sono quelle di sequenza_giornaliera, la stessa
+    passata che decide l'immagine, quindi lo scheduler si sveglia esattamente
+    quando lo sfondo deve cambiare e non fino a check_interval_minutes dopo.
+    """
+    oggi = adesso.date()
+    mezzanotte = datetime(oggi.year, oggi.month, oggi.day)
+    minuto = adesso.hour * 60 + adesso.minute
+    for voce in sequenza_giornaliera(config, oggi):
+        if voce["minuto"] > minuto:
+            return mezzanotte + timedelta(minutes=voce["minuto"])
+    return mezzanotte + timedelta(days=1)
+
+
 def pick_from_rule(
     config: dict, rule: dict, now: datetime, force_new: bool = False
 ) -> str | None:
@@ -2291,8 +2311,28 @@ class ChametigerTray:
             except Exception as e:
                 log(f"[ERR] Scheduler: {e}")
 
-            interval = self.config.get("check_interval_minutes", 5) * 60
-            self._stop_event.wait(interval)
+            self._stop_event.wait(self._attesa())
+
+    def _attesa(self) -> float:
+        """
+        I secondi fino al prossimo giro: all'inizio della prossima finestra o
+        al prossimo download del meteo, se vengono prima dell'intervallo del
+        config. L'intervallo resta come rete di sicurezza, per il config
+        cambiato su Drive, i download falliti, il PC uscito dalla sospensione o
+        un orologio spostato.
+        """
+        attesa = self.config.get("check_interval_minutes", 5) * 60
+        try:
+            adesso = datetime.now()
+            sveglie = [prossimo_cambio(self.config, adesso)]
+            download = meteo.prossimo_orario(self.config, adesso)
+            if download is not None:
+                sveglie.append(download)
+            fra = (min(sveglie) - adesso).total_seconds() + MARGINE_RISVEGLIO_S
+            attesa = min(attesa, max(fra, MARGINE_RISVEGLIO_S))
+        except Exception as e:
+            log(f"[ERR] Prossimo cambio: {e}")
+        return attesa
 
     # ── Azioni menu tray ─────────────────────────────────────────────────────
     def _open_editor(self, icon, item):
