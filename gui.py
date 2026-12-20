@@ -4405,24 +4405,14 @@ class PeriodDialog(tk.Toplevel):
             side="left"
         )
 
-        # Solo per gli eventi: col brutto tempo le sue fasce restano sue
-        self._prima_meteo = tk.BooleanVar(value=bool(initial.get("prima_del_meteo")))
-        if evento:
-            ttk.Checkbutton(
-                pm,
-                text="Prima del meteo (col brutto tempo solo le sue immagini)",
-                variable=self._prima_meteo,
-            ).pack(side="left", padx=(24, 0))
-
         if evento:
             spiegazione = (
                 "I tag dell'evento valgono solo nei suoi giorni, e solo nelle sue fasce:\n"
                 "nelle ore che le fasce non coprono si scende allo strato sotto, fino alla\n"
                 "stagione, coi divieti di quello strato. Un evento senza fasce proprie\n"
                 "quindi non cambia niente. Fra due eventi sovrapposti sta sopra il piu' corto.\n"
-                "Di solito il meteo vince sulle fasce: con nuvole o pioggia entrano le immagini\n"
-                "del tempo col momento giusto. Con \"Prima del meteo\" entrano solo quelle coi\n"
-                "tag dell'evento, e il meteo sceglie fra quelle.\n"
+                "L'evento viene prima del meteo: con nuvole o pioggia nelle sue fasce entrano\n"
+                "solo immagini coi suoi tag, e il meteo sceglie fra quelle.\n"
             )
         else:
             spiegazione = (
@@ -4605,7 +4595,6 @@ class PeriodDialog(tk.Toplevel):
                 "prefer",
                 "prefer_min",
                 "require",
-                "prima_del_meteo",
             )
         }
         period.update({"name": nome, "from": a, "to": b})
@@ -4623,8 +4612,6 @@ class PeriodDialog(tk.Toplevel):
         richiesti = self._collect(self._req)
         if richiesti:
             period["require"] = richiesti
-        if self._prima_meteo.get():
-            period["prima_del_meteo"] = True
         if self.indice is not None:
             # le fasce vivono nel config mentre le editi: vale quello che c'e' ora
             regole = self._periodo().get("random_rules")

@@ -484,15 +484,14 @@ def patch_rule(rule: dict, strato: dict | None, config: dict) -> dict:
     if strato.get("veto"):
         patched["veto"] = sorted(strato["veto"])
 
-    # Un evento "prima del meteo" (Natale): col brutto tempo nelle sue fasce
-    # entrano solo le sue immagini, e il meteo sceglie fra quelle. Senza, una
-    # qualunque immagine di nuvole o di pioggia col momento giusto entra e
-    # spesso vince sulle sue.
+    # Gli eventi vengono prima del meteo: col brutto tempo nelle loro fasce
+    # entrano solo le loro immagini, e il meteo sceglie fra quelle. Prima una
+    # qualunque immagine di nuvole o di pioggia col momento giusto entrava e
+    # spesso vinceva su quelle di Natale.
     if strato.get("tipo") == "evento":
         propri = set()
         for period in strato["periodi"]:
-            if period.get("prima_del_meteo"):
-                propri |= set(tag_del_periodo(period))
+            propri |= set(tag_del_periodo(period))
         if propri:
             patched["meteo_con"] = sorted(propri)
 
@@ -549,11 +548,10 @@ def image_matches_rule(image_tags, rule: dict) -> bool:
     fascia richiede, purche' abbia uno dei suoi `momenti` (vedi _momenti_meteo);
     lo stesso col nuvoloso per le immagini `nuvole`:
     alle 10 del venerdi' la fascia jolly/sport prende le immagini di pioggia
-    del mattino. Vale anche nelle fasce degli eventi: la pioggia ha la priorita'
-    su Halloween, e le sue immagini tornano col tempo asciutto. Un evento con
-    `prima_del_meteo` (il Natale) invece fa entrare col tempo solo le immagini
-    coi suoi tag (`meteo_con`, da patch_rule): le sue fasce restano sue, e il
-    meteo sceglie fra quelle di nuvole o di pioggia del Natale.
+    del mattino. Nelle fasce degli eventi invece entrano col tempo solo le
+    immagini coi tag dell'evento (`meteo_con`, da patch_rule): le sue fasce
+    restano sue, e il meteo sceglie fra quelle di nuvole o di pioggia del
+    Natale.
     """
     tags = set(image_tags or [])
 

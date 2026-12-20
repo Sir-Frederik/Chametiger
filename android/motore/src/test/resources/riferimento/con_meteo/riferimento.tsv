@@ -1,4 +1,4 @@
-# Riferimento con_meteo: app.py 4.12.2, dispositivo Federico, dal 2026-12-20 al 2028-01-10. Generato da genera_riferimento.py, non modificare.
+# Riferimento con_meteo: app.py 4.13.0, dispositivo Federico, dal 2026-12-20 al 2028-01-10. Generato da genera_riferimento.py, non modificare.
 M	2026-12-20	AAAAAAAPPPPPPAAAAAAAAAAA
 S	2026-12-20	0	2381	daffy_paperclip.jpg	dusk|02:00|natale,svago|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,pasqua,primavera,sanValentino|v:horror|s:Natale|m:asciutto
 S	2026-12-20	2	2382	Looney tunes christmas/Hare_alone.jpg	dusk|02:00|natale,svago|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,pasqua,primavera,sanValentino|v:horror|s:Natale|m:asciutto
@@ -616,18 +616,18 @@ S	2026-12-31	300	2917	carrotBlanca.jpg	00:00|8:00|capodanno|mattino,pomeriggio,p
 S	2026-12-31	360	2918	bugs_daffy_bar_notte.jpg	00:00|8:00|capodanno|mattino,pomeriggio,pranzo,tramonto|all|se:autunno,compleanno,estate,horror,pasqua,primavera,sanValentino|v:horror|s:Capodanno|m:asciutto
 S	2026-12-31	420	2919	daffy_porky_new_year.jpg	00:00|8:00|capodanno|mattino,pomeriggio,pranzo,tramonto|all|se:autunno,compleanno,estate,horror,pasqua,primavera,sanValentino|v:horror|s:Capodanno|m:asciutto
 S	2026-12-31	480	3666	daffy_airplane.png	8:00|sunset-40|capodanno|crepuscolo,notte,sera,tramonto|all|se:autunno,compleanno,estate,horror,pasqua,primavera,sanValentino|v:horror|s:Capodanno|m:asciutto
-S	2026-12-31	540	3666	daffy_cloudy_art_doodle.jpg	8:00|sunset-40|capodanno|crepuscolo,notte,sera,tramonto|all|se:autunno,compleanno,estate,horror,pasqua,primavera,sanValentino|v:horror|s:Capodanno|m:nuvoloso|mo:mattino|nu:1
-S	2026-12-31	541	3667	Daffy_superman_Bugs_lois.jpg	8:00|sunset-40|capodanno|crepuscolo,notte,sera,tramonto|all|se:autunno,compleanno,estate,horror,pasqua,primavera,sanValentino|v:horror|s:Capodanno|m:nuvoloso|mo:mattino|nu:1
-S	2026-12-31	601	3668	daffy_venditore.png	8:00|sunset-40|capodanno|crepuscolo,notte,sera,tramonto|all|se:autunno,compleanno,estate,horror,pasqua,primavera,sanValentino|v:horror|s:Capodanno|m:nuvoloso|mo:mattino|nu:1
+S	2026-12-31	540	3666	paris.png	8:00|sunset-40|capodanno|crepuscolo,notte,sera,tramonto|all|se:autunno,compleanno,estate,horror,pasqua,primavera,sanValentino|v:horror|s:Capodanno|m:nuvoloso|mo:mattino|nu:1
+S	2026-12-31	541	3667	paris.png	8:00|sunset-40|capodanno|crepuscolo,notte,sera,tramonto|all|se:autunno,compleanno,estate,horror,pasqua,primavera,sanValentino|v:horror|s:Capodanno|m:nuvoloso|mo:mattino|nu:1
+S	2026-12-31	601	3668	paris.png	8:00|sunset-40|capodanno|crepuscolo,notte,sera,tramonto|all|se:autunno,compleanno,estate,horror,pasqua,primavera,sanValentino|v:horror|s:Capodanno|m:nuvoloso|mo:mattino|nu:1
 S	2026-12-31	662	3669	paris.png	8:00|sunset-40|capodanno|crepuscolo,notte,sera,tramonto|all|se:autunno,compleanno,estate,horror,pasqua,primavera,sanValentino|v:horror|s:Capodanno|m:nuvoloso|mo:mattino|nu:1
-S	2026-12-31	722	3670	bad_wolf_blow.png	8:00|sunset-40|capodanno|crepuscolo,notte,sera,tramonto|all|se:autunno,compleanno,estate,horror,pasqua,primavera,sanValentino|v:horror|s:Capodanno|m:nuvoloso|mo:mattino
-S	2026-12-31	780	3670	daffy_razzo_valigia.jpg	8:00|sunset-40|capodanno|crepuscolo,notte,sera,tramonto|all|se:autunno,compleanno,estate,horror,pasqua,primavera,sanValentino|v:horror|s:Capodanno|m:nuvoloso|mo:pranzo
-S	2026-12-31	783	3671	thunder_plane_sylvester.png	8:00|sunset-40|capodanno|crepuscolo,notte,sera,tramonto|all|se:autunno,compleanno,estate,horror,pasqua,primavera,sanValentino|v:horror|s:Capodanno|m:nuvoloso|mo:pranzo
-S	2026-12-31	840	3671	rocky_mugsy_hideaway.jpg	8:00|sunset-40|capodanno|crepuscolo,notte,sera,tramonto|all|se:autunno,compleanno,estate,horror,pasqua,primavera,sanValentino|v:horror|s:Capodanno|m:nuvoloso|mo:pomeriggio
-S	2026-12-31	843	3672	falling_plane.png	8:00|sunset-40|capodanno|crepuscolo,notte,sera,tramonto|all|se:autunno,compleanno,estate,horror,pasqua,primavera,sanValentino|v:horror|s:Capodanno|m:nuvoloso|mo:pomeriggio
-S	2026-12-31	904	3673	sylvester_nap.jpg	8:00|sunset-40|capodanno|crepuscolo,notte,sera,tramonto|all|se:autunno,compleanno,estate,horror,pasqua,primavera,sanValentino|v:horror|s:Capodanno|m:nuvoloso|mo:pomeriggio
-S	2026-12-31	946	3673	sylvester_tweet_baloon.png	8:00|sunset-40|capodanno|crepuscolo,notte,sera,tramonto|all|se:autunno,compleanno,estate,horror,pasqua,primavera,sanValentino|v:horror|s:Capodanno|m:nuvoloso|mo:tramonto
-S	2026-12-31	964	728	Daffy and Porky/Porky_daffy_storm_that'all_folks.png	sunset-40|dusk+30|capodanno,tramonto||all|se:autunno,compleanno,estate,horror,pasqua,primavera,sanValentino|v:horror|s:Capodanno|m:nuvoloso|mo:tramonto
+S	2026-12-31	722	3670	daffy_airplane.png	8:00|sunset-40|capodanno|crepuscolo,notte,sera,tramonto|all|se:autunno,compleanno,estate,horror,pasqua,primavera,sanValentino|v:horror|s:Capodanno|m:nuvoloso|mo:mattino
+S	2026-12-31	780	3670	daffy_airplane.png	8:00|sunset-40|capodanno|crepuscolo,notte,sera,tramonto|all|se:autunno,compleanno,estate,horror,pasqua,primavera,sanValentino|v:horror|s:Capodanno|m:nuvoloso|mo:pranzo
+S	2026-12-31	783	3671	daffy_airplane.png	8:00|sunset-40|capodanno|crepuscolo,notte,sera,tramonto|all|se:autunno,compleanno,estate,horror,pasqua,primavera,sanValentino|v:horror|s:Capodanno|m:nuvoloso|mo:pranzo
+S	2026-12-31	840	3671	daffy_airplane.png	8:00|sunset-40|capodanno|crepuscolo,notte,sera,tramonto|all|se:autunno,compleanno,estate,horror,pasqua,primavera,sanValentino|v:horror|s:Capodanno|m:nuvoloso|mo:pomeriggio
+S	2026-12-31	843	3672	daffy_airplane.png	8:00|sunset-40|capodanno|crepuscolo,notte,sera,tramonto|all|se:autunno,compleanno,estate,horror,pasqua,primavera,sanValentino|v:horror|s:Capodanno|m:nuvoloso|mo:pomeriggio
+S	2026-12-31	904	3673	daffy_airplane.png	8:00|sunset-40|capodanno|crepuscolo,notte,sera,tramonto|all|se:autunno,compleanno,estate,horror,pasqua,primavera,sanValentino|v:horror|s:Capodanno|m:nuvoloso|mo:pomeriggio
+S	2026-12-31	946	3673	daffy_airplane.png	8:00|sunset-40|capodanno|crepuscolo,notte,sera,tramonto|all|se:autunno,compleanno,estate,horror,pasqua,primavera,sanValentino|v:horror|s:Capodanno|m:nuvoloso|mo:tramonto
+S	2026-12-31	964	728	coyote_razzo_tramonto_deserto.jpg	sunset-40|dusk+30|capodanno,tramonto||all|se:autunno,compleanno,estate,horror,pasqua,primavera,sanValentino|v:horror|s:Capodanno|m:nuvoloso|mo:tramonto
 S	2026-12-31	1015	729	coyote_razzo_tramonto_deserto.jpg	sunset-40|dusk+30|capodanno,tramonto||all|se:autunno,compleanno,estate,horror,pasqua,primavera,sanValentino|v:horror|s:Capodanno|m:nuvoloso|mo:tramonto
 S	2026-12-31	1065	2483	casino_gamble.jpg	dusk|02:00|natale,svago|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,pasqua,primavera,sanValentino|v:horror|s:Natale|m:nuvoloso|mo:sera
 S	2026-12-31	1094	2484	Looney tunes christmas/daffy_cappello_natale_vintage.jpg	dusk|02:00|natale,svago|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,pasqua,primavera,sanValentino|v:horror|s:Natale|m:nuvoloso|mo:sera
@@ -646,14 +646,14 @@ H	2026-12-31	5	carrotBlanca.jpg
 H	2026-12-31	6	bugs_daffy_bar_notte.jpg
 H	2026-12-31	7	daffy_porky_new_year.jpg
 H	2026-12-31	8	daffy_airplane.png
-H	2026-12-31	9	daffy_cloudy_art_doodle.jpg
-H	2026-12-31	10	Daffy_superman_Bugs_lois.jpg
-H	2026-12-31	11	daffy_venditore.png
+H	2026-12-31	9	paris.png
+H	2026-12-31	10	paris.png
+H	2026-12-31	11	paris.png
 H	2026-12-31	12	paris.png
-H	2026-12-31	13	daffy_razzo_valigia.jpg
-H	2026-12-31	14	rocky_mugsy_hideaway.jpg
-H	2026-12-31	15	falling_plane.png
-H	2026-12-31	16	sylvester_tweet_baloon.png
+H	2026-12-31	13	daffy_airplane.png
+H	2026-12-31	14	daffy_airplane.png
+H	2026-12-31	15	daffy_airplane.png
+H	2026-12-31	16	daffy_airplane.png
 H	2026-12-31	17	coyote_razzo_tramonto_deserto.jpg
 H	2026-12-31	18	casino_gamble.jpg
 H	2026-12-31	19	Bugs_penelope_dinner_carrotblanca.jpg
@@ -2651,12 +2651,12 @@ S	2027-02-09	722	1806	daffy_doc.jpg	sunrise + 2h|13:00|jolly,lavoro,mattino|crep
 S	2027-02-09	780	404	personaggi_pausa_pranzo_trave.jpg	13:00|14:00|pranzo|smart|all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera,sanValentino|v:horror|s:Inverno|m:nuvoloso|mo:pranzo
 S	2027-02-09	840	1473	taz_golf.png	14:00|sunset - 58m|lavoro,pomeriggio,sport|alba,crepuscolo,mattino,notte,pranzo,sera,smart,spettacolo,svago,tramonto,weekend|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera,sanValentino|v:horror|s:Inverno|m:nuvoloso|mo:pomeriggio
 S	2027-02-09	891	1474	rocky_mugsy_hideaway.jpg	14:00|sunset - 58m|lavoro,pomeriggio,sport|alba,crepuscolo,mattino,notte,pranzo,sera,smart,spettacolo,svago,tramonto,weekend|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera,sanValentino|v:horror|s:Inverno|m:nuvoloso|mo:pomeriggio
-S	2027-02-09	900	1116	Bugs_Coyote_kissing.jpg	15:00|sunset -50|pomeriggio,sanValentino||all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:pomeriggio
-S	2027-02-09	950	1117	taz_cafè.png	15:00|sunset -50|pomeriggio,sanValentino||all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:pomeriggio
-S	2027-02-09	999	404	Daffy and Porky/Porky_daffy_storm_that'all_folks.png	sunset -50|dusk|sanValentino,tramonto||all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:tramonto
+S	2027-02-09	900	1116	Daffy_Porky_ticket_discount.jpg	15:00|sunset -50|pomeriggio,sanValentino||all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:pomeriggio
+S	2027-02-09	950	1117	Bugs_Coyote_kissing.jpg	15:00|sunset -50|pomeriggio,sanValentino||all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:pomeriggio
+S	2027-02-09	999	404	lola-bugs-prairie.jpg	sunset -50|dusk|sanValentino,tramonto||all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:tramonto
 S	2027-02-09	1078	404	pepe_penelope_barca_luna_cuori.jpg	dusk|dusk +60|crepuscolo,sanValentino||all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:crepuscolo
-S	2027-02-09	1138	1608	porky_petunia_valentine.jpg	dusk +60|00:00|sanValentino|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:sera
-S	2027-02-09	1140	1608	Bugs_penelope_dinner_carrotblanca.jpg	dusk +60|00:00|sanValentino|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:asciutto
+S	2027-02-09	1138	1608	Bugs_penelope_dinner_carrotblanca.jpg	dusk +60|00:00|sanValentino|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:sera
+S	2027-02-09	1140	1608	porky_petunia_valentine.jpg	dusk +60|00:00|sanValentino|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:asciutto
 S	2027-02-09	1199	1609	elmer_daffy_cupid.jpg	dusk +60|00:00|sanValentino|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:asciutto
 S	2027-02-09	1259	1610	scarlett_pumpernickel.jpg	dusk +60|00:00|sanValentino|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:asciutto
 S	2027-02-09	1320	1611	daffy_valentine_chocolathe.jpg	dusk +60|00:00|sanValentino|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:asciutto
@@ -2676,11 +2676,11 @@ H	2027-02-09	11	lesser-known.jpg
 H	2027-02-09	12	Looney Tunes Sports/bugs_bunjee.jpg
 H	2027-02-09	13	personaggi_pausa_pranzo_trave.jpg
 H	2027-02-09	14	taz_golf.png
-H	2027-02-09	15	Bugs_Coyote_kissing.jpg
-H	2027-02-09	16	taz_cafè.png
-H	2027-02-09	17	Daffy and Porky/Porky_daffy_storm_that'all_folks.png
+H	2027-02-09	15	Daffy_Porky_ticket_discount.jpg
+H	2027-02-09	16	Bugs_Coyote_kissing.jpg
+H	2027-02-09	17	lola-bugs-prairie.jpg
 H	2027-02-09	18	pepe_penelope_barca_luna_cuori.jpg
-H	2027-02-09	19	Bugs_penelope_dinner_carrotblanca.jpg
+H	2027-02-09	19	porky_petunia_valentine.jpg
 H	2027-02-09	20	elmer_daffy_cupid.jpg
 H	2027-02-09	21	scarlett_pumpernickel.jpg
 H	2027-02-09	22	daffy_valentine_chocolathe.jpg
@@ -2701,15 +2701,15 @@ S	2027-02-10	721	1810	mosaico_personaggi_1.jpg	sunrise +2h|13:00|jolly,lavoro,ma
 S	2027-02-10	780	405	daffy_vassoio.jpg	13:00|14:00|pranzo||all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera,sanValentino|v:horror|s:Inverno|m:asciutto
 S	2027-02-10	840	1523	sylvester_splat.jpg	14:00|sunset-50|jolly,sanValentino|alba,crepuscolo,mattino,notte,pranzo,sera,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:asciutto
 S	2027-02-10	894	1524	Group_cerchi_verdi_Alvarez.jpg	14:00|sunset-50|jolly,sanValentino|alba,crepuscolo,mattino,notte,pranzo,sera,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:asciutto
-S	2027-02-10	900	1524	bugs_lightning_storm.jpg	14:00|sunset-50|jolly,sanValentino|alba,crepuscolo,mattino,notte,pranzo,sera,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:temporale|mo:pomeriggio
-S	2027-02-10	947	1525	bugs_lightning_storm.jpg	14:00|sunset-50|jolly,sanValentino|alba,crepuscolo,mattino,notte,pranzo,sera,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:temporale|mo:pomeriggio
-S	2027-02-10	1000	405	Daffy and Porky/Porky_daffy_storm_that'all_folks.png	sunset -50|dusk|sanValentino,tramonto||all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:temporale|mo:tramonto
-S	2027-02-10	1079	405	daffy_storm_armchair.jpg	dusk|dusk +60|crepuscolo,sanValentino||all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:temporale|mo:crepuscolo
-S	2027-02-10	1139	1613	porky_daffy_storm.jpg	dusk +60|00:00|sanValentino|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:temporale|mo:sera
-S	2027-02-10	1200	1614	Daffy and Porky/diner_night_storm.jpg	dusk +60|00:00|sanValentino|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:temporale|mo:sera
+S	2027-02-10	900	1524	paris.png	14:00|sunset-50|jolly,sanValentino|alba,crepuscolo,mattino,notte,pranzo,sera,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:temporale|mo:pomeriggio
+S	2027-02-10	947	1525	speedy_gonzales_amore.png	14:00|sunset-50|jolly,sanValentino|alba,crepuscolo,mattino,notte,pranzo,sera,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:temporale|mo:pomeriggio
+S	2027-02-10	1000	405	amour-parisienne.jpg	sunset -50|dusk|sanValentino,tramonto||all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:temporale|mo:tramonto
+S	2027-02-10	1079	405	enchanted_evening.jpg	dusk|dusk +60|crepuscolo,sanValentino||all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:temporale|mo:crepuscolo
+S	2027-02-10	1139	1613	porky_valentine_flowers.jpg	dusk +60|00:00|sanValentino|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:temporale|mo:sera
+S	2027-02-10	1200	1614	pepe_valentine.jpg	dusk +60|00:00|sanValentino|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:temporale|mo:sera
 S	2027-02-10	1260	1615	bugs_wife_honeymoon.jpg	dusk +60|00:00|sanValentino|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:pioggia
 S	2027-02-10	1320	1616	daffy_valentine_chocolathe.jpg	dusk +60|00:00|sanValentino|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:pioggia
-S	2027-02-10	1380	1617	bugs_hole_rainy.png	dusk +60|00:00|sanValentino|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:pioggia|mo:notte
+S	2027-02-10	1380	1617	elmer_daffy_cupid.jpg	dusk +60|00:00|sanValentino|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:pioggia|mo:notte
 H	2027-02-10	0	sylvester_sings_moonlight.jpg
 H	2027-02-10	1	night_castel_pumpernickel.jpg
 H	2027-02-10	2	marv_space_extended2.jpg
@@ -2725,15 +2725,15 @@ H	2027-02-10	11	daffy_artwork_paint.jpg
 H	2027-02-10	12	mosaico_personaggi_2.png
 H	2027-02-10	13	daffy_vassoio.jpg
 H	2027-02-10	14	sylvester_splat.jpg
-H	2027-02-10	15	bugs_lightning_storm.jpg
-H	2027-02-10	16	bugs_lightning_storm.jpg
-H	2027-02-10	17	Daffy and Porky/Porky_daffy_storm_that'all_folks.png
-H	2027-02-10	18	daffy_storm_armchair.jpg
-H	2027-02-10	19	porky_daffy_storm.jpg
-H	2027-02-10	20	Daffy and Porky/diner_night_storm.jpg
+H	2027-02-10	15	paris.png
+H	2027-02-10	16	speedy_gonzales_amore.png
+H	2027-02-10	17	amour-parisienne.jpg
+H	2027-02-10	18	enchanted_evening.jpg
+H	2027-02-10	19	porky_valentine_flowers.jpg
+H	2027-02-10	20	pepe_valentine.jpg
 H	2027-02-10	21	bugs_wife_honeymoon.jpg
 H	2027-02-10	22	daffy_valentine_chocolathe.jpg
-H	2027-02-10	23	bugs_hole_rainy.png
+H	2027-02-10	23	elmer_daffy_cupid.jpg
 M	2027-02-11	AAAAAAAAAAAAAAAAAAAAAAAA
 S	2027-02-11	0	811	daffy_porky_bed_moon.png	23:00|01:00|notte|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,svago,tramonto,weekend|all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera,sanValentino|v:horror|s:Inverno|m:asciutto
 S	2027-02-11	60	1845	Daffy and Porky/Daffy_Porky_verricello.png	23:00|dawn -20m|notte||all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera,sanValentino|v:horror|s:Inverno|m:asciutto
@@ -2842,18 +2842,18 @@ S	2027-02-13	287	1858	Bugs_door_space.jpeg	23:00|dawn -20m|notte||all|se:autunno
 S	2027-02-13	372	408	marvin_pistola_raggio_luna.jpg	dawn -20m|sunrise + 20m|alba,crepuscolo|lavoro|all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera,sanValentino|v:horror|s:Inverno|m:asciutto
 S	2027-02-13	420	408	journal_forecast_rainy.jpg	dawn -20m|sunrise + 20m|alba,crepuscolo|lavoro|all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera,sanValentino|v:horror|s:Inverno|m:pioggia|mo:alba,crepuscolo
 S	2027-02-13	440	816	tweety_sylvester_autumn_rainy.jpg	sunrise + 20m|sunrise + 2h|alba,svago|crepuscolo,lavoro,mattino,notte,pomeriggio,pranzo,sera,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera,sanValentino|v:horror|s:Inverno|m:pioggia|mo:alba
-S	2027-02-13	480	2040	Bugs_bunny_Bed_Sun'sComingUp.jpeg	08:00|13:00|sanValentino|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:pioggia|mo:alba
-S	2027-02-13	540	2041	daffy_cloud_rain_desert.jpg	08:00|13:00|sanValentino|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:pioggia|mo:mattino
-S	2027-02-13	600	2042	ralph_cave_rainy.jpg	08:00|13:00|sanValentino|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:pioggia|mo:mattino
-S	2027-02-13	660	2043	Porky_daffy_rainy_driving.png	08:00|13:00|sanValentino|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:pioggia|mo:mattino
-S	2027-02-13	720	2044	bugs_car_mini_Umbrella.png	08:00|13:00|sanValentino|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:pioggia|mo:mattino
+S	2027-02-13	480	2040	porky_valentine_flowers.jpg	08:00|13:00|sanValentino|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:pioggia|mo:alba
+S	2027-02-13	540	2041	bugs_wife_honeymoon.jpg	08:00|13:00|sanValentino|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:pioggia|mo:mattino
+S	2027-02-13	600	2042	taz_wedding.jpg	08:00|13:00|sanValentino|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:pioggia|mo:mattino
+S	2027-02-13	660	2043	petunia_porky_love.gif	08:00|13:00|sanValentino|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:pioggia|mo:mattino
+S	2027-02-13	720	2044	pepe_le_pew_penelope_bosco.jpg	08:00|13:00|sanValentino|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:pioggia|mo:mattino
 S	2027-02-13	780	618	sylvester_tweety_bidoni_spazzatura.jpg	13:00|noon+2h|pranzo|lavoro|all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera,sanValentino|v:horror|s:Inverno|m:nuvoloso|mo:pranzo|nu:1
 S	2027-02-13	840	1589	cicogna_ubriaca.jpg	14:00|sunset-40|sanValentino,svago,weekend|alba,crepuscolo,mattino,notte,pranzo,sera,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:pranzo
-S	2027-02-13	857	1589	daffy_bugs_taz_doctor.jpg	14:00|sunset-40|sanValentino,svago,weekend|alba,crepuscolo,mattino,notte,pranzo,sera,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:pomeriggio,pranzo
-S	2027-02-13	898	1590	Daffy_Porky_ticket_discount.jpg	14:00|sunset-40|sanValentino,svago,weekend|alba,crepuscolo,mattino,notte,pranzo,sera,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:pomeriggio,pranzo
-S	2027-02-13	900	1590	petunia_porky_love.gif	14:00|sunset-40|sanValentino,svago,weekend|alba,crepuscolo,mattino,notte,pranzo,sera,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:pomeriggio
-S	2027-02-13	956	1591	daffy_porky_cinema.jpg	14:00|sunset-40|sanValentino,svago,weekend|alba,crepuscolo,mattino,notte,pranzo,sera,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:pomeriggio
-S	2027-02-13	1004	1591	Bugs_bunny_Giant_“WhatsUp_Doc”.jpg	14:00|sunset-40|sanValentino,svago,weekend|alba,crepuscolo,mattino,notte,pranzo,sera,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:tramonto
+S	2027-02-13	857	1589	looney_tunes_pinball.png	14:00|sunset-40|sanValentino,svago,weekend|alba,crepuscolo,mattino,notte,pranzo,sera,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:pomeriggio,pranzo
+S	2027-02-13	898	1590	wile_coyote_painting_truck.png	14:00|sunset-40|sanValentino,svago,weekend|alba,crepuscolo,mattino,notte,pranzo,sera,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:pomeriggio,pranzo
+S	2027-02-13	900	1590	marvin_mars_rest.png	14:00|sunset-40|sanValentino,svago,weekend|alba,crepuscolo,mattino,notte,pranzo,sera,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:pomeriggio
+S	2027-02-13	956	1591	Looney tunes christmas/bugs_taz_snowboard_pupazzo_neve.jpg	14:00|sunset-40|sanValentino,svago,weekend|alba,crepuscolo,mattino,notte,pranzo,sera,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:pomeriggio
+S	2027-02-13	1004	1591	sylvester_tweety_fitness.jpg	14:00|sunset-40|sanValentino,svago,weekend|alba,crepuscolo,mattino,notte,pranzo,sera,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:tramonto
 S	2027-02-13	1014	408	amour-parisienne.jpg	sunset -50|dusk|sanValentino,tramonto||all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:tramonto
 S	2027-02-13	1082	408	enchanted_evening.jpg	dusk|dusk +60|crepuscolo,sanValentino||all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:crepuscolo
 S	2027-02-13	1140	408	pepe_penelope_barca_luna_cuori.jpg	dusk|dusk +60|crepuscolo,sanValentino||all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:asciutto
@@ -2870,15 +2870,15 @@ H	2027-02-13	4	marvin_guarda_terra_spazio.jpg
 H	2027-02-13	5	Bugs_door_space.jpeg
 H	2027-02-13	6	Bugs_door_space.jpeg
 H	2027-02-13	7	journal_forecast_rainy.jpg
-H	2027-02-13	8	Bugs_bunny_Bed_Sun'sComingUp.jpeg
-H	2027-02-13	9	daffy_cloud_rain_desert.jpg
-H	2027-02-13	10	ralph_cave_rainy.jpg
-H	2027-02-13	11	Porky_daffy_rainy_driving.png
-H	2027-02-13	12	bugs_car_mini_Umbrella.png
+H	2027-02-13	8	porky_valentine_flowers.jpg
+H	2027-02-13	9	bugs_wife_honeymoon.jpg
+H	2027-02-13	10	taz_wedding.jpg
+H	2027-02-13	11	petunia_porky_love.gif
+H	2027-02-13	12	pepe_le_pew_penelope_bosco.jpg
 H	2027-02-13	13	sylvester_tweety_bidoni_spazzatura.jpg
 H	2027-02-13	14	cicogna_ubriaca.jpg
-H	2027-02-13	15	petunia_porky_love.gif
-H	2027-02-13	16	daffy_porky_cinema.jpg
+H	2027-02-13	15	marvin_mars_rest.png
+H	2027-02-13	16	Looney tunes christmas/bugs_taz_snowboard_pupazzo_neve.jpg
 H	2027-02-13	17	amour-parisienne.jpg
 H	2027-02-13	18	amour-parisienne.jpg
 H	2027-02-13	19	pepe_penelope_barca_luna_cuori.jpg
@@ -2950,16 +2950,16 @@ S	2027-02-15	720	1830	Looney Tunes Sports/atletica_ostacoli_bugs_taz_daffy.jpg	s
 S	2027-02-15	780	410	sylvester_tweety_bidoni_spazzatura.jpg	13:00|14:00|pranzo||all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera,sanValentino|v:horror|s:Inverno|m:nuvoloso|mo:pranzo
 S	2027-02-15	840	1538	paris.png	14:00|sunset - 50|sanValentino|alba,crepuscolo,mattino,notte,pranzo,sera,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:pomeriggio
 S	2027-02-15	896	1539	speedy_gonzales_amore.png	14:00|sunset - 50|sanValentino|alba,crepuscolo,mattino,notte,pranzo,sera,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:pomeriggio
-S	2027-02-15	952	1540	sylvester_tweet_baloon.png	14:00|sunset - 50|sanValentino|alba,crepuscolo,mattino,notte,pranzo,sera,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:pomeriggio
+S	2027-02-15	952	1540	Bugs_Coyote_kissing.jpg	14:00|sunset - 50|sanValentino|alba,crepuscolo,mattino,notte,pranzo,sera,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:pomeriggio
 S	2027-02-15	1007	410	amour-parisienne.jpg	sunset -50|dusk|sanValentino,tramonto||all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:tramonto
-S	2027-02-15	1085	410	Looney Tunes Sports/daffy_bugs_golf_esplosivo_bunker.jpg	dusk|dusk +60|crepuscolo,sanValentino||all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:crepuscolo
-S	2027-02-15	1145	1638	sylvester_slazlo.jpg	dusk +60|00:00|sanValentino|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:sera
-S	2027-02-15	1204	1639	bad_wolf_sketch.png	dusk +60|00:00|sanValentino|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:sera
-S	2027-02-15	1260	1639	porky_valentine_flowers.jpg	dusk +60|00:00|sanValentino|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso
-S	2027-02-15	1263	1640	pepe_valentine.jpg	dusk +60|00:00|sanValentino|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso
-S	2027-02-15	1322	1641	bugs_wife_honeymoon.jpg	dusk +60|00:00|sanValentino|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso
-S	2027-02-15	1380	1641	Daffy and Porky/downtown_concept.jpg	dusk +60|00:00|sanValentino|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:notte
-S	2027-02-15	1381	1642	daffy_valentine_chocolathe.jpg	dusk +60|00:00|sanValentino|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:notte
+S	2027-02-15	1085	410	enchanted_evening.jpg	dusk|dusk +60|crepuscolo,sanValentino||all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:crepuscolo
+S	2027-02-15	1145	1638	pepe_valentine.jpg	dusk +60|00:00|sanValentino|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:sera
+S	2027-02-15	1204	1639	porky_valentine_flowers.jpg	dusk +60|00:00|sanValentino|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:sera
+S	2027-02-15	1260	1639	bugs_wife_honeymoon.jpg	dusk +60|00:00|sanValentino|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso
+S	2027-02-15	1263	1640	daffy_valentine_chocolathe.jpg	dusk +60|00:00|sanValentino|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso
+S	2027-02-15	1322	1641	porky_petunia_valentine.jpg	dusk +60|00:00|sanValentino|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso
+S	2027-02-15	1380	1641	pepe_penelope_barca_luna_cuori.jpg	dusk +60|00:00|sanValentino|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:notte
+S	2027-02-15	1381	1642	elmer_daffy_cupid.jpg	dusk +60|00:00|sanValentino|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera|v:horror|s:San Valentino|m:nuvoloso|mo:notte
 H	2027-02-15	0	sfondo_deserto_notturno_binario.jpg
 H	2027-02-15	1	tweety_cloudy_night.png
 H	2027-02-15	2	marv_space_extended2.jpg
@@ -2976,14 +2976,14 @@ H	2027-02-15	12	Looney Tunes Sports/atletica_ostacoli_bugs_taz_daffy.jpg
 H	2027-02-15	13	sylvester_tweety_bidoni_spazzatura.jpg
 H	2027-02-15	14	paris.png
 H	2027-02-15	15	speedy_gonzales_amore.png
-H	2027-02-15	16	sylvester_tweet_baloon.png
+H	2027-02-15	16	Bugs_Coyote_kissing.jpg
 H	2027-02-15	17	amour-parisienne.jpg
 H	2027-02-15	18	amour-parisienne.jpg
-H	2027-02-15	19	Looney Tunes Sports/daffy_bugs_golf_esplosivo_bunker.jpg
-H	2027-02-15	20	sylvester_slazlo.jpg
-H	2027-02-15	21	porky_valentine_flowers.jpg
-H	2027-02-15	22	pepe_valentine.jpg
-H	2027-02-15	23	Daffy and Porky/downtown_concept.jpg
+H	2027-02-15	19	enchanted_evening.jpg
+H	2027-02-15	20	pepe_valentine.jpg
+H	2027-02-15	21	bugs_wife_honeymoon.jpg
+H	2027-02-15	22	daffy_valentine_chocolathe.jpg
+H	2027-02-15	23	pepe_penelope_barca_luna_cuori.jpg
 M	2027-02-16	AAAAAAAAAAAAAAAAAAAAAAAA
 S	2027-02-16	0	1869	daffy_porky_bed_moon.png	23:00|dawn -20m|notte||all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera,sanValentino|s:Inverno|m:asciutto
 S	2027-02-16	26	1870	tweety_house_night_moon.png	23:00|dawn -20m|notte||all|se:autunno,capodanno,compleanno,estate,horror,natale,pasqua,primavera,sanValentino|s:Inverno|m:asciutto
@@ -4790,14 +4790,14 @@ S	2027-03-24	313	447	bugs_door_rainy.jpg	dawn -20m|sunrise|alba,crepuscolo|smart
 S	2027-03-24	360	894	journal_forecast_rainy.jpg	sunrise|sunrise +2h|alba,lavoro|crepuscolo,mattino,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|v:horror|s:Primavera|m:pioggia|mo:alba
 S	2027-03-24	420	895	Bugs_bunny_Bed_Sun'sComingUp.jpeg	sunrise|sunrise +2h|alba,lavoro|crepuscolo,mattino,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|v:horror|s:Primavera|m:pioggia|mo:alba
 S	2027-03-24	480	1993	Daffy and Porky/daffy_bugs_hole_filled_water.png	sunrise +2h|13:00|jolly,lavoro,mattino,smart|alba,crepuscolo,notte,pomeriggio,pranzo,sera,svago,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|v:horror|s:Primavera|m:pioggia|mo:mattino
-S	2027-03-24	540	1341	Porky_daffy_rainy_driving.png	09:00|12:00|pasqua|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:pioggia|mo:mattino
-S	2027-03-24	600	1342	daffy_cloud_rain_desert.jpg	09:00|12:00|pasqua|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:pioggia|mo:mattino
-S	2027-03-24	660	1343	bugs_car_mini_Umbrella.png	09:00|12:00|pasqua|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:pioggia|mo:mattino
-S	2027-03-24	720	2496	willy_rainy_cloud.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:pioggia|mo:pomeriggio
-S	2027-03-24	784	2497	ralph_rainy_lotion.png	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:pioggia|mo:pomeriggio
-S	2027-03-24	848	2498	Daffy_rainy.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:pioggia|mo:pomeriggio
-S	2027-03-24	912	2499	sylvester_hector_rainy.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:pioggia|mo:pomeriggio
-S	2027-03-24	976	2500	ralph_rainy_lotion.png	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:pioggia|mo:pomeriggio
+S	2027-03-24	540	1341	elmer_travestito_coniglio_rabbit_season.png	09:00|12:00|pasqua|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:pioggia|mo:mattino
+S	2027-03-24	600	1342	easter_bugs_elmer_painting_chicken.jpg	09:00|12:00|pasqua|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:pioggia|mo:mattino
+S	2027-03-24	660	1343	easter_painting_group.jpg	09:00|12:00|pasqua|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:pioggia|mo:mattino
+S	2027-03-24	720	2496	daffy_porky_lay_egg.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:pioggia|mo:pomeriggio
+S	2027-03-24	784	2497	easter_bunny.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:pioggia|mo:pomeriggio
+S	2027-03-24	848	2498	Sylvester-Daffy_golden_egg.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:pioggia|mo:pomeriggio
+S	2027-03-24	912	2499	elmer_travestito_coniglio_rabbit_season.png	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:pioggia|mo:pomeriggio
+S	2027-03-24	976	2500	daffy_porky_lay_egg.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:pioggia|mo:pomeriggio
 S	2027-03-24	1040	268	fudd_daffy-1_copy.jpg	sunset - 58m|min(sunset +2 m, 18:00)|tramonto|alba,crepuscolo,mattino,notte,pomeriggio,pranzo,sera,smart,svago,weekend|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|v:horror|s:Primavera|m:pioggia|mo:tramonto
 S	2027-03-24	1080	447	lola-bugs-prairie.jpg	sunset - 58m|sunset +2 m|tramonto|weekend|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|v:horror|s:Primavera|m:pioggia|mo:tramonto
 S	2027-03-24	1100	447	night_rain_house_spring.jpg	sunset +2 m|dusk +10m|crepuscolo|alba|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|v:horror|s:Primavera|m:pioggia|mo:crepuscolo
@@ -4815,15 +4815,15 @@ H	2027-03-24	5	bugs_hole_rainy.png
 H	2027-03-24	6	journal_forecast_rainy.jpg
 H	2027-03-24	7	Bugs_bunny_Bed_Sun'sComingUp.jpeg
 H	2027-03-24	8	Daffy and Porky/daffy_bugs_hole_filled_water.png
-H	2027-03-24	9	Porky_daffy_rainy_driving.png
-H	2027-03-24	10	daffy_cloud_rain_desert.jpg
-H	2027-03-24	11	bugs_car_mini_Umbrella.png
-H	2027-03-24	12	willy_rainy_cloud.jpg
-H	2027-03-24	13	willy_rainy_cloud.jpg
-H	2027-03-24	14	ralph_rainy_lotion.png
-H	2027-03-24	15	Daffy_rainy.jpg
-H	2027-03-24	16	sylvester_hector_rainy.jpg
-H	2027-03-24	17	ralph_rainy_lotion.png
+H	2027-03-24	9	elmer_travestito_coniglio_rabbit_season.png
+H	2027-03-24	10	easter_bugs_elmer_painting_chicken.jpg
+H	2027-03-24	11	easter_painting_group.jpg
+H	2027-03-24	12	daffy_porky_lay_egg.jpg
+H	2027-03-24	13	daffy_porky_lay_egg.jpg
+H	2027-03-24	14	easter_bunny.jpg
+H	2027-03-24	15	Sylvester-Daffy_golden_egg.jpg
+H	2027-03-24	16	elmer_travestito_coniglio_rabbit_season.png
+H	2027-03-24	17	daffy_porky_lay_egg.jpg
 H	2027-03-24	18	lola-bugs-prairie.jpg
 H	2027-03-24	19	daffy_bugs_rainy_singing.jpg
 H	2027-03-24	20	Daffy and Porky/diner_night_storm.jpg
@@ -4841,15 +4841,15 @@ S	2027-03-25	418	897	Looney Tunes Sports/taz_bugs_tennis_sparapalle.jpg	sunrise|
 S	2027-03-25	420	897	Bugs_bunny_Bed_Sun'sComingUp.jpeg	sunrise|sunrise +2h|alba,lavoro|crepuscolo,mattino,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|v:horror|s:Primavera|m:pioggia|mo:alba
 S	2027-03-25	478	1998	daffy_cloud_rain_desert.jpg	sunrise + 2h|13:00|jolly,lavoro,mattino|crepuscolo,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|v:horror|s:Primavera|m:pioggia|mo:mattino
 S	2027-03-25	539	1999	ralph_cave_rainy.jpg	sunrise + 2h|13:00|jolly,lavoro,mattino|crepuscolo,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|v:horror|s:Primavera|m:pioggia|mo:mattino
-S	2027-03-25	540	1344	bugs_car_mini_Umbrella.png	09:00|12:00|pasqua|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:pioggia|mo:mattino
-S	2027-03-25	600	1345	Daffy and Porky/daffy_bugs_hole_filled_water.png	09:00|12:00|pasqua|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:pioggia|mo:mattino
-S	2027-03-25	660	1346	Porky_daffy_rainy_driving.png	09:00|12:00|pasqua|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:pioggia|mo:mattino
-S	2027-03-25	720	2501	Daffy_rainy.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:pioggia|mo:pomeriggio
-S	2027-03-25	780	2501	sylvester_tweet_baloon.png	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:pomeriggio|nu:1
-S	2027-03-25	785	2502	KnightBugs_yosemite_dragon.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:pomeriggio|nu:1
-S	2027-03-25	849	2503	taz_cafè.png	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:pomeriggio
+S	2027-03-25	540	1344	Daffy_easter_eggs_costume_sea.jpg	09:00|12:00|pasqua|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:pioggia|mo:mattino
+S	2027-03-25	600	1345	easter_painting_group.jpg	09:00|12:00|pasqua|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:pioggia|mo:mattino
+S	2027-03-25	660	1346	elmer_travestito_coniglio_rabbit_season.png	09:00|12:00|pasqua|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:pioggia|mo:mattino
+S	2027-03-25	720	2501	daffy_porky_lay_egg.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:pioggia|mo:pomeriggio
+S	2027-03-25	780	2501	easter_bunny.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:pomeriggio
+S	2027-03-25	785	2502	Sylvester-Daffy_golden_egg.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:pomeriggio
+S	2027-03-25	849	2503	easter_bunny.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:pomeriggio
 S	2027-03-25	913	2504	easter_bunny.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:pomeriggio
-S	2027-03-25	977	2505	sylvester_nap.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:pomeriggio
+S	2027-03-25	977	2505	elmer_travestito_coniglio_rabbit_season.png	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:pomeriggio
 S	2027-03-25	1041	269	amour-parisienne.jpg	sunset - 58m|min(sunset +2 m, 18:00)|tramonto|alba,crepuscolo,mattino,notte,pomeriggio,pranzo,sera,smart,svago,weekend|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|v:horror|s:Primavera|m:nuvoloso|mo:tramonto
 S	2027-03-25	1080	448	daffy_elmer_bugs_foresta_stagione_caccia.jpg	sunset - 58m|sunset +2 m|tramonto|weekend|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|v:horror|s:Primavera|m:nuvoloso|mo:tramonto
 S	2027-03-25	1101	448	wile_batsuit.jpeg	sunset +2 m|dusk +10m|crepuscolo|alba|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|v:horror|s:Primavera|m:nuvoloso|mo:crepuscolo
@@ -4868,15 +4868,15 @@ H	2027-03-25	5	coyote_sagoma_salto_luna.jpeg
 H	2027-03-25	6	whats_opera_doc.jpg
 H	2027-03-25	7	Bugs_bunny_Bed_Sun'sComingUp.jpeg
 H	2027-03-25	8	daffy_cloud_rain_desert.jpg
-H	2027-03-25	9	bugs_car_mini_Umbrella.png
-H	2027-03-25	10	Daffy and Porky/daffy_bugs_hole_filled_water.png
-H	2027-03-25	11	Porky_daffy_rainy_driving.png
-H	2027-03-25	12	Daffy_rainy.jpg
-H	2027-03-25	13	sylvester_tweet_baloon.png
-H	2027-03-25	14	KnightBugs_yosemite_dragon.jpg
-H	2027-03-25	15	taz_cafè.png
+H	2027-03-25	9	Daffy_easter_eggs_costume_sea.jpg
+H	2027-03-25	10	easter_painting_group.jpg
+H	2027-03-25	11	elmer_travestito_coniglio_rabbit_season.png
+H	2027-03-25	12	daffy_porky_lay_egg.jpg
+H	2027-03-25	13	easter_bunny.jpg
+H	2027-03-25	14	Sylvester-Daffy_golden_egg.jpg
+H	2027-03-25	15	easter_bunny.jpg
 H	2027-03-25	16	easter_bunny.jpg
-H	2027-03-25	17	sylvester_nap.jpg
+H	2027-03-25	17	elmer_travestito_coniglio_rabbit_season.png
 H	2027-03-25	18	daffy_elmer_bugs_foresta_stagione_caccia.jpg
 H	2027-03-25	19	daffy_paperclip.jpg
 H	2027-03-25	20	Looney Tunes Sports/team_usa_personaggi_divise.jpg
@@ -4893,14 +4893,14 @@ S	2027-03-26	357	898	Looney Tunes Sports/daffy_shark_scooter.jpg	sunrise|sunrise
 S	2027-03-26	417	899	taz_bugs_daffy_foghorn_processo.png	sunrise|sunrise +2h|alba,lavoro|crepuscolo,mattino,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|v:horror|s:Primavera|m:nuvoloso|mo:alba
 S	2027-03-26	477	1105	sylvester_stork.png	sunrise +2h|11:00|jolly,sport|crepuscolo,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|v:horror|s:Primavera|m:nuvoloso|mo:mattino
 S	2027-03-26	538	1106	daffy_shoot_faces.jpg	sunrise +2h|11:00|jolly,sport|crepuscolo,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|v:horror|s:Primavera|m:nuvoloso|mo:mattino
-S	2027-03-26	540	1347	Daffy and Porky/porky_daffy_abbraccio_porta.jpg	09:00|12:00|pasqua|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:mattino
-S	2027-03-26	600	1348	daffy_cloudy_art_doodle.jpg	09:00|12:00|pasqua|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:mattino
-S	2027-03-26	660	1349	easter_bugs_elmer_painting_chicken.jpg	09:00|12:00|pasqua|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:mattino
-S	2027-03-26	720	2506	Sylvester-Daffy_golden_egg.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:pomeriggio
-S	2027-03-26	785	2507	easter_bunny.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:pomeriggio
-S	2027-03-26	849	2508	taz_cafè.png	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:pomeriggio
-S	2027-03-26	914	2509	falling_plane.png	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:pomeriggio
-S	2027-03-26	978	2510	elmer_travestito_coniglio_rabbit_season.png	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:pomeriggio
+S	2027-03-26	540	1347	easter_bugs_elmer_painting_chicken.jpg	09:00|12:00|pasqua|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:mattino
+S	2027-03-26	600	1348	elmer_travestito_coniglio_rabbit_season.png	09:00|12:00|pasqua|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:mattino
+S	2027-03-26	660	1349	Daffy_easter_eggs_costume_sea.jpg	09:00|12:00|pasqua|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:mattino
+S	2027-03-26	720	2506	easter_bunny.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:pomeriggio
+S	2027-03-26	785	2507	Sylvester-Daffy_golden_egg.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:pomeriggio
+S	2027-03-26	849	2508	daffy_porky_lay_egg.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:pomeriggio
+S	2027-03-26	914	2509	Sylvester-Daffy_golden_egg.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:pomeriggio
+S	2027-03-26	978	2510	easter_bunny.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:pomeriggio
 S	2027-03-26	1042	270	looney_backlot_sceaningam_hollywood.jpg	sunset - 58m|min(sunset +2 m, 18:00)|tramonto|alba,crepuscolo,mattino,notte,pomeriggio,pranzo,sera,smart,svago,weekend|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|v:horror|s:Primavera|m:nuvoloso|mo:tramonto
 S	2027-03-26	1080	449	willy_beep_beep_zoom_and_bored.jpg	sunset - 58m|sunset +2 m|tramonto|weekend|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|v:horror|s:Primavera|m:nuvoloso|mo:tramonto
 S	2027-03-26	1102	449	bugs_bunny_arpa.jpg	sunset +2 m|dusk +10m|crepuscolo|alba|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|v:horror|s:Primavera|m:nuvoloso|mo:crepuscolo
@@ -4918,15 +4918,15 @@ H	2027-03-26	5	casino_gamble.jpg
 H	2027-03-26	6	Looney Tunes Sports/daffy_shark_scooter.jpg
 H	2027-03-26	7	taz_bugs_daffy_foghorn_processo.png
 H	2027-03-26	8	sylvester_stork.png
-H	2027-03-26	9	Daffy and Porky/porky_daffy_abbraccio_porta.jpg
-H	2027-03-26	10	daffy_cloudy_art_doodle.jpg
-H	2027-03-26	11	easter_bugs_elmer_painting_chicken.jpg
-H	2027-03-26	12	Sylvester-Daffy_golden_egg.jpg
-H	2027-03-26	13	Sylvester-Daffy_golden_egg.jpg
-H	2027-03-26	14	easter_bunny.jpg
-H	2027-03-26	15	taz_cafè.png
-H	2027-03-26	16	falling_plane.png
-H	2027-03-26	17	elmer_travestito_coniglio_rabbit_season.png
+H	2027-03-26	9	easter_bugs_elmer_painting_chicken.jpg
+H	2027-03-26	10	elmer_travestito_coniglio_rabbit_season.png
+H	2027-03-26	11	Daffy_easter_eggs_costume_sea.jpg
+H	2027-03-26	12	easter_bunny.jpg
+H	2027-03-26	13	easter_bunny.jpg
+H	2027-03-26	14	Sylvester-Daffy_golden_egg.jpg
+H	2027-03-26	15	daffy_porky_lay_egg.jpg
+H	2027-03-26	16	Sylvester-Daffy_golden_egg.jpg
+H	2027-03-26	17	easter_bunny.jpg
 H	2027-03-26	18	willy_beep_beep_zoom_and_bored.jpg
 H	2027-03-26	19	marvin_daffy_porky_astronave.jpg
 H	2027-03-26	20	Elmer_waiter_Bogart.jpg
@@ -5040,15 +5040,15 @@ S	2027-03-29	364	452	Looney Tunes Sports/daffy_mountain_bike_falling_extreme.jpe
 S	2027-03-29	412	904	Foghorn_Barnyard_Henery.jpg	sunrise|sunrise +2h|alba,lavoro|crepuscolo,mattino,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|v:horror|s:Primavera|m:asciutto
 S	2027-03-29	472	905	willy_dirupo_dipinto.png	sunrise|sunrise +2h|alba,lavoro|crepuscolo,mattino,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|v:horror|s:Primavera|m:asciutto
 S	2027-03-29	532	2017	daffy_bugs_faccia_a_faccia.jpg	sunrise +2h|13:00|lavoro,mattino|alba,crepuscolo,notte,pomeriggio,pranzo,sera,svago,tramonto|any|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|v:horror|s:Primavera|m:asciutto
-S	2027-03-29	540	1356	bad_wolf_blow.png	09:00|12:00|pasqua|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:mattino|nu:1
-S	2027-03-29	600	1357	falling_plane.png	09:00|12:00|pasqua|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:mattino|nu:1
-S	2027-03-29	660	1358	elmer_travestito_coniglio_rabbit_season.png	09:00|12:00|pasqua|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:mattino
+S	2027-03-29	540	1356	easter_bugs_elmer_painting_chicken.jpg	09:00|12:00|pasqua|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:mattino
+S	2027-03-29	600	1357	elmer_travestito_coniglio_rabbit_season.png	09:00|12:00|pasqua|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:mattino
+S	2027-03-29	660	1358	easter_painting_group.jpg	09:00|12:00|pasqua|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:mattino
 S	2027-03-29	720	2522	daffy_porky_lay_egg.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:pomeriggio
-S	2027-03-29	785	2523	sylvester_nap.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:pomeriggio
-S	2027-03-29	849	2524	pluckys_castle.png	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:pomeriggio
-S	2027-03-29	913	2525	Sylvester-Daffy_golden_egg.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:pomeriggio
-S	2027-03-29	978	2526	paris.png	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:pomeriggio
-S	2027-03-29	1042	2527	easter_bunny.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:pomeriggio
+S	2027-03-29	785	2523	Sylvester-Daffy_golden_egg.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:pomeriggio
+S	2027-03-29	849	2524	easter_bunny.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:pomeriggio
+S	2027-03-29	913	2525	daffy_porky_lay_egg.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:pomeriggio
+S	2027-03-29	978	2526	elmer_travestito_coniglio_rabbit_season.png	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:pomeriggio
+S	2027-03-29	1042	2527	daffy_porky_lay_egg.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:nuvoloso|mo:pomeriggio
 S	2027-03-29	1106	452	lola-bugs-prairie.jpg	sunset - 58m|sunset +2 m|tramonto|weekend|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|v:horror|s:Primavera|m:nuvoloso|mo:tramonto
 S	2027-03-29	1140	452	fudd_daffy-1_copy.jpg	sunset - 58m|sunset +2 m|tramonto|weekend|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|v:horror|s:Primavera|m:asciutto
 S	2027-03-29	1166	452	Looney Tunes Sports/olimpiadi_1996_centenario_carota.jpg	sunset +2 m|dusk +10m|crepuscolo|alba|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|v:horror|s:Primavera|m:asciutto
@@ -5065,16 +5065,16 @@ H	2027-03-29	5	space_opera.png
 H	2027-03-29	6	space_opera.png
 H	2027-03-29	7	Foghorn_Barnyard_Henery.jpg
 H	2027-03-29	8	willy_dirupo_dipinto.png
-H	2027-03-29	9	bad_wolf_blow.png
-H	2027-03-29	10	falling_plane.png
-H	2027-03-29	11	elmer_travestito_coniglio_rabbit_season.png
+H	2027-03-29	9	easter_bugs_elmer_painting_chicken.jpg
+H	2027-03-29	10	elmer_travestito_coniglio_rabbit_season.png
+H	2027-03-29	11	easter_painting_group.jpg
 H	2027-03-29	12	daffy_porky_lay_egg.jpg
 H	2027-03-29	13	daffy_porky_lay_egg.jpg
-H	2027-03-29	14	sylvester_nap.jpg
-H	2027-03-29	15	pluckys_castle.png
-H	2027-03-29	16	Sylvester-Daffy_golden_egg.jpg
-H	2027-03-29	17	paris.png
-H	2027-03-29	18	easter_bunny.jpg
+H	2027-03-29	14	Sylvester-Daffy_golden_egg.jpg
+H	2027-03-29	15	easter_bunny.jpg
+H	2027-03-29	16	daffy_porky_lay_egg.jpg
+H	2027-03-29	17	elmer_travestito_coniglio_rabbit_season.png
+H	2027-03-29	18	daffy_porky_lay_egg.jpg
 H	2027-03-29	19	fudd_daffy-1_copy.jpg
 H	2027-03-29	20	Looney Tunes Sports/olimpiadi_1996_centenario_carota.jpg
 H	2027-03-29	21	looney-tunes-art-opening.jpg
@@ -5091,13 +5091,13 @@ S	2027-03-30	410	906	Daffy and Porky/porky_daffy_colazione_cucina.jpg	sunrise|su
 S	2027-03-30	420	906	Bugs_bunny_Bed_Sun'sComingUp.jpeg	sunrise|sunrise +2h|alba,lavoro|crepuscolo,mattino,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|v:horror|s:Primavera|m:pioggia|mo:alba
 S	2027-03-30	470	907	journal_forecast_rainy.jpg	sunrise|sunrise +2h|alba,lavoro|crepuscolo,mattino,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|v:horror|s:Primavera|m:pioggia|mo:alba
 S	2027-03-30	530	2021	ralph_cave_rainy.jpg	sunrise + 2h|13:00|jolly,lavoro,mattino|crepuscolo,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|v:horror|s:Primavera|m:pioggia|mo:mattino
-S	2027-03-30	540	1359	daffy_cloud_rain_desert.jpg	09:00|12:00|pasqua|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:pioggia|mo:mattino
-S	2027-03-30	600	1360	Daffy and Porky/daffy_bugs_hole_filled_water.png	09:00|12:00|pasqua|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:pioggia|mo:mattino
-S	2027-03-30	660	1361	bugs_car_mini_Umbrella.png	09:00|12:00|pasqua|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:pioggia|mo:mattino
-S	2027-03-30	720	2528	Daffy_rainy.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:pioggia|mo:pomeriggio
-S	2027-03-30	780	2528	easter_bunny.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:asciutto
+S	2027-03-30	540	1359	Daffy_easter_eggs_costume_sea.jpg	09:00|12:00|pasqua|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:pioggia|mo:mattino
+S	2027-03-30	600	1360	easter_painting_group.jpg	09:00|12:00|pasqua|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:pioggia|mo:mattino
+S	2027-03-30	660	1361	easter_bugs_elmer_painting_chicken.jpg	09:00|12:00|pasqua|crepuscolo,notte,pomeriggio,pranzo,sera,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:pioggia|mo:mattino
+S	2027-03-30	720	2528	easter_bunny.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:pioggia|mo:pomeriggio
+S	2027-03-30	780	2528	Sylvester-Daffy_golden_egg.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:asciutto
 S	2027-03-30	785	2529	elmer_travestito_coniglio_rabbit_season.png	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:asciutto
-S	2027-03-30	849	2530	Sylvester-Daffy_golden_egg.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:asciutto
+S	2027-03-30	849	2530	daffy_porky_lay_egg.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:asciutto
 S	2027-03-30	914	2531	daffy_porky_lay_egg.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:asciutto
 S	2027-03-30	978	2532	elmer_travestito_coniglio_rabbit_season.png	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:asciutto
 S	2027-03-30	1043	2533	easter_bunny.jpg	12:00|sunset-58|pasqua,pomeriggio||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,sanValentino|v:horror|s:Pasqua|m:asciutto
@@ -5117,13 +5117,13 @@ H	2027-03-30	5	marvin_guarda_terra_spazio.jpg
 H	2027-03-30	6	marvin_guarda_terra_spazio.jpg
 H	2027-03-30	7	Bugs_bunny_Bed_Sun'sComingUp.jpeg
 H	2027-03-30	8	journal_forecast_rainy.jpg
-H	2027-03-30	9	daffy_cloud_rain_desert.jpg
-H	2027-03-30	10	Daffy and Porky/daffy_bugs_hole_filled_water.png
-H	2027-03-30	11	bugs_car_mini_Umbrella.png
-H	2027-03-30	12	Daffy_rainy.jpg
-H	2027-03-30	13	easter_bunny.jpg
+H	2027-03-30	9	Daffy_easter_eggs_costume_sea.jpg
+H	2027-03-30	10	easter_painting_group.jpg
+H	2027-03-30	11	easter_bugs_elmer_painting_chicken.jpg
+H	2027-03-30	12	easter_bunny.jpg
+H	2027-03-30	13	Sylvester-Daffy_golden_egg.jpg
 H	2027-03-30	14	elmer_travestito_coniglio_rabbit_season.png
-H	2027-03-30	15	Sylvester-Daffy_golden_egg.jpg
+H	2027-03-30	15	daffy_porky_lay_egg.jpg
 H	2027-03-30	16	daffy_porky_lay_egg.jpg
 H	2027-03-30	17	elmer_travestito_coniglio_rabbit_season.png
 H	2027-03-30	18	easter_bunny.jpg
@@ -6886,21 +6886,21 @@ S	2027-05-05	661	5210	daffy_birthday_gift.png	07:00|sunset-1h|compleanno|crepusc
 S	2027-05-05	722	5211	daffy_elmer_cake.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:asciutto
 S	2027-05-05	782	5212	daffy_paperclip.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:asciutto
 S	2027-05-05	842	5213	bugs_elmer_birthday_dynamite.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:asciutto
-S	2027-05-05	900	5213	sylvester_storm_inside_house.png	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:temporale|mo:pomeriggio
-S	2027-05-05	902	5214	sylvester_hector_rainy.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:temporale|mo:pomeriggio
-S	2027-05-05	963	5215	sylvester_hector_rainy.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:temporale|mo:pomeriggio
-S	2027-05-05	1023	5216	sylvester_storm_inside_house.png	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:temporale|mo:pomeriggio
-S	2027-05-05	1083	5217	sylvester_storm_inside_house.png	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:temporale|mo:pomeriggio
-S	2027-05-05	1143	4094	bugs_lightning_storm.jpg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:temporale|mo:pomeriggio
-S	2027-05-05	1145	4094	Daffy and Porky/Porky_daffy_storm_that'all_folks.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:temporale|mo:tramonto
-S	2027-05-05	1203	4095	Daffy and Porky/Porky_daffy_storm_that'all_folks.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:temporale|mo:tramonto
-S	2027-05-05	1205	4095	daffy_storm_armchair.jpg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:temporale|mo:crepuscolo
-S	2027-05-05	1243	4095	Daffy and Porky/diner_night_storm.jpg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:temporale|mo:sera
-S	2027-05-05	1260	4095	toons_birthday_party.jpg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia
-S	2027-05-05	1263	4096	daffy_paperclip.jpg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia
-S	2027-05-05	1322	4097	daffy_porky_compleanno.jpg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia
-S	2027-05-05	1380	4097	Storm_porky_castel_night.jpg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:notte
-S	2027-05-05	1382	4098	Storm_porky_castel_night.jpg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:notte
+S	2027-05-05	900	5213	bugs_elmer_birthday_dynamite.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:temporale|mo:pomeriggio
+S	2027-05-05	902	5214	bugs_elmer_birthday_dynamite.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:temporale|mo:pomeriggio
+S	2027-05-05	963	5215	bugs_elmer_birthday_dynamite.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:temporale|mo:pomeriggio
+S	2027-05-05	1023	5216	bugs_elmer_birthday_dynamite.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:temporale|mo:pomeriggio
+S	2027-05-05	1083	5217	bugs_elmer_birthday_dynamite.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:temporale|mo:pomeriggio
+S	2027-05-05	1143	4094	toons_birthday_party.jpg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:temporale|mo:pomeriggio
+S	2027-05-05	1145	4094	marvin_k9_birthday.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:temporale|mo:tramonto
+S	2027-05-05	1203	4095	marvin_k9_birthday.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:temporale|mo:tramonto
+S	2027-05-05	1205	4095	marvin_k9_birthday.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:temporale|mo:crepuscolo
+S	2027-05-05	1243	4095	marvin_k9_birthday.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:temporale|mo:sera
+S	2027-05-05	1260	4095	marvin_k9_birthday.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia
+S	2027-05-05	1263	4096	birthday_bugs_table.jpeg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia
+S	2027-05-05	1322	4097	bugs_compleanno_festa.jpg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia
+S	2027-05-05	1380	4097	bugs_compleanno_festa.jpg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:notte
+S	2027-05-05	1382	4098	bugs_compleanno_festa.jpg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:notte
 H	2027-05-05	0	bugs_compleanno_festa.jpg
 H	2027-05-05	1	birthday_bugs_table.jpeg
 H	2027-05-05	2	porky_fly_wackyland_night.jpg
@@ -6916,15 +6916,15 @@ H	2027-05-05	11	daffy_porky_compleanno.jpg
 H	2027-05-05	12	daffy_birthday_gift.png
 H	2027-05-05	13	daffy_elmer_cake.jpg
 H	2027-05-05	14	daffy_paperclip.jpg
-H	2027-05-05	15	sylvester_storm_inside_house.png
-H	2027-05-05	16	sylvester_hector_rainy.jpg
-H	2027-05-05	17	sylvester_hector_rainy.jpg
-H	2027-05-05	18	sylvester_storm_inside_house.png
-H	2027-05-05	19	sylvester_storm_inside_house.png
-H	2027-05-05	20	Daffy and Porky/Porky_daffy_storm_that'all_folks.png
-H	2027-05-05	21	toons_birthday_party.jpg
-H	2027-05-05	22	daffy_paperclip.jpg
-H	2027-05-05	23	Storm_porky_castel_night.jpg
+H	2027-05-05	15	bugs_elmer_birthday_dynamite.jpg
+H	2027-05-05	16	bugs_elmer_birthday_dynamite.jpg
+H	2027-05-05	17	bugs_elmer_birthday_dynamite.jpg
+H	2027-05-05	18	bugs_elmer_birthday_dynamite.jpg
+H	2027-05-05	19	bugs_elmer_birthday_dynamite.jpg
+H	2027-05-05	20	marvin_k9_birthday.png
+H	2027-05-05	21	marvin_k9_birthday.png
+H	2027-05-05	22	birthday_bugs_table.jpeg
+H	2027-05-05	23	bugs_compleanno_festa.jpg
 M	2027-05-06	AAAAAAAAAAAAAAAAAAAAAAAA
 S	2027-05-06	0	4098	daffy_birthday_gift.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:asciutto
 S	2027-05-06	1	4099	daffy_porky_compleanno.jpg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:asciutto
@@ -6977,64 +6977,64 @@ H	2027-05-06	21	marvin_k9_birthday.png
 H	2027-05-06	22	daffy_birthday_gift.png
 H	2027-05-06	23	daffy_porky_compleanno.jpg
 M	2027-05-07	PPPPPPPPPPPPPPPPPPPPPPPP
-S	2027-05-07	0	4105	ocean11_bugs_torero_cars.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:notte
-S	2027-05-07	2	4106	Storm_porky_castel_night.jpg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:notte
-S	2027-05-07	61	4107	bugs_hole_rainy.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:notte
-S	2027-05-07	120	2221	tweety_rain_window.jpeg	23:00|dawn -20m|notte||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Primavera|m:pioggia|mo:notte
-S	2027-05-07	123	2222	porky-daffy-bed-rain-drop.png	23:00|dawn -20m|notte||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Primavera|m:pioggia|mo:notte
-S	2027-05-07	214	2223	ocean11_bugs_torero_cars.png	23:00|dawn -20m|notte||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Primavera|m:pioggia|mo:notte
+S	2027-05-07	0	4105	marvin_k9_birthday.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:notte
+S	2027-05-07	2	4106	birthday_bugs_table.jpeg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:notte
+S	2027-05-07	61	4107	bugs_compleanno_festa.jpg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:notte
+S	2027-05-07	120	2221	ocean11_bugs_torero_cars.png	23:00|dawn -20m|notte||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Primavera|m:pioggia|mo:notte
+S	2027-05-07	123	2222	Storm_porky_castel_night.jpg	23:00|dawn -20m|notte||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Primavera|m:pioggia|mo:notte
+S	2027-05-07	214	2223	tweety_rain_window.jpeg	23:00|dawn -20m|notte||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Primavera|m:pioggia|mo:notte
 S	2027-05-07	304	491	Bugs_bunny_Bed_Sun'sComingUp.jpeg	dawn -20m|sunrise|alba,crepuscolo|smart,weekend|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Primavera|m:pioggia|mo:alba,crepuscolo
 S	2027-05-07	354	982	journal_forecast_rainy.jpg	sunrise|sunrise +2h|alba,lavoro|crepuscolo,mattino,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Primavera|m:pioggia|mo:alba
-S	2027-05-07	414	983	Bugs_bunny_Bed_Sun'sComingUp.jpeg	sunrise|sunrise +2h|alba,lavoro|crepuscolo,mattino,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Primavera|m:pioggia|mo:alba
-S	2027-05-07	420	5230	Bugs_bunny_Bed_Sun'sComingUp.jpeg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:alba
-S	2027-05-07	474	5230	ralph_cave_rainy.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:mattino
-S	2027-05-07	481	5231	Porky_daffy_rainy_driving.png	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:mattino
-S	2027-05-07	541	5232	bugs_car_mini_Umbrella.png	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:mattino
-S	2027-05-07	602	5233	Daffy and Porky/daffy_bugs_hole_filled_water.png	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:mattino
-S	2027-05-07	662	5234	daffy_cloud_rain_desert.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:mattino
-S	2027-05-07	723	5235	ralph_cave_rainy.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:mattino
+S	2027-05-07	414	983	bugs_hole_rainy.png	sunrise|sunrise +2h|alba,lavoro|crepuscolo,mattino,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Primavera|m:pioggia|mo:alba
+S	2027-05-07	420	5230	bugs_elmer_birthday_dynamite.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:alba
+S	2027-05-07	474	5230	daffy_elmer_cake.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:mattino
+S	2027-05-07	481	5231	daffy_paperclip.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:mattino
+S	2027-05-07	541	5232	daffy_cake_birthday_porky.jpeg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:mattino
+S	2027-05-07	602	5233	bugs_elmer_cake_birthday.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:mattino
+S	2027-05-07	662	5234	daffy_birthday_gift.png	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:mattino
+S	2027-05-07	723	5235	daffy_porky_compleanno.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:mattino
 S	2027-05-07	780	5235	bugs_compleanno_festa.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:pranzo
-S	2027-05-07	783	5236	thunder_plane_sylvester.png	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:pranzo
-S	2027-05-07	840	5236	sylvester_hector_rainy.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:pomeriggio
-S	2027-05-07	843	5237	Daffy_rainy.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:pomeriggio
-S	2027-05-07	904	5238	willy_rainy_cloud.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:pomeriggio
-S	2027-05-07	964	5239	ralph_rainy_lotion.png	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:pomeriggio
-S	2027-05-07	1025	5240	sylvester_hector_rainy.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:pomeriggio
-S	2027-05-07	1085	5241	sylvester_hector_rainy.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:pomeriggio
-S	2027-05-07	1145	4108	marvin_k9_birthday.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:pomeriggio
+S	2027-05-07	783	5236	bugs_compleanno_festa.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:pranzo
+S	2027-05-07	840	5236	bugs_compleanno_festa.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:pomeriggio
+S	2027-05-07	843	5237	bugs_compleanno_festa.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:pomeriggio
+S	2027-05-07	904	5238	bugs_compleanno_festa.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:pomeriggio
+S	2027-05-07	964	5239	bugs_compleanno_festa.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:pomeriggio
+S	2027-05-07	1025	5240	bugs_compleanno_festa.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:pomeriggio
+S	2027-05-07	1085	5241	bugs_compleanno_festa.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:pomeriggio
+S	2027-05-07	1145	4108	toons_birthday_party.jpg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:pomeriggio
 S	2027-05-07	1147	4108	birthday_bugs_table.jpeg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:tramonto
-S	2027-05-07	1205	4109	toons_birthday_party.jpg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:tramonto
-S	2027-05-07	1207	4109	night_rain_house_spring.jpg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:crepuscolo
-S	2027-05-07	1245	4109	Daffy and Porky/porky_daffy_petunia_tavola_calda.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:sera
-S	2027-05-07	1260	4109	daffy_paperclip.jpg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia
-S	2027-05-07	1264	4110	daffy_porky_compleanno.jpg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia
-S	2027-05-07	1323	4111	daffy_birthday_gift.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia
-S	2027-05-07	1380	4111	ocean11_bugs_torero_cars.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:notte
-S	2027-05-07	1383	4112	ocean11_bugs_torero_cars.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:notte
-H	2027-05-07	0	ocean11_bugs_torero_cars.png
-H	2027-05-07	1	Storm_porky_castel_night.jpg
-H	2027-05-07	2	tweety_rain_window.jpeg
-H	2027-05-07	3	porky-daffy-bed-rain-drop.png
-H	2027-05-07	4	ocean11_bugs_torero_cars.png
-H	2027-05-07	5	ocean11_bugs_torero_cars.png
+S	2027-05-07	1205	4109	marvin_k9_birthday.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:tramonto
+S	2027-05-07	1207	4109	marvin_k9_birthday.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:crepuscolo
+S	2027-05-07	1245	4109	marvin_k9_birthday.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:sera
+S	2027-05-07	1260	4109	marvin_k9_birthday.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia
+S	2027-05-07	1264	4110	bugs_compleanno_festa.jpg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia
+S	2027-05-07	1323	4111	birthday_bugs_table.jpeg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia
+S	2027-05-07	1380	4111	birthday_bugs_table.jpeg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:notte
+S	2027-05-07	1383	4112	marvin_k9_birthday.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:autunno,capodanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Compleanno Arianna|m:pioggia|mo:notte
+H	2027-05-07	0	marvin_k9_birthday.png
+H	2027-05-07	1	birthday_bugs_table.jpeg
+H	2027-05-07	2	ocean11_bugs_torero_cars.png
+H	2027-05-07	3	Storm_porky_castel_night.jpg
+H	2027-05-07	4	tweety_rain_window.jpeg
+H	2027-05-07	5	tweety_rain_window.jpeg
 H	2027-05-07	6	journal_forecast_rainy.jpg
-H	2027-05-07	7	Bugs_bunny_Bed_Sun'sComingUp.jpeg
-H	2027-05-07	8	ralph_cave_rainy.jpg
-H	2027-05-07	9	Porky_daffy_rainy_driving.png
-H	2027-05-07	10	bugs_car_mini_Umbrella.png
-H	2027-05-07	11	Daffy and Porky/daffy_bugs_hole_filled_water.png
-H	2027-05-07	12	daffy_cloud_rain_desert.jpg
+H	2027-05-07	7	bugs_elmer_birthday_dynamite.jpg
+H	2027-05-07	8	daffy_elmer_cake.jpg
+H	2027-05-07	9	daffy_paperclip.jpg
+H	2027-05-07	10	daffy_cake_birthday_porky.jpeg
+H	2027-05-07	11	bugs_elmer_cake_birthday.jpg
+H	2027-05-07	12	daffy_birthday_gift.png
 H	2027-05-07	13	bugs_compleanno_festa.jpg
-H	2027-05-07	14	sylvester_hector_rainy.jpg
-H	2027-05-07	15	Daffy_rainy.jpg
-H	2027-05-07	16	willy_rainy_cloud.jpg
-H	2027-05-07	17	ralph_rainy_lotion.png
-H	2027-05-07	18	sylvester_hector_rainy.jpg
-H	2027-05-07	19	sylvester_hector_rainy.jpg
+H	2027-05-07	14	bugs_compleanno_festa.jpg
+H	2027-05-07	15	bugs_compleanno_festa.jpg
+H	2027-05-07	16	bugs_compleanno_festa.jpg
+H	2027-05-07	17	bugs_compleanno_festa.jpg
+H	2027-05-07	18	bugs_compleanno_festa.jpg
+H	2027-05-07	19	bugs_compleanno_festa.jpg
 H	2027-05-07	20	birthday_bugs_table.jpeg
-H	2027-05-07	21	daffy_paperclip.jpg
-H	2027-05-07	22	daffy_porky_compleanno.jpg
-H	2027-05-07	23	ocean11_bugs_torero_cars.png
+H	2027-05-07	21	marvin_k9_birthday.png
+H	2027-05-07	22	bugs_compleanno_festa.jpg
+H	2027-05-07	23	birthday_bugs_table.jpeg
 M	2027-05-08	AAAAAAAAANNNNNNNNNNAAAAA
 S	2027-05-08	0	983	porky_bar_apple_juice.jpg	23:00|01:00|svago,weekend|alba,crepuscolo,mattino,pomeriggio,pranzo,tramonto|all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Primavera|m:asciutto
 S	2027-05-08	60	2225	duck_dodgers_porky_marvin.jpg	23:00|dawn -20m|notte||all|se:autunno,capodanno,compleanno,estate,horror,inverno,natale,pasqua,sanValentino|s:Primavera|m:asciutto
@@ -15040,21 +15040,21 @@ S	2027-10-13	671	7147	bugs_compleanno_festa.jpg	07:00|sunset-1h|compleanno|crepu
 S	2027-10-13	733	7148	bugs_elmer_birthday_dynamite.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:asciutto
 S	2027-10-13	796	7149	daffy_porky_compleanno.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:asciutto
 S	2027-10-13	859	7150	daffy_birthday_gift.png	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:asciutto
-S	2027-10-13	900	7150	bugs_lightning_storm.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:temporale|mo:pomeriggio
-S	2027-10-13	921	7151	lola_window_stalking_rainy_storm.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:temporale|mo:pomeriggio
-S	2027-10-13	984	7152	bugs_lightning_storm.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:temporale|mo:pomeriggio
-S	2027-10-13	1046	5221	lola_window_stalking_rainy_storm.jpg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:temporale|mo:pomeriggio
-S	2027-10-13	1048	5221	Daffy and Porky/Porky_daffy_storm_that'all_folks.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:temporale|mo:tramonto
-S	2027-10-13	1104	5222	bugs_lightning_storm.jpg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:temporale|mo:tramonto
-S	2027-10-13	1108	5222	daffy_storm_armchair.jpg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:temporale|mo:crepuscolo
-S	2027-10-13	1143	5222	porky_daffy_storm.jpg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:temporale|mo:sera
-S	2027-10-13	1161	5223	Daffy and Porky/diner_night_storm.jpg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:temporale|mo:sera
-S	2027-10-13	1218	5224	lola_window_stalking_rainy_storm.jpg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:temporale|mo:sera
-S	2027-10-13	1260	5224	marvin_k9_birthday.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:pioggia
-S	2027-10-13	1275	5225	birthday_bugs_table.jpeg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:pioggia
-S	2027-10-13	1332	5226	marvin_k9_birthday.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:pioggia
-S	2027-10-13	1380	5226	bugs_hole_rainy.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:pioggia|mo:notte
-S	2027-10-13	1389	5227	bugs_hole_rainy.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:pioggia|mo:notte
+S	2027-10-13	900	7150	daffy_birthday_gift.png	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:temporale|mo:pomeriggio
+S	2027-10-13	921	7151	daffy_porky_compleanno.jpg	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:temporale|mo:pomeriggio
+S	2027-10-13	984	7152	daffy_birthday_gift.png	07:00|sunset-1h|compleanno|crepuscolo,notte,sera,tramonto|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:temporale|mo:pomeriggio
+S	2027-10-13	1046	5221	birthday_bugs_table.jpeg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:temporale|mo:pomeriggio
+S	2027-10-13	1048	5221	marvin_k9_birthday.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:temporale|mo:tramonto
+S	2027-10-13	1104	5222	daffy_birthday_gift.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:temporale|mo:tramonto
+S	2027-10-13	1108	5222	daffy_birthday_gift.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:temporale|mo:crepuscolo
+S	2027-10-13	1143	5222	daffy_birthday_gift.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:temporale|mo:sera
+S	2027-10-13	1161	5223	daffy_porky_compleanno.jpg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:temporale|mo:sera
+S	2027-10-13	1218	5224	daffy_birthday_gift.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:temporale|mo:sera
+S	2027-10-13	1260	5224	daffy_birthday_gift.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:pioggia
+S	2027-10-13	1275	5225	daffy_porky_compleanno.jpg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:pioggia
+S	2027-10-13	1332	5226	daffy_birthday_gift.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:pioggia
+S	2027-10-13	1380	5226	daffy_birthday_gift.png	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:pioggia|mo:notte
+S	2027-10-13	1389	5227	daffy_porky_compleanno.jpg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:pioggia|mo:notte
 H	2027-10-13	0	daffy_porky_compleanno.jpg
 H	2027-10-13	1	daffy_birthday_gift.png
 H	2027-10-13	2	duck_tracy.jpg
@@ -15070,15 +15070,15 @@ H	2027-10-13	11	daffy_cake_birthday_porky.jpeg
 H	2027-10-13	12	bugs_compleanno_festa.jpg
 H	2027-10-13	13	bugs_elmer_birthday_dynamite.jpg
 H	2027-10-13	14	daffy_porky_compleanno.jpg
-H	2027-10-13	15	bugs_lightning_storm.jpg
-H	2027-10-13	16	lola_window_stalking_rainy_storm.jpg
-H	2027-10-13	17	bugs_lightning_storm.jpg
-H	2027-10-13	18	Daffy and Porky/Porky_daffy_storm_that'all_folks.png
-H	2027-10-13	19	daffy_storm_armchair.jpg
-H	2027-10-13	20	Daffy and Porky/diner_night_storm.jpg
-H	2027-10-13	21	marvin_k9_birthday.png
-H	2027-10-13	22	birthday_bugs_table.jpeg
-H	2027-10-13	23	bugs_hole_rainy.png
+H	2027-10-13	15	daffy_birthday_gift.png
+H	2027-10-13	16	daffy_porky_compleanno.jpg
+H	2027-10-13	17	daffy_birthday_gift.png
+H	2027-10-13	18	marvin_k9_birthday.png
+H	2027-10-13	19	daffy_birthday_gift.png
+H	2027-10-13	20	daffy_porky_compleanno.jpg
+H	2027-10-13	21	daffy_birthday_gift.png
+H	2027-10-13	22	daffy_porky_compleanno.jpg
+H	2027-10-13	23	daffy_birthday_gift.png
 M	2027-10-14	AAAAAAAAAAAAAAAAAAAAAAAA
 S	2027-10-14	0	5227	birthday_bugs_table.jpeg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:asciutto
 S	2027-10-14	6	5228	bugs_compleanno_festa.jpg	sunset -1h|02:00|compleanno|alba,mattino,pomeriggio,pranzo|all|se:capodanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|s:Compleanno Mio|m:asciutto
@@ -15377,8 +15377,8 @@ H	2027-10-19	21	daffy_bugs_rainy_singing.jpg
 H	2027-10-19	22	Daffy and Porky/porky_daffy_petunia_tavola_calda.png
 H	2027-10-19	23	ocean11_bugs_torero_cars.png
 M	2027-10-20	NNNNNNNNNNNNNNNTTTTTTPPP
-S	2027-10-20	0	5252	shooting_star.png	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:notte|nu:1
-S	2027-10-20	30	5253	sfondo_deserto_notturno_binario.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:notte|nu:1
+S	2027-10-20	0	5252	daffy_cemetery.png	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:notte|nu:1
+S	2027-10-20	30	5253	daffy_cemetery.png	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:notte|nu:1
 S	2027-10-20	60	5254	Daffy and Porky/porky_daffy_urlano_raggio_ufo.webp	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:notte
 S	2027-10-20	90	5255	bugs_halloween_zucca.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:notte
 S	2027-10-20	120	2929	tweety_cloudy_night.png	23:00|dawn -20m|notte||all|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:notte|nu:1
@@ -15388,26 +15388,26 @@ S	2027-10-20	391	657	Looney Tunes Sports/bagged_by_boony_bugs.jpg	dawn -20m|sunr
 S	2027-10-20	439	1314	Looney Tunes Sports/daffy_mountain_bike_falling_extreme.jpeg	sunrise|sunrise +2h|alba,lavoro|crepuscolo,mattino,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:alba
 S	2027-10-20	499	1315	willy_dirupo_dipinto.png	sunrise|sunrise +2h|alba,lavoro|crepuscolo,mattino,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:alba
 S	2027-10-20	559	2995	bad_wolf_blow.png	sunrise +2h|13:00|jolly,lavoro,mattino,smart|alba,crepuscolo,notte,pomeriggio,pranzo,sera,svago,tramonto|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:mattino
-S	2027-10-20	600	657	falling_plane.png	10:00|11:00|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:mattino
+S	2027-10-20	600	657	joker_daffy_fumetto_cella.jpg	10:00|11:00|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:mattino
 S	2027-10-20	660	2996	daffy_bugs_faccia_a_faccia.jpg	sunrise +2h|13:00|jolly,lavoro,mattino,smart|alba,crepuscolo,notte,pomeriggio,pranzo,sera,svago,tramonto|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:mattino
 S	2027-10-20	670	2997	Looney Tunes Sports/personaggi_sport_riquadri_colorati.jpg	sunrise +2h|13:00|jolly,lavoro,mattino,smart|alba,crepuscolo,notte,pomeriggio,pranzo,sera,svago,tramonto|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:mattino
 S	2027-10-20	725	2998	Foghorn_Barnyard_Henery.jpg	sunrise +2h|13:00|jolly,lavoro,mattino,smart|alba,crepuscolo,notte,pomeriggio,pranzo,sera,svago,tramonto|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:mattino
 S	2027-10-20	780	657	taz_bugs_pentola.jpg	13:00|14:00|pranzo||all|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:pranzo
 S	2027-10-20	840	2638	wiley_frog_roadrunner_sketch_chuck_jones.png	14:00|sunset -58m|lavoro,pomeriggio,smart,sport|alba,crepuscolo,mattino,notte,pranzo,sera,svago,tramonto|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:pomeriggio
-S	2027-10-20	900	1981	lola_window_stalking_rainy_storm.jpg	15:00|sunset-58|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:temporale|mo:pomeriggio
-S	2027-10-20	969	1982	bugs_lightning_storm.jpg	15:00|sunset-58|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:temporale|mo:pomeriggio
+S	2027-10-20	900	1981	daffy_porky_mummy.jpg	15:00|sunset-58|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:temporale|mo:pomeriggio
+S	2027-10-20	969	1982	gossamer_art.jpg	15:00|sunset-58|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:temporale|mo:pomeriggio
 S	2027-10-20	1037	298	Daffy and Porky/Porky_daffy_storm_that'all_folks.png	sunset - 58m|min(sunset +2 m, 18:00)|tramonto|alba,crepuscolo,mattino,notte,pomeriggio,pranzo,sera,smart,svago,weekend|all|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:temporale|mo:tramonto
 S	2027-10-20	1080	657	Daffy and Porky/Porky_daffy_storm_that'all_folks.png	sunset - 58m|sunset +2 m|tramonto|weekend|all|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:temporale|mo:tramonto
-S	2027-10-20	1083	657	daffy_storm_armchair.jpg	dusk -40m|dusk +2m|crepuscolo,horror||all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:temporale|mo:crepuscolo
-S	2027-10-20	1125	3827	lola_window_stalking_rainy_storm.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:temporale|mo:crepuscolo
-S	2027-10-20	1133	3827	porky_daffy_storm.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:temporale|mo:sera
-S	2027-10-20	1193	3828	Daffy and Porky/diner_night_storm.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:temporale|mo:sera
+S	2027-10-20	1083	657	marvin_gossamer_gun.jpeg	dusk -40m|dusk +2m|crepuscolo,horror||all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:temporale|mo:crepuscolo
+S	2027-10-20	1125	3827	library_horror.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:temporale|mo:crepuscolo
+S	2027-10-20	1133	3827	mistery_machine_dogs.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:temporale|mo:sera
+S	2027-10-20	1193	3828	Daffy and Porky/daffy_porky_petunia_ombre_alieni_tenda.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:temporale|mo:sera
 S	2027-10-20	1260	657	duck_tracy.jpg	21:00|22:00|horror,spettacolo||all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia
-S	2027-10-20	1320	5256	daffy_cemetery.png	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia
-S	2027-10-20	1350	5257	porky_sylvester_scaredy.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia
-S	2027-10-20	1380	5258	porky-daffy-bed-rain-drop.png	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:notte
-S	2027-10-20	1410	5259	tweety_rain_window.jpeg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:notte
-H	2027-10-20	0	shooting_star.png
+S	2027-10-20	1320	5256	casa_stregata_notte_luna.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia
+S	2027-10-20	1350	5257	hazel_with_project.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia
+S	2027-10-20	1380	5258	backrooms_daffy_bugs_gossamer.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:notte
+S	2027-10-20	1410	5259	creepy_castle.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:notte
+H	2027-10-20	0	daffy_cemetery.png
 H	2027-10-20	1	Daffy and Porky/porky_daffy_urlano_raggio_ufo.webp
 H	2027-10-20	2	tweety_cloudy_night.png
 H	2027-10-20	3	tweety_cloudy_night.png
@@ -15417,20 +15417,20 @@ H	2027-10-20	6	casetta_scogliera_notturna.jpg
 H	2027-10-20	7	Looney Tunes Sports/bagged_by_boony_bugs.jpg
 H	2027-10-20	8	Looney Tunes Sports/daffy_mountain_bike_falling_extreme.jpeg
 H	2027-10-20	9	willy_dirupo_dipinto.png
-H	2027-10-20	10	falling_plane.png
+H	2027-10-20	10	joker_daffy_fumetto_cella.jpg
 H	2027-10-20	11	daffy_bugs_faccia_a_faccia.jpg
 H	2027-10-20	12	Looney Tunes Sports/personaggi_sport_riquadri_colorati.jpg
 H	2027-10-20	13	taz_bugs_pentola.jpg
 H	2027-10-20	14	wiley_frog_roadrunner_sketch_chuck_jones.png
-H	2027-10-20	15	lola_window_stalking_rainy_storm.jpg
-H	2027-10-20	16	lola_window_stalking_rainy_storm.jpg
-H	2027-10-20	17	bugs_lightning_storm.jpg
+H	2027-10-20	15	daffy_porky_mummy.jpg
+H	2027-10-20	16	daffy_porky_mummy.jpg
+H	2027-10-20	17	gossamer_art.jpg
 H	2027-10-20	18	Daffy and Porky/Porky_daffy_storm_that'all_folks.png
-H	2027-10-20	19	porky_daffy_storm.jpg
-H	2027-10-20	20	Daffy and Porky/diner_night_storm.jpg
+H	2027-10-20	19	mistery_machine_dogs.jpg
+H	2027-10-20	20	Daffy and Porky/daffy_porky_petunia_ombre_alieni_tenda.jpg
 H	2027-10-20	21	duck_tracy.jpg
-H	2027-10-20	22	daffy_cemetery.png
-H	2027-10-20	23	porky-daffy-bed-rain-drop.png
+H	2027-10-20	22	casa_stregata_notte_luna.jpg
+H	2027-10-20	23	backrooms_daffy_bugs_gossamer.jpg
 M	2027-10-21	AAAAAAAPPPPPPAAAAAAAAAAA
 S	2027-10-21	0	5260	daffy_bugs_halloween_flames.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
 S	2027-10-21	30	5261	taz_vampiro_halloween.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
@@ -15445,7 +15445,7 @@ S	2027-10-21	420	658	night_rain_house_spring.jpg	dawn -20m|sunrise|alba,crepusco
 S	2027-10-21	440	1316	journal_forecast_rainy.jpg	sunrise|sunrise +2h|alba,lavoro|crepuscolo,mattino,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:alba
 S	2027-10-21	500	1317	Bugs_bunny_Bed_Sun'sComingUp.jpeg	sunrise|sunrise +2h|alba,lavoro|crepuscolo,mattino,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:alba
 S	2027-10-21	560	2999	daffy_cloud_rain_desert.jpg	sunrise + 2h|13:00|jolly,lavoro,mattino|crepuscolo,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:mattino
-S	2027-10-21	600	658	tweety_sylvester_autumn_rainy.jpg	10:00|11:00|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:mattino
+S	2027-10-21	600	658	bugs_pyramid.jpg	10:00|11:00|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:mattino
 S	2027-10-21	660	3000	ralph_cave_rainy.jpg	sunrise + 2h|13:00|jolly,lavoro,mattino|crepuscolo,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:mattino
 S	2027-10-21	670	3001	Daffy and Porky/daffy_bugs_hole_filled_water.png	sunrise + 2h|13:00|jolly,lavoro,mattino|crepuscolo,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:mattino
 S	2027-10-21	725	3002	Porky_daffy_rainy_driving.png	sunrise + 2h|13:00|jolly,lavoro,mattino|crepuscolo,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:mattino
@@ -15473,7 +15473,7 @@ H	2027-10-21	6	coyote_sagoma_salto_luna.jpeg
 H	2027-10-21	7	night_rain_house_spring.jpg
 H	2027-10-21	8	journal_forecast_rainy.jpg
 H	2027-10-21	9	Bugs_bunny_Bed_Sun'sComingUp.jpeg
-H	2027-10-21	10	tweety_sylvester_autumn_rainy.jpg
+H	2027-10-21	10	bugs_pyramid.jpg
 H	2027-10-21	11	ralph_cave_rainy.jpg
 H	2027-10-21	12	Daffy and Porky/daffy_bugs_hole_filled_water.png
 H	2027-10-21	13	daffy_porky_picnic.jpg
@@ -15555,26 +15555,26 @@ S	2027-10-23	462	1320	unsung_tunes.png	sunrise + 20m|sunrise + 2h|alba,svago|cre
 S	2027-10-23	512	1321	bugs_scherzi.jpg	sunrise + 20m|sunrise + 2h|alba,svago|crepuscolo,lavoro,mattino,notte,pomeriggio,pranzo,sera,tramonto|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:asciutto
 S	2027-10-23	540	1321	Bugs_bunny_Bed_Sun'sComingUp.jpeg	sunrise + 20m|sunrise + 2h|alba,svago|crepuscolo,lavoro,mattino,notte,pomeriggio,pranzo,sera,tramonto|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:alba|nu:1
 S	2027-10-23	562	3007	falling_plane.png	sunrise + 2h|13:00|jolly,mattino,sport,svago,weekend|crepuscolo,lavoro,notte,pomeriggio,pranzo,sera,tramonto|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:mattino|nu:1
-S	2027-10-23	600	660	Daffy_superman_Bugs_lois.jpg	10:00|11:00|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:mattino
+S	2027-10-23	600	660	Daffy and Porky/daffy_gum_vampire.jpg	10:00|11:00|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:mattino
 S	2027-10-23	660	3008	Daffy_duck_moments_sea.jpg	sunrise + 2h|13:00|jolly,mattino,sport,svago,weekend|crepuscolo,lavoro,notte,pomeriggio,pranzo,sera,tramonto|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:mattino
 S	2027-10-23	671	3009	Bugs_Sylvester_Daffy_Elmes_Aliens_basketball.jpg	sunrise + 2h|13:00|jolly,mattino,sport,svago,weekend|crepuscolo,lavoro,notte,pomeriggio,pranzo,sera,tramonto|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:mattino
 S	2027-10-23	726	3010	mosaico_personaggi_2.png	sunrise + 2h|13:00|jolly,mattino,sport,svago,weekend|crepuscolo,lavoro,notte,pomeriggio,pranzo,sera,tramonto|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:mattino
 S	2027-10-23	780	1079	sylvester_tweety_bidoni_spazzatura.jpg	13:00|noon+2h|pranzo|lavoro|all|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:pranzo
 S	2027-10-23	834	1080	daffy_vassoio.jpg	13:00|noon+2h|pranzo|lavoro|all|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:pranzo
 S	2027-10-23	887	2188	sylvester_splat.jpg	noon +2h|sunset - 58m|pomeriggio,pranzo,sport,svago,weekend|alba,crepuscolo,lavoro,mattino,notte,sera,tramonto|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:pomeriggio,pranzo
-S	2027-10-23	900	1987	Daffy and Porky/daffy_gum_vampire.jpg	15:00|sunset-58|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:pomeriggio,pranzo
-S	2027-10-23	967	1988	looney_Lunchbreak_building_b&w.jpg	15:00|sunset-58|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:pomeriggio,pranzo
+S	2027-10-23	900	1987	gossamer_art.jpg	15:00|sunset-58|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:pomeriggio,pranzo
+S	2027-10-23	967	1988	daffy_porky_mummy.jpg	15:00|sunset-58|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:pomeriggio,pranzo
 S	2027-10-23	1033	660	daffy_elmer_bugs_foresta_stagione_caccia.jpg	sunset - 58m|sunset +2m|tramonto|lavoro|all|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:tramonto
 S	2027-10-23	1079	660	Daffy and Porky/daffy_porky_petunia_ombre_alieni_tenda.jpg	dusk -40m|dusk +2m|crepuscolo,horror||all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:crepuscolo
-S	2027-10-23	1121	3833	gossamer_art.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:crepuscolo
-S	2027-10-23	1129	3833	sylvester_slazlo.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:sera
-S	2027-10-23	1140	3833	library_horror.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
-S	2027-10-23	1191	3834	personaggi_finestra_ombra_mostro.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
+S	2027-10-23	1121	3833	library_horror.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:crepuscolo
+S	2027-10-23	1129	3833	personaggi_finestra_ombra_mostro.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:sera
+S	2027-10-23	1140	3833	marvin_amateurs.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
+S	2027-10-23	1191	3834	daffy_bugs_halloween_flames.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
 S	2027-10-23	1260	660	Gossamer_movie.png	21:00|22:00|horror,spettacolo||all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
 S	2027-10-23	1320	5280	hazel_with_project.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
-S	2027-10-23	1350	5281	daffy_bugs_halloween_flames.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
-S	2027-10-23	1380	5282	taz_vampiro_halloween.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
-S	2027-10-23	1410	5283	casa_stregata_notte_luna.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
+S	2027-10-23	1350	5281	taz_vampiro_halloween.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
+S	2027-10-23	1380	5282	casa_stregata_notte_luna.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
+S	2027-10-23	1410	5283	porky_sylvester_scaredy.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
 H	2027-10-23	0	halloween_personaggi_mostri_cimitero.jpg
 H	2027-10-23	1	duck_tracy.jpg
 H	2027-10-23	2	Daffy and Porky/porky_daffy_finale_cerchi_rossi.png
@@ -15585,20 +15585,20 @@ H	2027-10-23	6	night_castel_pumpernickel.jpg
 H	2027-10-23	7	tutti_i_personaggi_poster.jpg
 H	2027-10-23	8	unsung_tunes.png
 H	2027-10-23	9	Bugs_bunny_Bed_Sun'sComingUp.jpeg
-H	2027-10-23	10	Daffy_superman_Bugs_lois.jpg
+H	2027-10-23	10	Daffy and Porky/daffy_gum_vampire.jpg
 H	2027-10-23	11	Daffy_duck_moments_sea.jpg
 H	2027-10-23	12	Bugs_Sylvester_Daffy_Elmes_Aliens_basketball.jpg
 H	2027-10-23	13	sylvester_tweety_bidoni_spazzatura.jpg
 H	2027-10-23	14	daffy_vassoio.jpg
-H	2027-10-23	15	Daffy and Porky/daffy_gum_vampire.jpg
-H	2027-10-23	16	Daffy and Porky/daffy_gum_vampire.jpg
-H	2027-10-23	17	looney_Lunchbreak_building_b&w.jpg
+H	2027-10-23	15	gossamer_art.jpg
+H	2027-10-23	16	gossamer_art.jpg
+H	2027-10-23	17	daffy_porky_mummy.jpg
 H	2027-10-23	18	Daffy and Porky/daffy_porky_petunia_ombre_alieni_tenda.jpg
-H	2027-10-23	19	library_horror.jpg
-H	2027-10-23	20	personaggi_finestra_ombra_mostro.jpg
+H	2027-10-23	19	marvin_amateurs.jpg
+H	2027-10-23	20	daffy_bugs_halloween_flames.jpg
 H	2027-10-23	21	Gossamer_movie.png
 H	2027-10-23	22	hazel_with_project.jpg
-H	2027-10-23	23	taz_vampiro_halloween.jpg
+H	2027-10-23	23	casa_stregata_notte_luna.jpg
 M	2027-10-24	AAAAAAAAAAAAAAAAAAAAAAAA
 S	2027-10-24	0	5284	duck_tracy_gangster.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
 S	2027-10-24	30	5285	porky_bugs_daffy_ombra_mostro.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
@@ -15722,7 +15722,7 @@ S	2027-10-26	420	663	journal_forecast_rainy.jpg	dawn -20m|sunrise|alba,crepuscol
 S	2027-10-26	445	1326	Bugs_bunny_Bed_Sun'sComingUp.jpeg	sunrise|sunrise +2h|alba,lavoro|crepuscolo,mattino,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:alba
 S	2027-10-26	505	1327	journal_forecast_rainy.jpg	sunrise|sunrise +2h|alba,lavoro|crepuscolo,mattino,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:alba
 S	2027-10-26	565	3019	daffy_cloud_rain_desert.jpg	sunrise + 2h|13:00|jolly,lavoro,mattino|crepuscolo,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:mattino
-S	2027-10-26	600	663	tweety_sylvester_autumn_rainy.jpg	10:00|11:00|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:mattino
+S	2027-10-26	600	663	bugs_pyramid.jpg	10:00|11:00|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:mattino
 S	2027-10-26	660	3020	ralph_cave_rainy.jpg	sunrise + 2h|13:00|jolly,lavoro,mattino|crepuscolo,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:mattino
 S	2027-10-26	673	3021	Porky_daffy_rainy_driving.png	sunrise + 2h|13:00|jolly,lavoro,mattino|crepuscolo,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:mattino
 S	2027-10-26	727	3022	bugs_car_mini_Umbrella.png	sunrise + 2h|13:00|jolly,lavoro,mattino|crepuscolo,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:mattino
@@ -15750,7 +15750,7 @@ H	2027-10-26	6	marvin_guarda_terra_spazio.jpg
 H	2027-10-26	7	journal_forecast_rainy.jpg
 H	2027-10-26	8	Bugs_bunny_Bed_Sun'sComingUp.jpeg
 H	2027-10-26	9	journal_forecast_rainy.jpg
-H	2027-10-26	10	tweety_sylvester_autumn_rainy.jpg
+H	2027-10-26	10	bugs_pyramid.jpg
 H	2027-10-26	11	ralph_cave_rainy.jpg
 H	2027-10-26	12	Porky_daffy_rainy_driving.png
 H	2027-10-26	13	willy_mangia_pillole.png
@@ -15778,24 +15778,24 @@ S	2027-10-27	447	1328	coyote_travestito_pecora_gregge.jpg	sunrise|sunrise +2h|al
 S	2027-10-27	507	1329	taz_bugs_daffy_foghorn_processo.png	sunrise|sunrise +2h|alba,lavoro|crepuscolo,mattino,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:asciutto
 S	2027-10-27	540	1329	bugs_superrabbit.jpeg	sunrise|sunrise +2h|alba,lavoro|crepuscolo,mattino,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:alba|nu:1
 S	2027-10-27	567	3023	Daffy_superman_Bugs_lois.jpg	sunrise +2h|13:00|jolly,lavoro,mattino,smart|alba,crepuscolo,notte,pomeriggio,pranzo,sera,svago,tramonto|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:mattino|nu:1
-S	2027-10-27	600	664	falling_plane.png	10:00|11:00|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:mattino|nu:1
+S	2027-10-27	600	664	daffy_cemetery.png	10:00|11:00|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:mattino|nu:1
 S	2027-10-27	660	3024	coyote_esplosione_binario.jpg	sunrise +2h|13:00|jolly,lavoro,mattino,smart|alba,crepuscolo,notte,pomeriggio,pranzo,sera,svago,tramonto|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:mattino
 S	2027-10-27	674	3025	ufficio_disegnatori_personaggi.jpg	sunrise +2h|13:00|jolly,lavoro,mattino,smart|alba,crepuscolo,notte,pomeriggio,pranzo,sera,svago,tramonto|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:mattino
 S	2027-10-27	727	3026	daffy_doc.jpg	sunrise +2h|13:00|jolly,lavoro,mattino,smart|alba,crepuscolo,notte,pomeriggio,pranzo,sera,svago,tramonto|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:mattino
 S	2027-10-27	780	664	coyote_roadrunner_corsa_nomi_latini.jpg	13:00|14:00|pranzo||all|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:pranzo
 S	2027-10-27	840	2659	rocky_mugsy_hideaway.jpg	14:00|sunset -58m|lavoro,pomeriggio,smart,sport|alba,crepuscolo,mattino,notte,pranzo,sera,svago,tramonto|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:pomeriggio
-S	2027-10-27	900	1995	sylvester_storm_inside_house.png	15:00|sunset-58|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:temporale|mo:pomeriggio
-S	2027-10-27	964	1996	sylvester_hector_rainy.jpg	15:00|sunset-58|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:temporale|mo:pomeriggio
+S	2027-10-27	900	1995	bugs_halloween_zucca.jpg	15:00|sunset-58|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:temporale|mo:pomeriggio
+S	2027-10-27	964	1996	Daffy and Porky/daffy_gum_vampire.jpg	15:00|sunset-58|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:temporale|mo:pomeriggio
 S	2027-10-27	1027	305	Daffy and Porky/Porky_daffy_storm_that'all_folks.png	sunset - 58m|min(sunset +2 m, 18:00)|tramonto|alba,crepuscolo,mattino,notte,pomeriggio,pranzo,sera,smart,svago,weekend|all|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:temporale|mo:tramonto
-S	2027-10-27	1074	664	daffy_storm_armchair.jpg	dusk -40m|dusk +2m|crepuscolo,horror||all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:temporale|mo:crepuscolo
-S	2027-10-27	1116	3841	lola_window_stalking_rainy_storm.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:temporale|mo:crepuscolo
-S	2027-10-27	1124	3841	Daffy and Porky/diner_night_storm.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:temporale|mo:sera
-S	2027-10-27	1188	3842	porky_daffy_storm.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:temporale|mo:sera
+S	2027-10-27	1074	664	Daffy and Porky/porky_daffy_petunia_ombre_zombie.jpg	dusk -40m|dusk +2m|crepuscolo,horror||all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:temporale|mo:crepuscolo
+S	2027-10-27	1116	3841	mistery_machine_dogs.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:temporale|mo:crepuscolo
+S	2027-10-27	1124	3841	bugs_daffy_sylvester_fuga_halloween.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:temporale|mo:sera
+S	2027-10-27	1188	3842	porky_sylvester_scaredy.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:temporale|mo:sera
 S	2027-10-27	1260	664	bugs_daffy_porky_gangster_noir.jpg	21:00|22:00|horror,spettacolo||all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia
-S	2027-10-27	1320	5312	porky_sylvester_scaredy.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia
+S	2027-10-27	1320	5312	porky_bugs_daffy_ombra_mostro.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia
 S	2027-10-27	1350	5313	duck_tracy_gangster.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia
-S	2027-10-27	1380	5314	Storm_porky_castel_night.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:notte
-S	2027-10-27	1410	5315	Storm_porky_castel_night.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:notte
+S	2027-10-27	1380	5314	casa_stregata_notte_luna.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:notte
+S	2027-10-27	1410	5315	daffy_bugs_halloween_flames.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:notte
 H	2027-10-27	0	porky_fly_wackyland_night.jpg
 H	2027-10-27	1	joker_daffy_fumetto_cella.jpg
 H	2027-10-27	2	casino_gamble.jpg
@@ -15806,20 +15806,20 @@ H	2027-10-27	6	palafitta_bidoni_notte.jpg
 H	2027-10-27	7	bugs_bunny_arpa.jpg
 H	2027-10-27	8	coyote_travestito_pecora_gregge.jpg
 H	2027-10-27	9	bugs_superrabbit.jpeg
-H	2027-10-27	10	falling_plane.png
+H	2027-10-27	10	daffy_cemetery.png
 H	2027-10-27	11	coyote_esplosione_binario.jpg
 H	2027-10-27	12	ufficio_disegnatori_personaggi.jpg
 H	2027-10-27	13	coyote_roadrunner_corsa_nomi_latini.jpg
 H	2027-10-27	14	rocky_mugsy_hideaway.jpg
-H	2027-10-27	15	sylvester_storm_inside_house.png
-H	2027-10-27	16	sylvester_storm_inside_house.png
-H	2027-10-27	17	sylvester_hector_rainy.jpg
-H	2027-10-27	18	daffy_storm_armchair.jpg
-H	2027-10-27	19	Daffy and Porky/diner_night_storm.jpg
-H	2027-10-27	20	porky_daffy_storm.jpg
+H	2027-10-27	15	bugs_halloween_zucca.jpg
+H	2027-10-27	16	bugs_halloween_zucca.jpg
+H	2027-10-27	17	Daffy and Porky/daffy_gum_vampire.jpg
+H	2027-10-27	18	Daffy and Porky/porky_daffy_petunia_ombre_zombie.jpg
+H	2027-10-27	19	bugs_daffy_sylvester_fuga_halloween.jpg
+H	2027-10-27	20	porky_sylvester_scaredy.jpg
 H	2027-10-27	21	bugs_daffy_porky_gangster_noir.jpg
-H	2027-10-27	22	porky_sylvester_scaredy.jpg
-H	2027-10-27	23	Storm_porky_castel_night.jpg
+H	2027-10-27	22	porky_bugs_daffy_ombra_mostro.jpg
+H	2027-10-27	23	casa_stregata_notte_luna.jpg
 M	2027-10-28	AAAAAAAAAAAAAAAAAAAAAAAA
 S	2027-10-28	0	5316	gossamer_art.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
 S	2027-10-28	30	5317	backrooms_daffy_bugs_gossamer.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
@@ -15929,61 +15929,61 @@ H	2027-10-29	21	bugs_daffy_porky_gangster_noir.jpg
 H	2027-10-29	22	taz_vampiro_halloween.jpg
 H	2027-10-29	23	bugs_bloodcount.jpg
 M	2027-10-30	PPPPPPPPPPPPPPPPPPPPPPPP
-S	2027-10-30	0	5332	porky-daffy-bed-rain-drop.png	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:notte
-S	2027-10-30	30	5333	tweety_rain_window.jpeg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:notte
-S	2027-10-30	60	5334	Storm_porky_castel_night.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:notte
-S	2027-10-30	90	5335	bugs_hole_rainy.png	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:notte
-S	2027-10-30	120	2978	ocean11_bugs_torero_cars.png	23:00|dawn -20m|notte||all|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:notte
+S	2027-10-30	0	5332	Daffy and Porky/porky_daffy_urlano_raggio_ufo.webp	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:notte
+S	2027-10-30	30	5333	porky_sylvester_scaredy.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:notte
+S	2027-10-30	60	5334	daffy_cemetery.png	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:notte
+S	2027-10-30	90	5335	casa_stregata_notte_luna.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:notte
+S	2027-10-30	120	2978	tweety_rain_window.jpeg	23:00|dawn -20m|notte||all|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:notte
 S	2027-10-30	125	2979	porky-daffy-bed-rain-drop.png	23:00|dawn -20m|notte||all|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:notte
-S	2027-10-30	217	2980	tweety_rain_window.jpeg	23:00|dawn -20m|notte||all|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:notte
-S	2027-10-30	309	2981	tweety_rain_window.jpeg	23:00|dawn -20m|notte||all|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:notte
+S	2027-10-30	217	2980	bugs_hole_rainy.png	23:00|dawn -20m|notte||all|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:notte
+S	2027-10-30	309	2981	Storm_porky_castel_night.jpg	23:00|dawn -20m|notte||all|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:notte
 S	2027-10-30	402	667	tweety_sylvester_autumn_rainy.jpg	dawn -20m|sunrise + 20m|alba,crepuscolo|lavoro|all|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:alba,crepuscolo
 S	2027-10-30	470	1334	Bugs_bunny_Bed_Sun'sComingUp.jpeg	sunrise + 20m|sunrise + 2h|alba,svago|crepuscolo,lavoro,mattino,notte,pomeriggio,pranzo,sera,tramonto|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:alba
 S	2027-10-30	520	1335	journal_forecast_rainy.jpg	sunrise + 20m|sunrise + 2h|alba,svago|crepuscolo,lavoro,mattino,notte,pomeriggio,pranzo,sera,tramonto|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:alba
 S	2027-10-30	570	3035	Daffy and Porky/daffy_bugs_hole_filled_water.png	sunrise + 2h|13:00|jolly,mattino,sport,svago,weekend|crepuscolo,lavoro,notte,pomeriggio,pranzo,sera,tramonto|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:mattino
-S	2027-10-30	600	667	bugs_car_mini_Umbrella.png	10:00|11:00|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:mattino
+S	2027-10-30	600	667	bugs_halloween_zucca.jpg	10:00|11:00|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:mattino
 S	2027-10-30	660	3036	daffy_cloud_rain_desert.jpg	sunrise + 2h|13:00|jolly,mattino,sport,svago,weekend|crepuscolo,lavoro,notte,pomeriggio,pranzo,sera,tramonto|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:mattino
 S	2027-10-30	675	3037	ralph_cave_rainy.jpg	sunrise + 2h|13:00|jolly,mattino,sport,svago,weekend|crepuscolo,lavoro,notte,pomeriggio,pranzo,sera,tramonto|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:mattino
 S	2027-10-30	728	3038	Daffy and Porky/daffy_bugs_hole_filled_water.png	sunrise + 2h|13:00|jolly,mattino,sport,svago,weekend|crepuscolo,lavoro,notte,pomeriggio,pranzo,sera,tramonto|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:mattino
 S	2027-10-30	780	1093	taz_hamburger_logo.jpg	13:00|noon+2h|pranzo|lavoro|all|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:pranzo
 S	2027-10-30	833	1094	porky_picnic_stolen.jpg	13:00|noon+2h|pranzo|lavoro|all|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:pranzo
 S	2027-10-30	886	2202	sylvester_hector_rainy.jpg	noon +2h|sunset - 58m|pomeriggio,pranzo,sport,svago,weekend|alba,crepuscolo,lavoro,mattino,notte,sera,tramonto|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:pomeriggio,pranzo
-S	2027-10-30	900	2001	willy_rainy_cloud.jpg	15:00|sunset-58|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:pomeriggio,pranzo
-S	2027-10-30	962	2002	ralph_rainy_lotion.png	15:00|sunset-58|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:pomeriggio,pranzo
+S	2027-10-30	900	2001	joker_daffy_fumetto_cella.jpg	15:00|sunset-58|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:pomeriggio,pranzo
+S	2027-10-30	962	2002	Daffy and Porky/daffy_gum_vampire.jpg	15:00|sunset-58|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:pomeriggio,pranzo
 S	2027-10-30	1024	667	wood_rabbit_season.jpg	sunset - 58m|sunset +2m|tramonto|lavoro|all|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:tramonto
-S	2027-10-30	1070	667	bugs_door_rainy.jpg	dusk -40m|dusk +2m|crepuscolo,horror||all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:crepuscolo
-S	2027-10-30	1112	3847	night_rain_house_spring.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:crepuscolo
-S	2027-10-30	1120	3847	daffy_bugs_rainy_singing.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:sera
-S	2027-10-30	1186	3848	Daffy and Porky/porky_daffy_petunia_tavola_calda.png	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:sera
-S	2027-10-30	1260	667	Daffy_rainy.jpg	21:00|22:00|horror,spettacolo||all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:sera
-S	2027-10-30	1320	5336	Daffy and Porky/porky_daffy_urlano_raggio_ufo.webp	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia
-S	2027-10-30	1350	5337	daffy_cemetery.png	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia
-S	2027-10-30	1380	5338	porky-daffy-bed-rain-drop.png	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:notte
-S	2027-10-30	1410	5339	tweety_rain_window.jpeg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:notte
-H	2027-10-30	0	porky-daffy-bed-rain-drop.png
-H	2027-10-30	1	Storm_porky_castel_night.jpg
-H	2027-10-30	2	ocean11_bugs_torero_cars.png
+S	2027-10-30	1070	667	marvin_gossamer_gun.jpeg	dusk -40m|dusk +2m|crepuscolo,horror||all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:crepuscolo
+S	2027-10-30	1112	3847	halloween_personaggi_mostri_cimitero.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:crepuscolo
+S	2027-10-30	1120	3847	Daffy and Porky/porky_daffy_petunia_ombre_zombie.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:sera
+S	2027-10-30	1186	3848	Daffy and Porky/daffy_porky_petunia_ombre_alieni_tenda.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:sera
+S	2027-10-30	1260	667	lola_window_stalking_rainy_storm.jpg	21:00|22:00|horror,spettacolo||all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:sera
+S	2027-10-30	1320	5336	gossamer_art.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia
+S	2027-10-30	1350	5337	creepy_castle.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia
+S	2027-10-30	1380	5338	titti_zucca.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:notte
+S	2027-10-30	1410	5339	personaggi_finestra_ombra_mostro.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:notte
+H	2027-10-30	0	Daffy and Porky/porky_daffy_urlano_raggio_ufo.webp
+H	2027-10-30	1	daffy_cemetery.png
+H	2027-10-30	2	tweety_rain_window.jpeg
 H	2027-10-30	3	porky-daffy-bed-rain-drop.png
-H	2027-10-30	4	tweety_rain_window.jpeg
-H	2027-10-30	5	tweety_rain_window.jpeg
-H	2027-10-30	6	tweety_rain_window.jpeg
+H	2027-10-30	4	bugs_hole_rainy.png
+H	2027-10-30	5	bugs_hole_rainy.png
+H	2027-10-30	6	Storm_porky_castel_night.jpg
 H	2027-10-30	7	tweety_sylvester_autumn_rainy.jpg
 H	2027-10-30	8	Bugs_bunny_Bed_Sun'sComingUp.jpeg
 H	2027-10-30	9	journal_forecast_rainy.jpg
-H	2027-10-30	10	bugs_car_mini_Umbrella.png
+H	2027-10-30	10	bugs_halloween_zucca.jpg
 H	2027-10-30	11	daffy_cloud_rain_desert.jpg
 H	2027-10-30	12	ralph_cave_rainy.jpg
 H	2027-10-30	13	taz_hamburger_logo.jpg
 H	2027-10-30	14	porky_picnic_stolen.jpg
-H	2027-10-30	15	willy_rainy_cloud.jpg
-H	2027-10-30	16	willy_rainy_cloud.jpg
-H	2027-10-30	17	ralph_rainy_lotion.png
-H	2027-10-30	18	bugs_door_rainy.jpg
-H	2027-10-30	19	daffy_bugs_rainy_singing.jpg
-H	2027-10-30	20	Daffy and Porky/porky_daffy_petunia_tavola_calda.png
-H	2027-10-30	21	Daffy_rainy.jpg
-H	2027-10-30	22	Daffy and Porky/porky_daffy_urlano_raggio_ufo.webp
-H	2027-10-30	23	porky-daffy-bed-rain-drop.png
+H	2027-10-30	15	joker_daffy_fumetto_cella.jpg
+H	2027-10-30	16	joker_daffy_fumetto_cella.jpg
+H	2027-10-30	17	Daffy and Porky/daffy_gum_vampire.jpg
+H	2027-10-30	18	marvin_gossamer_gun.jpeg
+H	2027-10-30	19	Daffy and Porky/porky_daffy_petunia_ombre_zombie.jpg
+H	2027-10-30	20	Daffy and Porky/daffy_porky_petunia_ombre_alieni_tenda.jpg
+H	2027-10-30	21	lola_window_stalking_rainy_storm.jpg
+H	2027-10-30	22	gossamer_art.jpg
+H	2027-10-30	23	titti_zucca.jpg
 M	2027-10-31	AAAAAAAPPPPPPNNNNNNAAAAA
 S	2027-10-31	0	5340	taz_vampiro_halloween.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
 S	2027-10-31	30	5341	daffy_bugs_halloween_flames.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
@@ -15999,26 +15999,26 @@ S	2027-10-31	420	1336	journal_forecast_rainy.jpg	sunrise + 20m|sunrise + 2h|alba
 S	2027-10-31	461	1337	tweety_sylvester_autumn_rainy.jpg	sunrise + 20m|sunrise + 2h|alba,svago|crepuscolo,lavoro,mattino,notte,pomeriggio,pranzo,sera,tramonto|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:alba
 S	2027-10-31	511	3039	daffy_cloud_rain_desert.jpg	sunrise + 2h|13:00|jolly,mattino,sport,svago,weekend|crepuscolo,lavoro,notte,pomeriggio,pranzo,sera,tramonto|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:mattino
 S	2027-10-31	579	3040	ralph_cave_rainy.jpg	sunrise + 2h|13:00|jolly,mattino,sport,svago,weekend|crepuscolo,lavoro,notte,pomeriggio,pranzo,sera,tramonto|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:mattino
-S	2027-10-31	600	668	Porky_daffy_rainy_driving.png	10:00|11:00|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:mattino
+S	2027-10-31	600	668	Daffy and Porky/daffy_bambina_posseduta.png	10:00|11:00|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:pioggia|mo:mattino
 S	2027-10-31	660	3041	Daffy and Porky/daffy_bugs_hole_filled_water.png	sunrise + 2h|13:00|jolly,mattino,sport,svago,weekend|crepuscolo,lavoro,notte,pomeriggio,pranzo,sera,tramonto|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:mattino
 S	2027-10-31	713	3042	journal_forecast_rainy.jpg	sunrise + 2h|13:00|jolly,mattino,sport,svago,weekend|crepuscolo,lavoro,notte,pomeriggio,pranzo,sera,tramonto|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:pioggia|mo:mattino
 S	2027-10-31	780	1095	thunder_plane_sylvester.png	13:00|noon+2h|pranzo|lavoro|all|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:pranzo|nu:1
 S	2027-10-31	826	2204	thunder_plane_sylvester.png	noon +2h|sunset - 58m|pomeriggio,pranzo,sport,svago,weekend|alba,crepuscolo,lavoro,mattino,notte,sera,tramonto|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:pomeriggio,pranzo|nu:1
 S	2027-10-31	894	2205	KnightBugs_yosemite_dragon.jpg	noon +2h|sunset - 58m|pomeriggio,pranzo,sport,svago,weekend|alba,crepuscolo,lavoro,mattino,notte,sera,tramonto|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:pomeriggio,pranzo|nu:1
-S	2027-10-31	900	2003	daffy_bugs_taz_doctor.jpg	15:00|sunset-58|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:pomeriggio,pranzo|nu:1
+S	2027-10-31	900	2003	daffy_cemetery.png	15:00|sunset-58|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:pomeriggio,pranzo|nu:1
 S	2027-10-31	962	668	marvin_mars_rest.png	sunset - 58m|sunset +2m|tramonto|lavoro|all|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:tramonto
 S	2027-10-31	1009	668	marvin_amateurs.jpg	dusk -40m|dusk +2m|crepuscolo,horror||all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:crepuscolo
-S	2027-10-31	1051	3849	bad_wolf_sketch.png	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:crepuscolo
-S	2027-10-31	1059	3849	marvin_duck_dodgers_alien.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:sera
-S	2027-10-31	1104	3850	bugs_daffy_porky_gangster_noir.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:sera
-S	2027-10-31	1140	3850	personaggi_finestra_ombra_mostro.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
-S	2027-10-31	1156	3851	hazel_bugs.jpeg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
-S	2027-10-31	1208	3852	mr_hyde.png	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
+S	2027-10-31	1051	3849	marvin_duck_dodgers_alien.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:crepuscolo
+S	2027-10-31	1059	3849	library_horror.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:sera
+S	2027-10-31	1104	3850	personaggi_finestra_ombra_mostro.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:sera
+S	2027-10-31	1140	3850	hazel_bugs.jpeg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
+S	2027-10-31	1156	3851	mr_hyde.png	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
+S	2027-10-31	1208	3852	gossamer_art.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
 S	2027-10-31	1260	668	duck_tracy.jpg	21:00|22:00|horror,spettacolo||all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
-S	2027-10-31	1320	5344	gossamer_art.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
-S	2027-10-31	1350	5345	porky_bugs_daffy_ombra_mostro.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
-S	2027-10-31	1380	5346	backrooms_daffy_bugs_gossamer.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
-S	2027-10-31	1410	5347	Daffy and Porky/daffy_porky_petunia_ombre_alieni_tenda.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
+S	2027-10-31	1320	5344	porky_bugs_daffy_ombra_mostro.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
+S	2027-10-31	1350	5345	backrooms_daffy_bugs_gossamer.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
+S	2027-10-31	1380	5346	Daffy and Porky/daffy_porky_petunia_ombre_alieni_tenda.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
+S	2027-10-31	1410	5347	titti_zucca.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
 H	2027-10-31	0	taz_vampiro_halloween.jpg
 H	2027-10-31	1	bugs_bloodcount.jpg
 H	2027-10-31	2	thats_all_folks_testo_rosso.jpg
@@ -16029,20 +16029,20 @@ H	2027-10-31	6	night_cliff_moon.jpg
 H	2027-10-31	7	journal_forecast_rainy.jpg
 H	2027-10-31	8	tweety_sylvester_autumn_rainy.jpg
 H	2027-10-31	9	daffy_cloud_rain_desert.jpg
-H	2027-10-31	10	Porky_daffy_rainy_driving.png
+H	2027-10-31	10	Daffy and Porky/daffy_bambina_posseduta.png
 H	2027-10-31	11	Daffy and Porky/daffy_bugs_hole_filled_water.png
 H	2027-10-31	12	journal_forecast_rainy.jpg
 H	2027-10-31	13	thunder_plane_sylvester.png
 H	2027-10-31	14	thunder_plane_sylvester.png
-H	2027-10-31	15	daffy_bugs_taz_doctor.jpg
-H	2027-10-31	16	daffy_bugs_taz_doctor.jpg
+H	2027-10-31	15	daffy_cemetery.png
+H	2027-10-31	16	daffy_cemetery.png
 H	2027-10-31	17	marvin_amateurs.jpg
-H	2027-10-31	18	marvin_duck_dodgers_alien.jpg
-H	2027-10-31	19	personaggi_finestra_ombra_mostro.jpg
-H	2027-10-31	20	hazel_bugs.jpeg
+H	2027-10-31	18	library_horror.jpg
+H	2027-10-31	19	hazel_bugs.jpeg
+H	2027-10-31	20	mr_hyde.png
 H	2027-10-31	21	duck_tracy.jpg
-H	2027-10-31	22	gossamer_art.jpg
-H	2027-10-31	23	backrooms_daffy_bugs_gossamer.jpg
+H	2027-10-31	22	porky_bugs_daffy_ombra_mostro.jpg
+H	2027-10-31	23	Daffy and Porky/daffy_porky_petunia_ombre_alieni_tenda.jpg
 M	2027-11-01	AAAAAAAAAAAAAAAAAAAAAAAA
 S	2027-11-01	0	5348	porky_fly_wackyland_night.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
 S	2027-11-01	30	5349	joker_daffy_fumetto_cella.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:asciutto
@@ -16098,10 +16098,10 @@ H	2027-11-01	21	bugs_daffy_porky_gangster_noir.jpg
 H	2027-11-01	22	Daffy and Porky/porky_daffy_urlano_raggio_ufo.webp
 H	2027-11-01	23	porky_bugs_daffy_ombra_mostro.jpg
 M	2027-11-02	NNNNNNNNNNNNNNNNNNNNNNNN
-S	2027-11-02	0	5356	sfondo_deserto_notturno_binario.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:notte|nu:1
-S	2027-11-02	30	5357	tweety_cloudy_night.png	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:notte|nu:1
-S	2027-11-02	60	5358	shooting_star.png	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:notte|nu:1
-S	2027-11-02	90	5359	halloween_personaggi_mostri_cimitero.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:notte
+S	2027-11-02	0	5356	daffy_cemetery.png	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:notte|nu:1
+S	2027-11-02	30	5357	daffy_cemetery.png	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:notte|nu:1
+S	2027-11-02	60	5358	daffy_cemetery.png	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:notte|nu:1
+S	2027-11-02	90	5359	duck_tracy.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:notte
 S	2027-11-02	120	2992	marv_space_extended2.jpg	23:00|dawn -20m|notte||all|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:notte
 S	2027-11-02	142	2993	cloudy_night_house.jpg	23:00|dawn -20m|notte||all|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:notte|nu:1
 S	2027-11-02	243	2994	bugs_daffy_bar_notte.jpg	23:00|dawn -20m|notte||all|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:notte
@@ -16110,7 +16110,7 @@ S	2027-11-02	394	1340	Daffy and Porky/porky_camera_daffy_vasca.jpg	sunrise|sunri
 S	2027-11-02	454	1341	line_up.jpg	sunrise|sunrise +2h|alba,lavoro|crepuscolo,mattino,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:alba
 S	2027-11-02	514	3047	daffy_cartello_duck_xing.jpg	sunrise + 2h|13:00|jolly,lavoro,mattino|crepuscolo,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:mattino
 S	2027-11-02	581	3048	daffy_artwork_paint.jpg	sunrise + 2h|13:00|jolly,lavoro,mattino|crepuscolo,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:mattino
-S	2027-11-02	600	670	Daffy and Porky/daffy_gum_vampire.jpg	10:00|11:00|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:mattino
+S	2027-11-02	600	670	gossamer_art.jpg	10:00|11:00|horror|crepuscolo,notte,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:mattino
 S	2027-11-02	660	3049	bugs_daffy_rabbit_season.jpg	sunrise + 2h|13:00|jolly,lavoro,mattino|crepuscolo,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:mattino
 S	2027-11-02	714	3050	Silvestro_balzo.png	sunrise + 2h|13:00|jolly,lavoro,mattino|crepuscolo,notte,pomeriggio,pranzo,sera,smart,svago,tramonto,weekend|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:mattino
 S	2027-11-02	780	670	looney_Lunchbreak_building_b&w.jpg	13:00|14:00|pranzo|smart|all|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:pranzo
@@ -16119,18 +16119,18 @@ S	2027-11-02	900	2005	daffy_porky_mummy.jpg	15:00|sunset-58|horror|crepuscolo,no
 S	2027-11-02	960	2087	robin_hood_friar_porky.jpeg	15:00|sunset -50m|lavoro,pomeriggio,sport|alba,crepuscolo,mattino,notte,pranzo,sera,smart,svago,tramonto|any|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:pomeriggio
 S	2027-11-02	968	311	daffy_elmer_bugs_foresta_stagione_caccia.jpg	sunset - 58m|min(sunset +2 m, 18:00)|tramonto|alba,crepuscolo,mattino,notte,pomeriggio,pranzo,sera,smart,svago,weekend|all|se:capodanno,compleanno,estate,horror,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Autunno|m:nuvoloso|mo:tramonto
 S	2027-11-02	1006	670	Daffy and Porky/daffy_porky_petunia_ombre_alieni_tenda.jpg	dusk -40m|dusk +2m|crepuscolo,horror||all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:crepuscolo
-S	2027-11-02	1048	3857	Looney Tunes Sports/daffy_bugs_golf_esplosivo_bunker.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:crepuscolo
-S	2027-11-02	1056	3857	library_horror.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:sera
-S	2027-11-02	1101	3858	gossamer_art.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:sera
-S	2027-11-02	1154	3859	personaggi_finestra_ombra_mostro.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:sera
-S	2027-11-02	1207	3860	sylvester_slazlo.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:sera
-S	2027-11-02	1260	670	duck_tracy.jpg	21:00|22:00|horror,spettacolo||all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso
+S	2027-11-02	1048	3857	library_horror.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:crepuscolo
+S	2027-11-02	1056	3857	halloween_personaggi_mostri_cimitero.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:sera
+S	2027-11-02	1101	3858	personaggi_finestra_ombra_mostro.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:sera
+S	2027-11-02	1154	3859	marvin_duck_dodgers_alien.jpg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:sera
+S	2027-11-02	1207	3860	marvin_gossamer_gun.jpeg	dusk +2m|21:00|horror|alba,mattino,notte,pomeriggio,pranzo|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:sera
+S	2027-11-02	1260	670	Gossamer_movie.png	21:00|22:00|horror,spettacolo||all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso
 S	2027-11-02	1320	5360	hazel_with_project.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso
 S	2027-11-02	1350	5361	backrooms_daffy_bugs_gossamer.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso
 S	2027-11-02	1380	5362	titti_zucca.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:notte
-S	2027-11-02	1410	5363	daffy_cemetery.png	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:notte
-H	2027-11-02	0	sfondo_deserto_notturno_binario.jpg
-H	2027-11-02	1	shooting_star.png
+S	2027-11-02	1410	5363	porky_sylvester_scaredy.jpg	22:00|2:00|horror|alba,crepuscolo,mattino,pomeriggio,pranzo,sera,tramonto|all|se:capodanno,compleanno,estate,inverno,natale,pasqua,primavera,sanValentino|v:natale,pasqua,sanValentino|s:Halloween|m:nuvoloso|mo:notte
+H	2027-11-02	0	daffy_cemetery.png
+H	2027-11-02	1	daffy_cemetery.png
 H	2027-11-02	2	marv_space_extended2.jpg
 H	2027-11-02	3	cloudy_night_house.jpg
 H	2027-11-02	4	cloudy_night_house.jpg
@@ -16139,7 +16139,7 @@ H	2027-11-02	6	tutti_i_personaggi_poster.jpg
 H	2027-11-02	7	Daffy and Porky/porky_camera_daffy_vasca.jpg
 H	2027-11-02	8	line_up.jpg
 H	2027-11-02	9	daffy_cartello_duck_xing.jpg
-H	2027-11-02	10	Daffy and Porky/daffy_gum_vampire.jpg
+H	2027-11-02	10	gossamer_art.jpg
 H	2027-11-02	11	bugs_daffy_rabbit_season.jpg
 H	2027-11-02	12	Silvestro_balzo.png
 H	2027-11-02	13	looney_Lunchbreak_building_b&w.jpg
@@ -16147,10 +16147,10 @@ H	2027-11-02	14	willy_fisarmonica_acme.png
 H	2027-11-02	15	daffy_porky_mummy.jpg
 H	2027-11-02	16	robin_hood_friar_porky.jpeg
 H	2027-11-02	17	Daffy and Porky/daffy_porky_petunia_ombre_alieni_tenda.jpg
-H	2027-11-02	18	library_horror.jpg
-H	2027-11-02	19	gossamer_art.jpg
-H	2027-11-02	20	personaggi_finestra_ombra_mostro.jpg
-H	2027-11-02	21	duck_tracy.jpg
+H	2027-11-02	18	halloween_personaggi_mostri_cimitero.jpg
+H	2027-11-02	19	personaggi_finestra_ombra_mostro.jpg
+H	2027-11-02	20	marvin_duck_dodgers_alien.jpg
+H	2027-11-02	21	Gossamer_movie.png
 H	2027-11-02	22	hazel_with_project.jpg
 H	2027-11-02	23	titti_zucca.jpg
 M	2027-11-03	AAAAAAAAAAAAAAATTTTTTPPP
