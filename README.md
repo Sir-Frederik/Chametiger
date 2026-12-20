@@ -1,8 +1,8 @@
 # 🦎 Chametiger
 
-**v4.13.0** — 20 dicembre 2026
+**v4.13.1** — 20 dicembre 2026
 
-> **Eventi prima del meteo (4.13.0, app 1.8):** con nuvole o pioggia, nelle fasce di un evento entrano solo le immagini coi suoi tag, e il meteo sceglie fra quelle: a Natale escono le immagini `natale` con `nuvole` o `pioggia`, e non più una qualunque immagine di nuvole col momento giusto. Vale per tutti gli eventi, Halloween compreso. Aggiorna insieme i PC e il telefono. Vedi [Meteo](#meteo).
+> **Eventi prima del meteo (4.13.1, app 1.9):** con nuvole o pioggia, nelle fasce di un evento escono prima le immagini coi suoi tag: a Natale prima le `natale` con `nuvole` o `pioggia`. Le immagini del tempo senza i tag dell'evento escono solo quando quelle dell'evento sono già uscite oggi. Vale per tutti gli eventi, Halloween compreso. Aggiorna insieme i PC e il telefono. Vedi [Meteo](#meteo).
 
 > **Meteo scaricato prima dell'ora (4.12.2, app 1.7):** le previsioni si scaricano 5 minuti prima dell'ora (con 3 ore alle 11:55, 14:55...) e non 5 minuti dopo, così all'inizio dell'ora nuova lo sfondo usa già la previsione nuova e non cambia due volte. Aggiorna insieme i PC e il telefono, che devono scaricare agli stessi orari. Vedi [Meteo](#meteo).
 
@@ -543,7 +543,7 @@ Come `prefer` con `prefer_min`, il meteo **restringe** il pool della fascia solo
 
 Le esclusioni restano (i momenti per insieme, il resto secco). Il resto della libreria, e le immagini di pioggia col bel tempo o senza previsioni, seguono le regole di sempre.
 
-**Eventi prima del meteo.** Nelle fasce degli eventi questo non vale: con nuvole o pioggia entrano solo le immagini con uno dei `tags` dell'evento, e il meteo sceglie fra quelle (la pioggia restringe alle `natale` + `pioggia` se ce ne sono almeno `minimo`, il nuvoloso aggiunge le `natale` + `nuvole` e nelle prime ore le fa passare avanti). Prima nella fascia `crepuscolo + natale`, col nuvoloso, entrava ogni immagine `nuvole` + `crepuscolo` anche senza `natale`, e spesso vinceva. Senza abbastanza immagini dell'evento col tempo giusto escono le altre immagini dell'evento: negli eventi con poche immagini (compleanni, Pasqua) col brutto tempo si ripetono quanto col sereno. Le fasce degli strati sotto, nelle ore che l'evento non copre, restano come sono.
+**Eventi prima del meteo.** Nelle fasce degli eventi le immagini con uno dei `tags` dell'evento passano avanti. Con la pioggia, se il meteo restringe il pool, escono prima le `natale` + `pioggia`, poi, quando sono uscite tutte oggi, le altre immagini di pioggia col momento della fascia. Nelle prime ore nuvolose (priorità delle nuvole) prima le `natale` + `nuvole`, poi le altre `nuvole`. Nelle ore nuvolose dopo le prime il pool è misto, ma le immagini di Natale vengono tutte prima di quelle `nuvole` senza `natale`. Prima nella fascia `crepuscolo + natale`, col nuvoloso, un'immagine `nuvole` + `crepuscolo` senza `natale` poteva uscire subito, e spesso vinceva. Gli eventi senza immagini di pioggia (compleanni, Pasqua, Capodanno) con la pioggia mostrano subito le immagini di pioggia, come prima. Le fasce degli strati sotto, nelle ore che l'evento non copre, restano come sono.
 
 Il meteo è l'**ultimo setaccio**: sceglie fra le immagini che fascia, stagione, evento e veto hanno già ammesso, e non ne aggiunge. A Natale, col temporale, la sera escono le immagini `natale` con `temporale`; un'immagine `estate + temporale` o `horror + temporale` resta fuori come sempre. Per vedere la pioggia in ogni momento della giornata servono quindi almeno due immagini `pioggia` per fascia: di mattina, di pomeriggio, di sera…
 

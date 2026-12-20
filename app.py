@@ -485,9 +485,10 @@ def patch_rule(rule: dict, strato: dict | None, config: dict) -> dict:
         patched["veto"] = sorted(strato["veto"])
 
     # Gli eventi vengono prima del meteo: col brutto tempo nelle loro fasce
-    # entrano solo le loro immagini, e il meteo sceglie fra quelle. Prima una
-    # qualunque immagine di nuvole o di pioggia col momento giusto entrava e
-    # spesso vinceva su quelle di Natale.
+    # escono prima le loro immagini, e solo quando sono uscite tutte quelle
+    # del tempo senza i loro tag (vedi _prima_la_festa). Prima una qualunque
+    # immagine di nuvole o di pioggia col momento giusto spesso vinceva su
+    # quelle di Natale.
     if strato.get("tipo") == "evento":
         propri = set()
         for period in strato["periodi"]:
@@ -548,10 +549,9 @@ def image_matches_rule(image_tags, rule: dict) -> bool:
     fascia richiede, purche' abbia uno dei suoi `momenti` (vedi _momenti_meteo);
     lo stesso col nuvoloso per le immagini `nuvole`:
     alle 10 del venerdi' la fascia jolly/sport prende le immagini di pioggia
-    del mattino. Nelle fasce degli eventi invece entrano col tempo solo le
-    immagini coi tag dell'evento (`meteo_con`, da patch_rule): le sue fasce
-    restano sue, e il meteo sceglie fra quelle di nuvole o di pioggia del
-    Natale.
+    del mattino. Vale anche nelle fasce degli eventi, ma li' le immagini coi
+    tag dell'evento (`meteo_con`, da patch_rule) passano avanti: quelle del
+    tempo senza i suoi tag escono solo dopo (vedi _prima_la_festa).
     """
     tags = set(image_tags or [])
 
@@ -585,8 +585,6 @@ def image_matches_rule(image_tags, rule: dict) -> bool:
         entra = bool(tags & _TAG_METEO)
     else:
         entra = stato == meteo.NUVOLOSO and _TAG_NUVOLE in tags
-    if rule.get("meteo_con") and not tags & set(rule["meteo_con"]):
-        return False
     return entra and bool(tags & set(rule.get("momenti") or ()))
 
 
@@ -1410,6 +1408,36 @@ def _universi(config: dict, giorno: date) -> dict[str, set[str]]:
     return _universi_cache[chiave]
 
 
+def _della_festa(rule: dict) -> set[str] | None:
+    """
+    Col brutto tempo, nella fascia di un evento, i suoi tag (`meteo_con`).
+    None fuori dagli eventi o col sereno.
+    """
+    propri = set(rule.get("meteo_con") or ())
+    if not propri or rule.get("meteo") not in _STATI_METEO:
+        return None
+    return propri
+
+
+def _prima_la_festa(config: dict, rule: dict, ordine: list[str]) -> list[str]:
+    """
+    L'ordine di ricerca con davanti le immagini dell'evento, ognuna nel suo
+    ordine di mazzo. Col brutto tempo, nelle fasce di un evento, escono prima
+    quelle (di Natale con pioggia o nuvole, se il meteo ha ristretto il pool),
+    e quelle del tempo senza i suoi tag solo quando le sue sono gia' uscite
+    oggi. Fuori dagli eventi, o col sereno, l'ordine non cambia.
+    """
+    propri = _della_festa(rule)
+    if propri is None:
+        return ordine
+    library = config.get("image_library", {})
+    sue = [c for c in ordine if propri & set(library.get(c) or [])]
+    if not sue or len(sue) == len(ordine):
+        return ordine
+    resto = set(sue)
+    return sue + [c for c in ordine if c not in resto]
+
+
 def _ricerca_finestra(
     config: dict,
     universi: dict[str, set[str]],
@@ -1451,7 +1479,7 @@ def _ricerca_finestra(
         mazzo, pos = _giro_di(list(pool), ingresso, sig, ordinale)
         ordine = _ordine_di_ricerca(mazzo, pos)
         visti = set(ordine)
-        return ordine + [c for c in pool if c not in visti]
+        return _prima_la_festa(config, rule, ordine + [c for c in pool if c not in visti])
 
     chiave = _chiave_fascia(rule)
     universo = universi.get(chiave, set())
@@ -1495,7 +1523,7 @@ def _ricerca_finestra(
     altre.sort(key=lambda c: -_distanza_gruppi(_gruppo_immagine(c), gruppo))
     ordine += altre
     visti.update(altre)
-    return ordine + [c for c in pool if c not in visti]
+    return _prima_la_festa(config, rule, ordine + [c for c in pool if c not in visti])
 
 
 def _copre(start: int, end: int, minuto: int) -> bool:
@@ -1731,6 +1759,17 @@ def _sequenza(
         # non in queste, e lasciava libera sempre la stessa.
         if rule.get("nuvole"):
             scelta = ricerca[0]
+            # In un evento: le sue immagini di nuvole finche' non sono uscite
+            # tutte oggi, poi le altre di nuvole nell'ordine del loro mazzo
+            propri = _della_festa(rule)
+            if propri is not None:
+                library = config.get("image_library", {})
+                sue = [c for c in ricerca if propri & set(library.get(c) or [])]
+                if sue:
+                    altre = [c for c in ricerca if c not in set(sue)]
+                    scelta = next((c for c in sue if c not in usate), None) or (
+                        altre[0] if altre else ricerca[0]
+                    )
         else:
             scelta = next((c for c in ricerca if c not in usate), None) or next(
                 (c for c in ricerca if c not in proprie), ricerca[0]
