@@ -170,7 +170,7 @@ class Motore(
             r = r.copy(seasonExclude = vietate.ordinate(), seasonal = vocabolario.ordinate())
         }
         if (strato.veto.isNotEmpty()) r = r.copy(veto = strato.veto.ordinate())
-        // Gli eventi vengono prima del meteo: col tempo entrano solo le loro immagini
+        // Gli eventi vengono prima del meteo: col tempo escono prima le loro immagini
         if (strato.tipo == "evento") {
             val propri = strato.periodi.flatMapTo(mutableSetOf()) { it.tags }
             if (propri.isNotEmpty()) r = r.copy(meteoCon = propri.ordinate())
@@ -217,12 +217,12 @@ class Motore(
 
         // Quando piove, un'immagine di pioggia entra anche senza i tag della
         // fascia, purche' abbia uno dei suoi momenti (lo stesso col nuvoloso per
-        // le immagini di nuvole). In quelle degli eventi solo se e' dell'evento
+        // le immagini di nuvole). In quelle degli eventi passano avanti le sue
+        // (vedi primaLaFesta)
         val entra = when {
             regola.meteo?.piove == true -> tags.any { it in TAG_METEO }
             else -> regola.meteo == StatoMeteo.NUVOLOSO && TAG_NUVOLE in tags
         }
-        if (regola.meteoCon.isNotEmpty() && tags.none { it in regola.meteoCon }) return false
         return entra && tags.any { it in regola.momenti }
     }
 
@@ -611,7 +611,7 @@ class Motore(
             val (mazzo, pos) = giroDi(pool, ingresso, firma, ordinale)
             val ordine = ordineDiRicerca(mazzo, pos)
             val visti = ordine.toSet()
-            return ordine + pool.filter { it !in visti }
+            return primaLaFesta(regola, ordine + pool.filter { it !in visti })
         }
         val chiave = chiaveFascia(regola)
         val universo = universi(giorno)[chiave].orEmpty()
@@ -642,7 +642,29 @@ class Motore(
             .sortedByDescending { distanzaGruppi(gruppoImmagine(it), gruppo) }
         ordine += altre
         visti += altre
-        return ordine + pool.filter { it !in visti }
+        return primaLaFesta(regola, ordine + pool.filter { it !in visti })
+    }
+
+    /** _della_festa: col brutto tempo, nella fascia di un evento, i suoi tag. */
+    private fun dellaFesta(regola: Regola): Set<String>? {
+        if (regola.meteoCon.isEmpty() || regola.meteo?.colTempo != true) return null
+        return regola.meteoCon.toSet()
+    }
+
+    /** Se l'immagine ha uno dei tag dell'evento. */
+    private fun ePropria(img: String, propri: Set<String>) = config.libreria[img].orEmpty().any { it in propri }
+
+    /**
+     * _prima_la_festa: l'ordine di ricerca con davanti le immagini dell'evento,
+     * ognuna nel suo ordine di mazzo. Quelle del tempo senza i suoi tag escono
+     * solo quando le sue sono gia' uscite oggi.
+     */
+    private fun primaLaFesta(regola: Regola, ordine: List<String>): List<String> {
+        val propri = dellaFesta(regola) ?: return ordine
+        val sue = ordine.filter { ePropria(it, propri) }
+        if (sue.isEmpty() || sue.size == ordine.size) return ordine
+        val resto = sue.toSet()
+        return sue + ordine.filter { it !in resto }
     }
 
     // ── Priorita' ────────────────────────────────────────────────────────────
@@ -856,8 +878,17 @@ class Motore(
             // giorni misti le "uscite" sono quelle della giornata di riferimento,
             // che le nuvole le ha date nelle sue prime ore, non in queste.
             val ricerca = ricercaFinestra(giorno, regola, firma, pool, ordinale)
+            val propri = dellaFesta(regola)
             val scelta = if (regola.nuvole) {
-                ricerca[0]
+                // In un evento: le sue immagini di nuvole finche' non sono uscite
+                // tutte oggi, poi le altre di nuvole nell'ordine del loro mazzo
+                val sue = if (propri != null) ricerca.filter { ePropria(it, propri) } else emptyList()
+                if (sue.isEmpty()) {
+                    ricerca[0]
+                } else {
+                    val altre = ricerca.filter { it !in sue.toSet() }
+                    sue.firstOrNull { it !in usate } ?: altre.firstOrNull() ?: ricerca[0]
+                }
             } else {
                 ricerca.firstOrNull { it !in usate } ?: ricerca.firstOrNull { it !in proprie } ?: ricerca[0]
             }

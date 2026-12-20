@@ -4411,8 +4411,8 @@ class PeriodDialog(tk.Toplevel):
                 "nelle ore che le fasce non coprono si scende allo strato sotto, fino alla\n"
                 "stagione, coi divieti di quello strato. Un evento senza fasce proprie\n"
                 "quindi non cambia niente. Fra due eventi sovrapposti sta sopra il piu' corto.\n"
-                "L'evento viene prima del meteo: con nuvole o pioggia nelle sue fasce entrano\n"
-                "solo immagini coi suoi tag, e il meteo sceglie fra quelle.\n"
+                "L'evento viene prima del meteo: con nuvole o pioggia nelle sue fasce escono\n"
+                "prima le immagini coi suoi tag, poi quelle del tempo senza.\n"
             )
         else:
             spiegazione = (
