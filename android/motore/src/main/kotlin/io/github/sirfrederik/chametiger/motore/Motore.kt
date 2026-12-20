@@ -170,6 +170,11 @@ class Motore(
             r = r.copy(seasonExclude = vietate.ordinate(), seasonal = vocabolario.ordinate())
         }
         if (strato.veto.isNotEmpty()) r = r.copy(veto = strato.veto.ordinate())
+        // Gli eventi vengono prima del meteo: col tempo entrano solo le loro immagini
+        if (strato.tipo == "evento") {
+            val propri = strato.periodi.flatMapTo(mutableSetOf()) { it.tags }
+            if (propri.isNotEmpty()) r = r.copy(meteoCon = propri.ordinate())
+        }
 
         val richiesti = strato.periodi.flatMap { it.require }
         val preferiti = regola.prefer + strato.periodi.flatMap { it.prefer }
@@ -211,12 +216,13 @@ class Motore(
         }
 
         // Quando piove, un'immagine di pioggia entra anche senza i tag della
-        // fascia, purche' abbia uno dei suoi momenti: anche in quelle degli eventi
-        // lo stesso col nuvoloso per le immagini di nuvole
+        // fascia, purche' abbia uno dei suoi momenti (lo stesso col nuvoloso per
+        // le immagini di nuvole). In quelle degli eventi solo se e' dell'evento
         val entra = when {
             regola.meteo?.piove == true -> tags.any { it in TAG_METEO }
             else -> regola.meteo == StatoMeteo.NUVOLOSO && TAG_NUVOLE in tags
         }
+        if (regola.meteoCon.isNotEmpty() && tags.none { it in regola.meteoCon }) return false
         return entra && tags.any { it in regola.momenti }
     }
 

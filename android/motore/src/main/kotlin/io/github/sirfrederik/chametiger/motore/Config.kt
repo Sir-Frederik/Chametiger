@@ -70,6 +70,8 @@ data class Regola(
     val momenti: List<String> = emptyList(),
     /** La priorita' delle nuvole: la finestra pesca solo fra le immagini TAG_NUVOLE. */
     val nuvole: Boolean = false,
+    /** meteo_con: col tempo entrano solo le immagini con uno di questi tag (i tag dell'evento). */
+    val meteoCon: List<String> = emptyList(),
 ) {
     val matchAny: Boolean get() = match == "any"
 }
