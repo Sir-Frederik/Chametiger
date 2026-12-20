@@ -70,6 +70,8 @@ data class Regola(
     val momenti: List<String> = emptyList(),
     /** La priorita' delle nuvole: la finestra pesca solo fra le immagini TAG_NUVOLE. */
     val nuvole: Boolean = false,
+    /** meteo_con: col tempo entrano solo le immagini con uno di questi tag (evento prima_del_meteo). */
+    val meteoCon: List<String> = emptyList(),
 ) {
     val matchAny: Boolean get() = match == "any"
 }
@@ -94,6 +96,8 @@ data class Periodo(
     val prefer: List<String>,
     val preferMin: Int,
     val regole: RegoleCasuali,
+    /** prima_del_meteo: nelle fasce dell'evento il tempo sceglie solo fra le sue immagini. */
+    val primaDelMeteo: Boolean = false,
 )
 
 data class Config(
@@ -264,6 +268,7 @@ data class Config(
             // int(period.get("prefer_min") or 0)
             preferMin = p["prefer_min"]?.takeIf { pyBool(it) }?.let { pyIntOf(it) } ?: 0,
             regole = regoleCasuali(p["random_rules"]),
+            primaDelMeteo = p["prima_del_meteo"]?.let { pyBool(it) } ?: false,
         )
 
         private fun regoleCasuali(e: JsonElement?): RegoleCasuali {

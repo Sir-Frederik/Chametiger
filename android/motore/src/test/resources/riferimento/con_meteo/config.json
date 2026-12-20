@@ -3276,7 +3276,8 @@
       ],
       "veto": [
         "horror"
-      ]
+      ],
+      "prima_del_meteo": true
     },
     {
       "random_rules": {

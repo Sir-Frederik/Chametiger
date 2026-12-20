@@ -1,6 +1,8 @@
 # 🦎 Chametiger
 
-**v4.12.2** — 18 dicembre 2026
+**v4.13.0** — 20 dicembre 2026
+
+> **Eventi prima del meteo (4.13.0, app 1.8):** un evento può avere `"prima_del_meteo": true` (nell'editor la casella **Prima del meteo** dell'evento). Con nuvole o pioggia, nelle sue fasce entrano solo le immagini coi suoi tag, e il meteo sceglie fra quelle: a Natale escono le immagini `natale` con `nuvole` o `pioggia`, e non più una qualunque immagine di nuvole col momento giusto. Aggiorna insieme i PC e il telefono. Vedi [Meteo](#meteo).
 
 > **Meteo scaricato prima dell'ora (4.12.2, app 1.7):** le previsioni si scaricano 5 minuti prima dell'ora (con 3 ore alle 11:55, 14:55...) e non 5 minuti dopo, così all'inizio dell'ora nuova lo sfondo usa già la previsione nuova e non cambia due volte. Aggiorna insieme i PC e il telefono, che devono scaricare agli stessi orari. Vedi [Meteo](#meteo).
 
@@ -434,6 +436,7 @@ Due livelli di periodi, entrambi intervalli di date che si ripetono ogni anno:
 | `prefer`       | Tag preferiti: il pool si restringe a quelli solo se ne resta abbastanza                                                                                |
 | `prefer_min`   | Soglia di `prefer`. Senza, con pochi tag preferiti la fascia resta fissa                                                                                |
 | `require`      | Tag obbligatori, si sommano all'`include` (in AND). Raro                                                                                                |
+| `prima_del_meteo` | Solo eventi. `true`: con nuvole o pioggia nelle sue fasce entrano solo immagini coi suoi tag (vedi [Meteo](#meteo))                                  |
 
 ### Feste mobili
 
@@ -539,7 +542,9 @@ Come `prefer` con `prefer_min`, il meteo **restringe** il pool della fascia solo
 - il momento è il tag orario che la fascia richiede (`pranzo`, `tramonto`…);
 - se non ne richiede, è quello della prima fascia sotto di lei che copre la stessa ora: alle 10 del venerdì la feriale 10–13, cioè `mattino`. Gli orari non sono scritti nel codice: li dicono le tue regole.
 
-Le esclusioni restano (i momenti per insieme, il resto secco), e restano obbligatori i tag di **evento** richiesti in AND: nella fascia `crepuscolo + natale` un'immagine di pioggia deve avere anche `natale`, così la pioggia non porta via il Natale. Il resto della libreria, e le immagini di pioggia col bel tempo o senza previsioni, seguono le regole di sempre.
+Le esclusioni restano (i momenti per insieme, il resto secco). Il resto della libreria, e le immagini di pioggia col bel tempo o senza previsioni, seguono le regole di sempre.
+
+**Eventi prima del meteo.** Di norma questo vale anche nelle fasce degli eventi: nella fascia `crepuscolo + natale`, col nuvoloso, entra ogni immagine `nuvole` + `crepuscolo`, anche senza `natale`, e spesso vince. Un evento con `"prima_del_meteo": true` (casella **Prima del meteo** nell'editor dell'evento) lo impedisce: con nuvole o pioggia nelle sue fasce entrano solo le immagini con uno dei suoi `tags`, e il meteo sceglie fra quelle (la pioggia restringe alle `natale` + `pioggia` se ce ne sono almeno `minimo`, il nuvoloso aggiunge le `natale` + `nuvole` e nelle prime ore le fa passare avanti). Senza abbastanza immagini dell'evento col tempo giusto, escono le altre immagini dell'evento. Le fasce degli strati sotto, nelle ore che l'evento non copre, restano come sono.
 
 Il meteo è l'**ultimo setaccio**: sceglie fra le immagini che fascia, stagione, evento e veto hanno già ammesso, e non ne aggiunge. A Natale, col temporale, la sera escono le immagini `natale` con `temporale`; un'immagine `estate + temporale` o `horror + temporale` resta fuori come sempre. Per vedere la pioggia in ogni momento della giornata servono quindi almeno due immagini `pioggia` per fascia: di mattina, di pomeriggio, di sera…
 

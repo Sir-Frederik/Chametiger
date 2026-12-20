@@ -170,6 +170,11 @@ class Motore(
             r = r.copy(seasonExclude = vietate.ordinate(), seasonal = vocabolario.ordinate())
         }
         if (strato.veto.isNotEmpty()) r = r.copy(veto = strato.veto.ordinate())
+        // Un evento prima del meteo (Natale): col tempo entrano solo le sue immagini
+        if (strato.tipo == "evento") {
+            val propri = strato.periodi.filter { it.primaDelMeteo }.flatMapTo(mutableSetOf()) { it.tags }
+            if (propri.isNotEmpty()) r = r.copy(meteoCon = propri.ordinate())
+        }
 
         val richiesti = strato.periodi.flatMap { it.require }
         val preferiti = regola.prefer + strato.periodi.flatMap { it.prefer }
@@ -217,6 +222,7 @@ class Motore(
             regola.meteo?.piove == true -> tags.any { it in TAG_METEO }
             else -> regola.meteo == StatoMeteo.NUVOLOSO && TAG_NUVOLE in tags
         }
+        if (regola.meteoCon.isNotEmpty() && tags.none { it in regola.meteoCon }) return false
         return entra && tags.any { it in regola.momenti }
     }
 
