@@ -138,7 +138,7 @@ def stato_da_simbolo(simbolo: str) -> str:
     if "thunder" in s:
         return TEMPORALE
     if "rain" in s or "sleet" in s:
-        return NUVOLOSO if s.startswith("light") else PIOGGIA
+        return  PIOGGIA
     return NUVOLOSO if s == "cloudy" else ASCIUTTO
 
 

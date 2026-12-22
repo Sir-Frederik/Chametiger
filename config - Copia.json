@@ -1,8 +1,36 @@
 {
   "base_path": "G:/Altri computer/Asus/Temi/Looney tunes",
-  "path_map": {"FedericoAsus": "C:/Users/Asus/Pictures/Temi/Looney tunes", "Federico": "G:/Altri computer/Asus/Temi/Looney tunes"},
+  "path_map": { "FedericoAsus": "C:/Users/Asus/Pictures/Temi/Looney tunes", "Federico": "G:/Altri computer/Asus/Temi/Looney tunes" },
   "check_interval_minutes": 7,
-  "tags": ["alba", "mattino", "pranzo", "pomeriggio", "tramonto", "crepuscolo", "sera", "spettacolo", "notte", "lavoro", "smart", "weekend", "svago", "sport", "primavera", "estate", "autunno", "inverno", "pioggia", "temporale", "natale", "capodanno", "sanValentino", "pasqua", "compleanno", "horror", "jolly"],
+  "tags": [
+    "alba",
+    "mattino",
+    "pranzo",
+    "pomeriggio",
+    "tramonto",
+    "crepuscolo",
+    "sera",
+    "spettacolo",
+    "notte",
+    "lavoro",
+    "smart",
+    "weekend",
+    "svago",
+    "sport",
+    "primavera",
+    "estate",
+    "autunno",
+    "inverno",
+    "pioggia",
+    "temporale",
+    "natale",
+    "capodanno",
+    "sanValentino",
+    "pasqua",
+    "compleanno",
+    "horror",
+    "jolly"
+  ],
   "image_library": {
     "bugs_daffy_sylvester_fuga_halloween.jpg": ["horror", "notte", "sera", "crepuscolo"],
     "sylvester_tweety_nido.jpg": ["crepuscolo"],
@@ -533,7 +561,7 @@
         "match": "any",
         "rotate_minutes": 60
       },
-      {"from": "23:00", "to": "dawn -20m", "include": ["notte"], "exclude": [], "match": "all", "rotate_minutes": 90}
+      { "from": "23:00", "to": "dawn -20m", "include": ["notte"], "exclude": [], "match": "all", "rotate_minutes": 90 }
     ],
     "weekend": [
       {
@@ -611,7 +639,7 @@
           "match": "any",
           "rotate_minutes": 60
         },
-        {"from": "13:00", "to": "14:00", "include": ["pranzo"], "exclude": [], "match": "all", "rotate_minutes": 60},
+        { "from": "13:00", "to": "14:00", "include": ["pranzo"], "exclude": [], "match": "all", "rotate_minutes": 60 },
         {
           "from": "14:00",
           "to": "sunset -58m",
@@ -648,7 +676,7 @@
           "match": "any",
           "rotate_minutes": 60
         },
-        {"from": "13:00", "to": "14:00", "include": ["pranzo"], "exclude": [], "match": "all", "rotate_minutes": 60},
+        { "from": "13:00", "to": "14:00", "include": ["pranzo"], "exclude": [], "match": "all", "rotate_minutes": 60 },
         {
           "from": "14:00",
           "to": "sunset -58m",
@@ -693,12 +721,12 @@
   "theme": "dark",
   "latitude": 40.8196,
   "longitude": 14.347,
-  "meteo": {"attivo": true, "aggiorna_ore": 3, "minimo": 2},
+  "meteo": { "attivo": true, "aggiorna_ore": 3, "minimo": 2 },
   "seasons": [
-    {"name": "Inverno", "from": "11-24", "to": "03-7", "tags": ["inverno"]},
-    {"name": "Primavera", "from": "02-22", "to": "06-07", "tags": ["primavera"]},
-    {"name": "Estate", "from": "06-01", "to": "9-25", "tags": ["estate"]},
-    {"name": "Autunno", "from": "09-10", "to": "12-10", "tags": ["autunno"]}
+    { "name": "Inverno", "from": "11-24", "to": "03-7", "tags": ["inverno"] },
+    { "name": "Primavera", "from": "02-22", "to": "06-07", "tags": ["primavera"] },
+    { "name": "Estate", "from": "06-01", "to": "9-25", "tags": ["estate"] },
+    { "name": "Autunno", "from": "09-10", "to": "12-10", "tags": ["autunno"] }
   ],
   "events": [
     {
@@ -1020,10 +1048,10 @@
     }
   ],
   "position_map": {
-    "Federico-android": {"latitude": 40.85674, "longitude": 14.2835},
-    "FedericoAsus": {"latitude": 40.8196, "longitude": 14.347},
-    "Federico": {"latitude": 40.8518, "longitude": 14.2681},
-    "Federico_Lenovo": {"latitude": 40.8196, "longitude": 14.347}
+    "Federico-android": { "latitude": 40.85674, "longitude": 14.2835 },
+    "FedericoAsus": { "latitude": 40.8196, "longitude": 14.347 },
+    "Federico": { "latitude": 40.8518, "longitude": 14.2681 },
+    "Federico_Lenovo": { "latitude": 40.8196, "longitude": 14.347 }
   },
   "ingressi": {
     "palafitta_bidoni_notte.jpg": "2026-11-05",
@@ -1056,13 +1084,13 @@
     "Federico": {
       "enabled": true,
       "days": {
-        "monday": {"latitude": 40.8196, "longitude": 14.347, "name": "Portici"},
-        "tuesday": {"latitude": 40.8564, "longitude": 14.283437, "name": "Napoli"},
-        "wednesday": {"latitude": 40.8196, "longitude": 14.347, "name": "Portici"},
-        "thursday": {"latitude": 40.8564, "longitude": 14.283437, "name": "Napoli"},
-        "friday": {"latitude": 40.8564, "longitude": 14.283437, "name": "Napoli"},
-        "saturday": {"latitude": 40.8196, "longitude": 14.347, "name": "Portici"},
-        "sunday": {"latitude": 40.8196, "longitude": 14.347, "name": "Portici"}
+        "monday": { "latitude": 40.8192, "longitude": 14.3469, "name": "Portici" },
+        "tuesday": { "latitude": 40.8564, "longitude": 14.283437, "name": "Napoli" },
+        "wednesday": { "latitude": 40.8196, "longitude": 14.347, "name": "Portici" },
+        "thursday": { "latitude": 40.8564, "longitude": 14.283437, "name": "Napoli" },
+        "friday": { "latitude": 40.8564, "longitude": 14.283437, "name": "Napoli" },
+        "saturday": { "latitude": 40.8196, "longitude": 14.347, "name": "Portici" },
+        "sunday": { "latitude": 40.8196, "longitude": 14.347, "name": "Portici" }
       }
     }
   }

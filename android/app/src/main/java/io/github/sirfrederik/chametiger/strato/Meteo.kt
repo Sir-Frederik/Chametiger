@@ -107,7 +107,7 @@ fun statoDaSimbolo(simbolo: String): StatoMeteo {
     val s = simbolo.split("_")[0]
     return when {
         "thunder" in s -> StatoMeteo.TEMPORALE
-        "rain" in s || "sleet" in s -> if (s.startsWith("light")) StatoMeteo.NUVOLOSO else StatoMeteo.PIOGGIA
+        "rain" in s || "sleet" in s -> StatoMeteo.PIOGGIA
         s == "cloudy" -> StatoMeteo.NUVOLOSO
         else -> StatoMeteo.ASCIUTTO
     }

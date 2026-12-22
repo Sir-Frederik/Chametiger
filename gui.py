@@ -50,7 +50,7 @@ WEEKDAYS_ORDER = list(WEEKDAYS_IT.keys())
 # Le citta' pronte di Impostazioni -> Posizione e del calendario delle posizioni
 CITTA = {
     "Napoli": (40.856400, 14.283437),
-    "Portici": (40.8196, 14.3470),
+    "Portici": (40.8192, 14.3469),
     "Pescopagano": (41.0566, 13.9252),
     "Manduria": (40.4028, 17.6343),
     "Roma": (41.9028, 12.4964),
