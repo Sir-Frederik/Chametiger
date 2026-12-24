@@ -1,6 +1,8 @@
 # 🦎 Chametiger
 
-**v4.15.0** — 24 dicembre 2026
+**v4.16.0** — 24 dicembre 2026
+
+> **Fasce del periodo in schede (4.16.0, solo editor):** le fasce orarie di un evento o di una stagione non si aprono più in una seconda finestra. **Modifica** mostra una finestra sola con le schede **Generale**, **Fasce feriali**, **Fasce festive** e **Override giorno**, col numero di fasce accanto al nome; il pulsante **Fasce** apre la stessa finestra già sulle fasce. Anche a un periodo nuovo si possono dare subito le fasce. **OK** tiene tutto, **Annulla** scarta tutto.
 
 > **Giorni festivi personali (4.15.0, app 1.11):** in **Impostazioni → Generale → Giorni festivi personali...** si segnano a mano i giorni da trattare come festivi (ferie, compleanni), con un commento facoltativo. Valgono ogni anno, anche con le feste nazionali spente. **Le feste nazionali ora valgono anche dentro un evento:** il 25 dicembre usa le fasce Festivi di Natale, e non più quelle feriali con le immagini di lavoro. Aggiorna insieme i PC e il telefono: una versione vecchia in quei giorni mostrerebbe immagini diverse. Vedi [Festivi](#festivi).
 
@@ -440,7 +442,7 @@ Due livelli di periodi, entrambi intervalli di date che si ripetono ogni anno:
 | `from` / `to`  | `MM-GG`, **senza anno**: il periodo si ripete ogni anno. Se la fine precede l'inizio scavalca il capodanno. Per le feste mobili: `pasqua-5`, `pasqua+2` |
 | `tags`         | I tag del periodo: valgono solo nei suoi giorni                                                                                                         |
 | `veto`         | Tag vietati senza appello nei giorni del periodo: basta averne uno e l'immagine è fuori                                                                 |
-| `random_rules` | Fasce proprie, con la stessa forma di `random_rules`. Si editano col pulsante **Fasce**                                                                 |
+| `random_rules` | Fasce proprie, con la stessa forma di `random_rules`. Si editano nelle schede delle fasce del periodo                                                   |
 | `prefer`       | Tag preferiti: il pool si restringe a quelli solo se ne resta abbastanza                                                                                |
 | `prefer_min`   | Soglia di `prefer`. Senza, con pochi tag preferiti la fascia resta fissa                                                                                |
 | `require`      | Tag obbligatori, si sommano all'`include` (in AND). Raro                                                                                                |

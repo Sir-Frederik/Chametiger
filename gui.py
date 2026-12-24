@@ -3191,10 +3191,11 @@ class RandomRulesTab(tk.Frame):
 class RuleEditor(tk.Frame):
     """Lista di regole [{from, to, include, exclude, match, rotate_minutes}]."""
 
-    def __init__(self, parent, config_data: dict, path: list[str]):
+    def __init__(self, parent, config_data: dict, path: list[str], on_change=None):
         super().__init__(parent, bg=BG)
         self.config_data = config_data
         self.path = path
+        self.on_change = on_change  # chiamata a ogni ridisegno dell'elenco
         self._build()
 
     def _rules(self) -> list:
@@ -3263,6 +3264,8 @@ class RuleEditor(tk.Frame):
                     f"{r.get('rotate_minutes', 60)} min",
                 ),
             )
+        if self.on_change:
+            self.on_change()
 
     def _selected_index(self) -> int | None:
         sel = self._tree.selection()
@@ -3290,7 +3293,9 @@ class RuleEditor(tk.Frame):
         idx = self._selected_index()
         if idx is None:
             return
-        if messagebox.askyesno("Conferma", "Eliminare la regola selezionata?"):
+        if messagebox.askyesno(
+            "Conferma", "Eliminare la regola selezionata?", parent=self
+        ):
             self._rules().pop(idx)
             self.refresh_tree()
 
@@ -3316,7 +3321,9 @@ class RuleEditor(tk.Frame):
         """Quante immagini pesca ogni regola? Serve a scoprire le regole vuote."""
         rules = self._rules()
         if not rules:
-            messagebox.showinfo("Verifica", "Nessuna regola in questo elenco.")
+            messagebox.showinfo(
+                "Verifica", "Nessuna regola in questo elenco.", parent=self
+            )
             return
 
         library = self.config_data.get("image_library", {})
@@ -3695,8 +3702,14 @@ class RuleDialog(tk.Toplevel):
         )
         ttk.Button(bf, text="Annulla", command=self.destroy).pack(side="left")
 
+        # Aperto dalle schede di un periodo, il grab va restituito a quella
+        # finestra: da solo non torna, e l'elenco dei periodi sotto si potrebbe
+        # modificare alle sue spalle.
+        precedente = self.grab_current()
         self.grab_set()
         self.wait_window()
+        if precedente is not None and precedente.winfo_exists():
+            precedente.grab_set()
 
     def _aggiorna_risolti(self):
         """Mostra a che ora cadono oggi gli estremi scritti, ancore comprese."""
@@ -3884,12 +3897,18 @@ def conta_fasce(period: dict) -> int:
     return quante
 
 
-def etichetta_fasce(period: dict) -> str:
-    """'2 fasce proprie' / '1 fascia propria' / 'nessuna fascia propria'."""
-    n = conta_fasce(period)
-    if not n:
-        return "nessuna fascia propria"
-    return "1 fascia propria" if n == 1 else f"{n} fasce proprie"
+def senza_liste_vuote(regole: dict | None) -> dict:
+    """
+    Una copia di `random_rules` senza le liste vuote create per poterle
+    editare: un periodo senza fasce non deve portarsi dietro tre contenitori vuoti.
+    """
+    pulite = {}
+    for chiave, valore in (regole or {}).items():
+        if isinstance(valore, dict):
+            valore = {k: v for k, v in valore.items() if v}
+        if valore:
+            pulite[chiave] = copy.deepcopy(valore)
+    return pulite
 
 
 def giorno_anno(md: str) -> int | None:
@@ -4130,7 +4149,7 @@ class TabellaPeriodi(tk.Frame):
             self._periods().append(dlg.result)
             self._changed(len(self._periods()) - 1)
 
-    def _edit(self):
+    def _edit(self, scheda: str = "generale"):
         i = self._selected()
         if i is None:
             return
@@ -4138,26 +4157,23 @@ class TabellaPeriodi(tk.Frame):
             self,
             self.config_data,
             self.chiave,
-            f"Modifica {self._singolare}",
-            initial=self._periods()[i],
+            f"Modifica {self._singolare}: {self._periods()[i].get('name', '?')}",
             indice=i,
+            scheda=scheda,
         )
         if dlg.result:
             self._periods()[i] = dlg.result
-        # anche con Annulla: le fasce si scrivono subito e vanno ricontate
-        self._changed(i)
+            self._changed(i)
 
     def _edit_rules(self):
-        """Le fasce orarie proprie del periodo selezionato."""
-        i = self._selected()
-        if i is None:
+        """La stessa finestra di Modifica, aperta sulla scheda delle fasce."""
+        if self._selected() is None:
             messagebox.showinfo(
                 "Fasce",
                 f"Seleziona prima una riga fra le {TIPI_PERIODO[self.chiave][0].lower()}.",
             )
             return
-        PeriodRulesDialog(self, self.config_data, self.chiave, i)
-        self._changed(i)
+        self._edit("weekday")
 
     def _delete(self):
         i = self._selected()
@@ -4503,7 +4519,15 @@ class PeriodsTab(tk.Frame):
 
 
 class PeriodDialog(tk.Toplevel):
-    """Editor di una stagione o di un evento."""
+    """
+    Editor di una stagione o di un evento, tutto in una finestra: la scheda
+    Generale (nome, date, tag) e le schede delle sue fasce orarie, che hanno la
+    stessa forma di `random_rules` ma valgono solo nei giorni del periodo.
+
+    I RuleEditor scrivono dentro la config, quindi mentre la finestra e' aperta
+    si lavora sul periodo vero (uno nuovo ci entra come bozza). Alla chiusura la
+    config torna com'era: le modifiche passano solo da `result`, con OK.
+    """
 
     def __init__(
         self,
@@ -4511,27 +4535,86 @@ class PeriodDialog(tk.Toplevel):
         config_data: dict,
         chiave: str,
         title="Periodo",
-        initial=None,
         indice=None,
+        scheda="generale",
     ):
         super().__init__(parent)
         self.title(title)
-        self.resizable(False, False)
         self.configure(bg=BG)
         self.config_data = config_data
         self.chiave = chiave
         self.result: dict | None = None
-        self._initial = initial or {}
-        # Le fasce si scrivono nel periodo appena le tocchi, mentre nome, date e
-        # tag passano da `result` e si applicano solo con OK. Senza questa copia,
-        # Annulla lascerebbe a meta' il lavoro: dati vecchi e fasce nuove.
-        self.indice = indice
-        self._fasce_prima = copy.deepcopy(self._initial.get("random_rules"))
-        initial = self._initial
-        all_tags = config_data.get("tags", [])
-        evento = chiave == "events"
 
-        top = tk.Frame(self, bg=BG)
+        periodi = config_data.setdefault(chiave, [])
+        self._nuovo = indice is None
+        if self._nuovo:
+            indice = len(periodi)
+            periodi.append({})
+        self.indice = indice
+        self._originale = copy.deepcopy(periodi[indice])
+
+        # Le liste devono esistere prima dei RuleEditor, che ci puntano dentro
+        # per riferimento. Quelle rimaste vuote le toglie senza_liste_vuote().
+        regole = periodi[indice].setdefault("random_rules", {})
+        regole.setdefault("weekday", [])
+        regole.setdefault("weekend", [])
+        regole.setdefault("overrides", {})
+
+        # In fondo e prima delle schede: rimpicciolendo la finestra i pulsanti restano
+        bf = tk.Frame(self, bg=BG, pady=10)
+        bf.pack(side="bottom", fill="x", padx=14)
+        tk.Label(
+            bf,
+            text="Le modifiche finiscono su disco con Salva configurazione, "
+            "in fondo alla finestra principale.",
+            bg=BG,
+            fg=FG2,
+            font=("Segoe UI Italic", 8),
+        ).pack(side="left")
+        ttk.Button(bf, text="Annulla", command=self._annulla).pack(side="right")
+        ttk.Button(bf, text="OK", style="Accent.TButton", command=self._ok).pack(
+            side="right", padx=8
+        )
+
+        self._nb = ttk.Notebook(self)
+        self._nb.pack(fill="both", expand=True, padx=14, pady=(12, 0))
+        self._schede: dict[str, tk.Widget] = {}
+        for nome_scheda in ("generale", "weekday", "weekend", "overrides"):
+            self._schede[nome_scheda] = tk.Frame(self._nb, bg=BG)
+            self._nb.add(self._schede[nome_scheda])
+        self._nb.tab(self._schede["generale"], text="Generale")
+
+        self._build_generale(self._schede["generale"], self._originale)
+        for giorni in ("weekday", "weekend"):
+            self._spiega_fasce(self._schede[giorni])
+            self._editor_fasce(self._schede[giorni], [giorni]).pack(
+                fill="both", expand=True, padx=10, pady=(0, 10)
+            )
+        self._build_override(self._schede["overrides"])
+        self._conta_nelle_schede()
+
+        self._nb.select(self._schede[scheda])
+        self._nb.bind("<<NotebookTabChanged>>", lambda e: self._riporta_generale())
+        self.update_idletasks()
+        # Piu' larga del necessario: gli orari delle fasce si leggono per intero
+        self.geometry(f"{max(1020, self.winfo_reqwidth())}x{self.winfo_reqheight()}")
+        self.minsize(self.winfo_reqwidth(), 420)
+
+        self.protocol("WM_DELETE_WINDOW", self._annulla)
+        self.grab_set()
+        self.wait_window()
+        # Qui e non nei pulsanti: vale comunque la finestra si sia chiusa
+        self._ripristina()
+
+    def _build_generale(self, scheda: tk.Frame, initial: dict):
+        """Nome, date e tag del periodo."""
+        config_data, evento = self.config_data, self.chiave == "events"
+        for colonna in range(4):
+            scheda.columnconfigure(colonna, weight=1)
+        scheda.rowconfigure(4, weight=1)
+        all_tags = config_data.get("tags", [])
+
+        top = tk.Frame(scheda, bg=BG)
         top.grid(row=0, column=0, columnspan=4, sticky="w", padx=16, pady=(14, 2))
 
         tk.Label(top, text="Nome", bg=BG, fg=FG, font=("Segoe UI", 9)).pack(side="left")
@@ -4575,13 +4658,15 @@ class PeriodDialog(tk.Toplevel):
             font=("Segoe UI", 9),
         ).pack(side="left", padx=6)
 
-        self._date_lbl = tk.Label(self, bg=BG, fg=FG2, font=("Segoe UI", 9), anchor="w")
+        self._date_lbl = tk.Label(
+            scheda, bg=BG, fg=FG2, font=("Segoe UI", 9), anchor="w"
+        )
         self._date_lbl.grid(row=1, column=0, columnspan=4, sticky="w", padx=16)
         for var in (self._from, self._to):
             var.trace_add("write", lambda *_: self._aggiorna_date())
 
         tk.Label(
-            self,
+            scheda,
             text="Formato mese-giorno, senza anno: il periodo si ripete ogni anno.\n"
             "Se la data finale precede quella iniziale, il periodo scavalca il capodanno.\n"
             "Per le feste mobili: pasqua, pasqua-5, pasqua+2 (giorni prima o dopo Pasqua).",
@@ -4600,19 +4685,19 @@ class PeriodDialog(tk.Toplevel):
             )
         ):
             tk.Label(
-                self, text=testo, bg=BG, fg=colore, font=("Segoe UI Semibold", 9)
+                scheda, text=testo, bg=BG, fg=colore, font=("Segoe UI Semibold", 9)
             ).grid(row=3, column=col, sticky="w", padx=16, pady=(0, 2))
 
-        self._tags = self._lista(all_tags, initial.get("tags", []))
-        self._tags.grid(row=4, column=0, padx=16, sticky="n")
-        self._veto = self._lista(all_tags, initial.get("veto", []))
-        self._veto.grid(row=4, column=1, padx=16, sticky="n")
-        self._pref = self._lista(all_tags, initial.get("prefer", []))
-        self._pref.grid(row=4, column=2, padx=16, sticky="n")
-        self._req = self._lista(all_tags, initial.get("require", []))
-        self._req.grid(row=4, column=3, padx=16, sticky="n")
+        self._tags = self._lista(scheda, all_tags, initial.get("tags", []))
+        self._tags.grid(row=4, column=0, padx=16, sticky="nsew")
+        self._veto = self._lista(scheda, all_tags, initial.get("veto", []))
+        self._veto.grid(row=4, column=1, padx=16, sticky="nsew")
+        self._pref = self._lista(scheda, all_tags, initial.get("prefer", []))
+        self._pref.grid(row=4, column=2, padx=16, sticky="nsew")
+        self._req = self._lista(scheda, all_tags, initial.get("require", []))
+        self._req.grid(row=4, column=3, padx=16, sticky="nsew")
 
-        pm = tk.Frame(self, bg=BG)
+        pm = tk.Frame(scheda, bg=BG)
         pm.grid(row=5, column=0, columnspan=4, sticky="w", padx=16, pady=(8, 0))
         tk.Label(
             pm,
@@ -4656,7 +4741,7 @@ class PeriodDialog(tk.Toplevel):
                 "una taggata inverno+primavera esce in entrambe le stagioni.\n"
             )
         tk.Label(
-            self,
+            scheda,
             text=spiegazione
             + "I vietati sempre escludono ogni immagine che ne ha anche uno solo, qualunque\n"
             "altro tag porti: valgono nei giorni del periodo, nelle sue fasce e in tutte\n"
@@ -4669,67 +4754,118 @@ class PeriodDialog(tk.Toplevel):
             justify="left",
         ).grid(row=6, column=0, columnspan=4, sticky="w", padx=16, pady=(8, 0))
 
-        fasce = tk.Frame(self, bg=BG)
-        fasce.grid(row=7, column=0, columnspan=4, sticky="w", padx=16, pady=(10, 0))
-        self._btn_fasce = ttk.Button(
-            fasce, text="Fasce orarie proprie", command=self._fasce
-        )
-        self._btn_fasce.pack(side="left")
-        self._lbl_fasce = tk.Label(fasce, bg=BG, fg=FG2, font=("Segoe UI", 9))
-        self._lbl_fasce.pack(side="left", padx=10)
-        if indice is None:
-            self._btn_fasce.state(["disabled"])
-        self._aggiorna_fasce()
-
-        bf = tk.Frame(self, bg=BG, pady=12)
-        bf.grid(row=8, column=0, columnspan=4)
-        ttk.Button(bf, text="OK", style="Accent.TButton", command=self._ok).pack(
-            side="left", padx=8
-        )
-        ttk.Button(bf, text="Annulla", command=self._annulla).pack(side="left")
-
         self._aggiorna_date()
-        self.protocol("WM_DELETE_WINDOW", self._annulla)
-        self.grab_set()
-        self.wait_window()
+
+    def _spiega_fasce(self, scheda: tk.Frame, prima: str = ""):
+        if self.chiave == "events":
+            dove = "dell'evento"
+            sotto = "allo strato sotto (l'evento che lo contiene o la stagione)"
+        else:
+            dove = "della stagione"
+            sotto = "alle regole di base feriali/festivi"
+        tk.Label(
+            scheda,
+            text=f"{prima}Valgono solo nei giorni {dove} e vengono lette prima degli "
+            f"strati sotto.\nSe nessuna copre l'ora, si scende {sotto}.",
+            bg=BG,
+            fg=FG2,
+            font=("Segoe UI", 9),
+            anchor="w",
+            justify="left",
+        ).pack(fill="x", padx=10, pady=10)
+
+    def _editor_fasce(self, parent, percorso: list[str]) -> RuleEditor:
+        return RuleEditor(
+            parent,
+            self.config_data,
+            [self.chiave, self.indice, "random_rules", *percorso],
+            on_change=self._conta_nelle_schede,
+        )
+
+    def _build_override(self, scheda: tk.Frame):
+        self._spiega_fasce(
+            scheda, "Hanno la precedenza sulle fasce feriali e festive del periodo.\n"
+        )
+        top = tk.Frame(scheda, bg=BG)
+        top.pack(fill="x", padx=10, pady=(0, 8))
+        tk.Label(top, text="Giorno:", bg=BG, fg=FG, font=("Segoe UI", 9)).pack(
+            side="left"
+        )
+        self._day_var = tk.StringVar(value="monday")
+        cb = ttk.Combobox(
+            top,
+            textvariable=self._day_var,
+            values=[f"{v} ({WEEKDAYS_IT[v]})" for v in WEEKDAYS_ORDER],
+            width=24,
+            state="readonly",
+        )
+        cb.pack(side="left", padx=8)
+        cb.bind("<<ComboboxSelected>>", lambda e: self._refresh_day())
+
+        self._day_frame = tk.Frame(scheda, bg=BG)
+        self._day_frame.pack(fill="both", expand=True, padx=10, pady=(0, 10))
+        self._refresh_day()
+
+    def _refresh_day(self):
+        giorno = self._day_var.get().split(" ")[0]
+        self._periodo()["random_rules"]["overrides"].setdefault(giorno, [])
+        for w in self._day_frame.winfo_children():
+            w.destroy()
+        self._editor_fasce(self._day_frame, ["overrides", giorno]).pack(
+            fill="both", expand=True
+        )
 
     def _periodo(self) -> dict:
         return self.config_data[self.chiave][self.indice]
 
-    def _aggiorna_fasce(self):
-        """La riga accanto al pulsante: quante fasce proprie ha il periodo."""
-        if self.indice is None:
-            self._lbl_fasce.config(
-                text="Non e' ancora nell'elenco: confermalo con OK, poi riaprilo per aggiungerle."
+    def _conta_nelle_schede(self):
+        """'Fasce feriali (3)': quante fasce ci sono, senza aprire la scheda."""
+        regole = self._periodo()["random_rules"]
+        for chiave, etichetta in (
+            ("weekday", "Fasce feriali"),
+            ("weekend", "Fasce festive"),
+            ("overrides", "Override giorno"),
+        ):
+            n = conta_fasce({"random_rules": {chiave: regole[chiave]}})
+            self._nb.tab(
+                self._schede[chiave], text=f"{etichetta} ({n})" if n else etichetta
             )
-            return
-        self._lbl_fasce.config(text=etichetta_fasce(self._periodo()))
 
-    def _fasce(self):
-        """Le fasce orarie proprie, nello stesso editor delle regole di base."""
-        if self.indice is None:
+    def _riporta_generale(self):
+        """
+        Cambiando scheda porta nel periodo i campi di Generale: Verifica conta
+        le immagini coi tag e le date scritti adesso, non con quelli di prima.
+        """
+        if not (md_valido(self._from.get()) and md_valido(self._to.get())):
             return
-        PeriodRulesDialog(self, self.config_data, self.chiave, self.indice)
-        # Il dialogo figlio si prende il grab e non lo restituisce da solo:
-        # senza questo, il dialogo del periodo resterebbe cliccabile ma non piu'
-        # modale, e l'elenco sotto si potrebbe modificare alle sue spalle.
-        self.grab_set()
-        self.lift()
-        self._aggiorna_fasce()
+        campi = self._leggi_generale()
+        periodo = self._periodo()
+        campi["random_rules"] = periodo["random_rules"]
+        periodo.clear()
+        periodo.update(campi)
+
+    def _ripristina(self):
+        """La config com'era all'apertura: le modifiche escono solo da `result`."""
+        periodi = self.config_data[self.chiave]
+        if self._nuovo:
+            del periodi[self.indice]
+        else:
+            periodi[self.indice] = self._originale
 
     def _annulla(self):
-        """Rimette le fasce com'erano all'apertura, poi chiude senza salvare."""
-        if self.indice is not None:
-            periodo = self._periodo()
-            if self._fasce_prima is None:
-                periodo.pop("random_rules", None)
-            else:
-                periodo["random_rules"] = copy.deepcopy(self._fasce_prima)
+        prima = senza_liste_vuote(self._originale.get("random_rules"))
+        if senza_liste_vuote(self._periodo()["random_rules"]) != prima:
+            if not messagebox.askyesno(
+                "Fasce modificate",
+                "Hai modificato le fasce orarie. Chiudere senza tenerle?",
+                parent=self,
+            ):
+                return
         self.destroy()
 
-    def _lista(self, all_tags, selected) -> tk.Listbox:
+    def _lista(self, parent, all_tags, selected) -> tk.Listbox:
         lb = tk.Listbox(
-            self,
+            parent,
             bg=BG2,
             fg=FG,
             selectbackground=ACCENT,
@@ -4814,11 +4950,20 @@ class PeriodDialog(tk.Toplevel):
                 )
                 return
 
+        period = self._leggi_generale()
+        regole = senza_liste_vuote(self._periodo()["random_rules"])
+        if regole:
+            period["random_rules"] = regole
+        self.result = period
+        self.destroy()
+
+    def _leggi_generale(self) -> dict:
+        """Il periodo coi campi della scheda Generale, senza le sue fasce."""
         # Si parte dal periodo com'era: le chiavi che questo dialogo non conosce
-        # (e le fasce, che si editano a parte) restano intatte.
+        # restano intatte.
         period = {
             k: v
-            for k, v in self._initial.items()
+            for k, v in self._originale.items()
             if k
             not in (
                 "name",
@@ -4829,9 +4974,16 @@ class PeriodDialog(tk.Toplevel):
                 "prefer",
                 "prefer_min",
                 "require",
+                "random_rules",
             )
         }
-        period.update({"name": nome, "from": a, "to": b})
+        period.update(
+            {
+                "name": self._nome.get().strip(),
+                "from": self._from.get().strip(),
+                "to": self._to.get().strip(),
+            }
+        )
         tags = self._collect(self._tags)
         if tags:
             period["tags"] = tags
@@ -4841,183 +4993,16 @@ class PeriodDialog(tk.Toplevel):
         preferiti = self._collect(self._pref)
         if preferiti:
             period["prefer"] = preferiti
-            if int(self._prefer_min.get()) > 1:
-                period["prefer_min"] = int(self._prefer_min.get())
+            try:
+                minimo = int(self._prefer_min.get())
+            except tk.TclError:
+                minimo = 1  # campo vuoto o non numerico
+            if minimo > 1:
+                period["prefer_min"] = minimo
         richiesti = self._collect(self._req)
         if richiesti:
             period["require"] = richiesti
-        if self.indice is not None:
-            # le fasce vivono nel config mentre le editi: vale quello che c'e' ora
-            regole = self._periodo().get("random_rules")
-            if regole:
-                period["random_rules"] = regole
-            else:
-                period.pop("random_rules", None)
-
-        self.result = period
-        self.destroy()
-
-
-class PeriodRulesDialog(tk.Toplevel):
-    """
-    Le fasce orarie proprie di una stagione o di un evento: stessa forma di
-    `random_rules`, ma lette solo nei giorni del periodo, prima degli strati sotto
-    e delle regole di base.
-
-    Scrive dentro il periodo mentre lavori, come ogni altro editor scrive nella
-    config in memoria: su disco ci va il pulsante "Salva configurazione". Le
-    liste rimaste vuote si tolgono alla chiusura, cosi' un periodo senza fasce
-    non si porta dietro un `random_rules` vuoto.
-    """
-
-    def __init__(self, parent, config_data: dict, chiave: str, indice: int):
-        super().__init__(parent)
-        self.config_data = config_data
-        self.chiave = chiave
-        self.indice = indice
-
-        periodo = config_data[chiave][indice]
-        nome = periodo.get("name", "?")
-        tipo = TIPI_PERIODO[chiave][1]
-        self.title(f"Chametiger - Fasce proprie: {nome}")
-        self.configure(bg=BG)
-        self.geometry("1020x580")
-        self.minsize(900, 500)
-
-        # Le liste devono esistere prima dei RuleEditor, che ci puntano dentro
-        # per riferimento. Quelle rimaste vuote se ne vanno in _pota().
-        regole = periodo.setdefault("random_rules", {})
-        regole.setdefault("weekday", [])
-        regole.setdefault("weekend", [])
-        regole.setdefault("overrides", {})
-
-        tk.Label(
-            self,
-            text=f"{nome} ({tipo})   dal {md_leggibile(periodo.get('from', ''))} "
-            f"al {md_leggibile(periodo.get('to', ''))}",
-            bg=BG,
-            fg=ACCENT,
-            font=("Segoe UI Semibold", 12),
-            anchor="w",
-        ).pack(fill="x", padx=14, pady=(12, 2))
-
-        if chiave == "events":
-            dove = "dell'evento"
-            sotto = "allo strato sotto (l'evento che lo contiene o la stagione)"
-        else:
-            dove = "della stagione"
-            sotto = "alle regole di base feriali/festivi"
-        tk.Label(
-            self,
-            text=f"Valgono solo nei giorni {dove} e vengono lette prima degli strati "
-            f"sotto.\nSe nessuna copre l'ora, si scende {sotto}.",
-            bg=BG,
-            fg=FG2,
-            font=("Segoe UI", 9),
-            anchor="w",
-            justify="left",
-        ).pack(fill="x", padx=14, pady=(0, 8))
-
-        nb = ttk.Notebook(self)
-        nb.pack(fill="both", expand=True, padx=14)
-
-        for chiave_regole, etichetta in (
-            ("weekday", "Feriali"),
-            ("weekend", "Festivi"),
-        ):
-            frame = ttk.Frame(nb)
-            nb.add(frame, text=etichetta)
-            RuleEditor(
-                frame, config_data, [chiave, indice, "random_rules", chiave_regole]
-            ).pack(fill="both", expand=True, padx=10, pady=10)
-
-        ov = ttk.Frame(nb)
-        nb.add(ov, text="Override giorno")
-
-        top = tk.Frame(ov, bg=BG, pady=8)
-        top.pack(fill="x", padx=10)
-        tk.Label(top, text="Giorno:", bg=BG, fg=FG, font=("Segoe UI", 9)).pack(
-            side="left"
-        )
-        self._day_var = tk.StringVar(value="monday")
-        cb = ttk.Combobox(
-            top,
-            textvariable=self._day_var,
-            values=[f"{v} ({WEEKDAYS_IT[v]})" for v in WEEKDAYS_ORDER],
-            width=24,
-            state="readonly",
-        )
-        cb.pack(side="left", padx=8)
-        cb.bind("<<ComboboxSelected>>", lambda e: self._refresh_day())
-        tk.Label(
-            top,
-            text="Hanno la precedenza sulle fasce feriali e festive di questo periodo.",
-            bg=BG,
-            fg=FG2,
-            font=("Segoe UI", 9),
-        ).pack(side="left", padx=12)
-
-        self._day_frame = tk.Frame(ov, bg=BG)
-        self._day_frame.pack(fill="both", expand=True, padx=10, pady=(0, 10))
-        self._refresh_day()
-
-        bf = tk.Frame(self, bg=BG, pady=10)
-        bf.pack(fill="x", padx=14)
-        tk.Label(
-            bf,
-            text="Le modifiche finiscono su disco con Salva configurazione, "
-            "in fondo alla finestra principale.",
-            bg=BG,
-            fg=FG2,
-            font=("Segoe UI Italic", 8),
-        ).pack(side="left")
-        ttk.Button(
-            bf, text="Chiudi", style="Accent.TButton", command=self._chiudi
-        ).pack(side="right")
-
-        self.protocol("WM_DELETE_WINDOW", self._chiudi)
-        self.grab_set()
-        self.wait_window()
-
-    def _periodo(self) -> dict:
-        return self.config_data[self.chiave][self.indice]
-
-    def _refresh_day(self):
-        giorno = self._day_var.get().split(" ")[0]
-        self._periodo()["random_rules"]["overrides"].setdefault(giorno, [])
-        for w in self._day_frame.winfo_children():
-            w.destroy()
-        RuleEditor(
-            self._day_frame,
-            self.config_data,
-            [self.chiave, self.indice, "random_rules", "overrides", giorno],
-        ).pack(fill="both", expand=True)
-
-    def _chiudi(self):
-        self._pota()
-        self.destroy()
-
-    def _pota(self):
-        """
-        Toglie le liste vuote create per poterle editare. Senza, ogni periodo
-        aperto una volta si ritroverebbe un `random_rules` con tre contenitori
-        vuoti, e la colonna "Fasce" direbbe comunque zero.
-        """
-        periodo = self._periodo()
-        regole = periodo.get("random_rules") or {}
-
-        overrides = regole.get("overrides") or {}
-        for giorno in [g for g, elenco in overrides.items() if not elenco]:
-            del overrides[giorno]
-        if not overrides:
-            regole.pop("overrides", None)
-
-        for chiave in ("weekday", "weekend"):
-            if chiave in regole and not regole[chiave]:
-                del regole[chiave]
-
-        if not regole:
-            periodo.pop("random_rules", None)
+        return period
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
