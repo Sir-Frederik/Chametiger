@@ -135,3 +135,24 @@ def festivo(giorno: date, paese: str = "IT") -> str | None:
         if giorno.year >= dal and ordinale(data, giorno.year) == o:
             return nome
     return None
+
+
+# ── Festivi personali ────────────────────────────────────────────────────────
+#  I giorni che l'utente segna a mano come festivi (ferie, compleanni), in
+#  config["festivi"]["personali"]: [{"data": "12-24", "nota": "vigilia"}].
+#  Le date sono quelle di stagioni ed eventi, senza anno: valgono ogni anno.
+
+NOME_PERSONALE = "festivo personale"
+
+
+def festivo_personale(giorno: date, personali) -> str | None:
+    """La nota del festivo personale di quel giorno (NOME_PERSONALE se vuota), None se non c'e'."""
+    if not isinstance(personali, list):
+        return None
+    o = giorno.month * 100 + giorno.day
+    for voce in personali:
+        if not isinstance(voce, dict):
+            continue
+        if ordinale(str(voce.get("data") or ""), giorno.year) == o:
+            return str(voce.get("nota") or "").strip() or NOME_PERSONALE
+    return None

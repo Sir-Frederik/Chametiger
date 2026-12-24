@@ -98,6 +98,9 @@ data class Periodo(
     val regole: RegoleCasuali,
 )
 
+/** Una voce di festivi.personali: un giorno segnato a mano come festivo, ogni anno. */
+data class FestivoPersonale(val data: String, val nota: String)
+
 data class Config(
     val basePath: String,
     val pathMap: Map<String, String>,
@@ -122,6 +125,8 @@ data class Config(
     val meteoPrioritaNuvole: List<Int> = DEFAULT_PRIORITA_NUVOLE,
     /** festivi.paese se festivi.attivo, altrimenti null: i festivi nazionali contano come domenica. */
     val festivi: String? = null,
+    /** festivi.personali: contano come domenica anche con festivi.attivo falso. */
+    val festiviPersonali: List<FestivoPersonale> = emptyList(),
     private val latitude: JsonElement?,
     private val longitude: JsonElement?,
     private val positionMap: JsonElement?,
@@ -210,6 +215,7 @@ data class Config(
                     .let { if (it > 0 && it <= 100) it else DEFAULT_SOGLIA_NUVOLE },
                 meteoPrioritaNuvole = prioritaNuvole(m),
                 festivi = paeseFestivi(cfg["festivi"]),
+                festiviPersonali = festiviPersonali(cfg["festivi"]),
                 latitude = cfg["latitude"],
                 longitude = cfg["longitude"],
                 positionMap = cfg["position_map"],
@@ -245,6 +251,14 @@ data class Config(
             val f = e as? JsonObject ?: return null
             if (!pyBool(f["attivo"] ?: return null)) return null
             return f["paese"]?.takeIf { pyBool(it) }?.let { pyStr(it) } ?: "IT"
+        }
+
+        /** festivi.personali: [{"data": "12-24", "nota": "vigilia"}]; le voci che non sono oggetti si ignorano. */
+        private fun festiviPersonali(e: JsonElement?): List<FestivoPersonale> {
+            fun testo(v: JsonElement?) = v?.takeIf { pyBool(it) }?.let { pyStr(it) } ?: ""
+            return ((e as? JsonObject)?.get("personali") as? JsonArray).orEmpty()
+                .mapNotNull { it as? JsonObject }
+                .map { FestivoPersonale(testo(it["data"]), testo(it["nota"])) }
         }
 
         private fun minimoMeteo(m: JsonObject?): Int {
