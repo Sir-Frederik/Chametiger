@@ -27,10 +27,12 @@ data class Anteprima(
     val impronta: String,
     /** 'Inverno > Natale > Capodanno', dal basso. */
     val pila: String,
-    /** I festivi nazionali oggi: spenti, giorno normale, festa, o festa coperta da un evento. */
+    /** I festivi oggi: spenti, giorno normale, festivo personale, festa, o festa coperta da un evento. */
     val festivi: String,
     /** config.festivi: il paese se i festivi sono attivi, null se spenti. */
     val paeseFestivi: String?,
+    /** Quanti giorni sono segnati a mano come festivi (festivi.personali). */
+    val festiviPersonali: Int,
     /** dawn, alba, mezzogiorno, tramonto, dusk, in ora locale. */
     val orariSolari: List<Pair<String, String>>,
     /** Non nullo: config.json non si legge e si usa l'ultimo buono. */
@@ -98,6 +100,7 @@ fun anteprima(v: Valutazione.Pronta, identita: String): Anteprima {
         pila = motore.stratiDelGiorno(giorno).reversed().joinToString(" > ") { it.nome },
         festivi = festiviDiOggi(v, giorno),
         paeseFestivi = v.config.festivi,
+        festiviPersonali = v.config.festiviPersonali.size,
         orariSolari = orariSolari,
         avvisoConfig = v.avvisoConfig,
         scelta = scelta,
@@ -111,8 +114,9 @@ private val HM = DateTimeFormatter.ofPattern("HH:mm")
 fun nomePaeseFestivi(paese: String): String = if (paese.uppercase() == "IT") "Italia" else paese
 
 private fun festiviDiOggi(v: Valutazione.Pronta, giorno: java.time.LocalDate): String {
-    val paese = v.config.festivi ?: return "Spenti nel config"
     val motore = v.decisore.motore
+    motore.festivoPersonale(giorno)?.let { return "$it: conta come domenica" }
+    val paese = v.config.festivi ?: return "Spenti nel config"
     val festa = motore.festaNazionale(giorno) ?: return "Attivi (${nomePaeseFestivi(paese)}): oggi non è festa"
     return if (motore.festivoDelGiorno(giorno) != null) "$festa: conta come domenica"
     else "$festa, ma vince l'evento del giorno"

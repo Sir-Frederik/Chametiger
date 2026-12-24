@@ -119,13 +119,19 @@ class Motore(
             .map { it.value }
 
     /**
-     * festivo_del_giorno: il nome della festa nazionale, se i festivi sono
-     * attivi e nessun evento copre il giorno (l'evento vince sul festivo).
+     * festivo_del_giorno: la nota del festivo personale, che vale anche dentro
+     * un evento, o il nome della festa nazionale, se i festivi sono attivi e
+     * nessun evento copre il giorno (l'evento vince sulla festa nazionale).
      */
     fun festivoDelGiorno(giorno: LocalDate): String? {
+        festivoPersonale(giorno)?.let { return it }
         val nome = festaNazionale(giorno) ?: return null
         return if (eventiAttivi(giorno).isEmpty()) nome else null
     }
+
+    /** La nota del giorno segnato a mano come festivo, null se non lo e'. */
+    fun festivoPersonale(giorno: LocalDate): String? =
+        DateMobili.festivoPersonale(giorno, config.festiviPersonali)
 
     /** La festa nazionale del giorno se i festivi sono attivi, anche quando un evento la copre. */
     fun festaNazionale(giorno: LocalDate): String? =
@@ -692,12 +698,11 @@ class Motore(
     /**
      * Le regole del giorno in ordine di priorita', coi confini risolti. Strato
      * per strato, dall'evento piu' interno alla stagione: override del giorno,
-     * feriali/weekend, e nel weekend il ripiego sulle feriali (un festivo senza
-     * evento conta come domenica). In fondo le
-     * regole di base, viste attraverso la stagione.
+     * feriali/weekend, e nel weekend il ripiego sulle feriali (un festivo
+     * conta come domenica). In fondo le regole di base, viste attraverso la stagione.
      */
     fun regoleDelGiorno(giorno: LocalDate): List<RegolaDelGiorno> = cacheRegole.getOrPut(giorno) {
-        // nome_del_giorno: un festivo senza evento conta come domenica
+        // nome_del_giorno: un festivo conta come domenica
         val giornoSettimana = if (festivoDelGiorno(giorno) != null) DayOfWeek.SUNDAY else giorno.dayOfWeek
         val nomeGiorno = NOMI_GIORNI.getValue(giornoSettimana)
         val chiave = if (giornoSettimana in WEEKEND) "weekend" else "weekday"

@@ -172,4 +172,48 @@ class PezziTest {
             origini(""""festivi": {"attivo": false},""", LocalDate.of(2026, 6, 2)),
         )
     }
+
+    @Test
+    fun festiviPersonaliAncheNegliEventi() {
+        fun motore(festivi: String) = Motore(
+            Config.leggi(
+                """
+                {"festivi": $festivi,
+                 "random_rules": {
+                   "weekday": [{"from": "00:00", "to": "00:00", "include": ["a"]}],
+                   "weekend": [{"from": "00:00", "to": "00:00", "include": ["b"]}]
+                 },
+                 "events": [{"name": "Natale", "from": "12-10", "to": "01-06", "random_rules": {
+                   "weekday": [{"from": "00:00", "to": "00:00", "include": ["c"]}],
+                   "weekend": [{"from": "00:00", "to": "00:00", "include": ["d"]}]
+                 }}]}
+                """,
+            ),
+            "x", ZoneId.of("Europe/Rome"),
+        )
+        fun Motore.origini(giorno: LocalDate) = regoleDelGiorno(giorno).map { it.origine.substringBefore(" [") }
+
+        val personali = """"personali": [
+            {"data": "12-24", "nota": " vigilia "}, {"data": "10-13"}, {"nota": "senza data"}, "12-23"
+        ]"""
+        val vigilia = LocalDate.of(2026, 12, 24) // giovedi', dentro l'evento Natale
+        val comeDomenica = listOf(
+            "evento Natale weekend", "evento Natale fallback weekday", "weekend", "fallback weekday",
+        )
+        // Con le feste nazionali accese o spente, e ogni anno
+        for (attivo in listOf("true", "false")) {
+            val m = motore("""{"attivo": $attivo, $personali}""")
+            assertEquals("vigilia", m.festivoDelGiorno(vigilia))
+            assertEquals(comeDomenica, m.origini(vigilia))
+            assertEquals("vigilia", m.festivoDelGiorno(vigilia.plusYears(1)))
+            assertEquals("festivo personale", m.festivoDelGiorno(LocalDate.of(2026, 10, 13)))
+            assertEquals(listOf("weekend", "fallback weekday"), m.origini(LocalDate.of(2026, 10, 13)))
+            assertNull(m.festivoDelGiorno(LocalDate.of(2026, 12, 23)))
+            // La festa nazionale dentro un evento resta dell'evento
+            assertNull(m.festivoDelGiorno(LocalDate.of(2026, 12, 25)))
+        }
+        val senza = motore("""{"attivo": true}""")
+        assertNull(senza.festivoDelGiorno(vigilia))
+        assertEquals(listOf("evento Natale weekday", "weekday"), senza.origini(vigilia))
+    }
 }
