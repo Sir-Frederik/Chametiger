@@ -148,7 +148,7 @@ class PezziTest {
     }
 
     @Test
-    fun festivoComeDomenicaSalvoEventi() {
+    fun festivoComeDomenicaAncheNegliEventi() {
         val regole = """
             "random_rules": {
               "weekday": [{"from": "00:00", "to": "00:00", "include": ["a"]}],
@@ -166,7 +166,8 @@ class PezziTest {
         val natale = LocalDate.of(2026, 12, 25) // venerdi', dentro l'evento Natale
         assertEquals(listOf("override tuesday", "weekday"), origini("", immacolata))
         assertEquals(listOf("weekend", "fallback weekday"), origini(attivi, immacolata))
-        assertEquals(listOf("weekday"), origini(attivi, natale))
+        assertEquals(listOf("weekday"), origini("", natale))
+        assertEquals(listOf("weekend", "fallback weekday"), origini(attivi, natale))
         assertEquals(
             listOf("override tuesday", "weekday"), // 2 giugno 2026, martedi'
             origini(""""festivi": {"attivo": false},""", LocalDate.of(2026, 6, 2)),
@@ -209,8 +210,10 @@ class PezziTest {
             assertEquals("festivo personale", m.festivoDelGiorno(LocalDate.of(2026, 10, 13)))
             assertEquals(listOf("weekend", "fallback weekday"), m.origini(LocalDate.of(2026, 10, 13)))
             assertNull(m.festivoDelGiorno(LocalDate.of(2026, 12, 23)))
-            // La festa nazionale dentro un evento resta dell'evento
-            assertNull(m.festivoDelGiorno(LocalDate.of(2026, 12, 25)))
+            // Una festa nazionale dentro un evento, solo se sono accese
+            val natale = LocalDate.of(2026, 12, 25)
+            assertEquals(if (attivo == "true") "Natale" else null, m.festivoDelGiorno(natale))
+            if (attivo == "true") assertEquals(comeDomenica, m.origini(natale))
         }
         val senza = motore("""{"attivo": true}""")
         assertNull(senza.festivoDelGiorno(vigilia))

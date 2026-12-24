@@ -125,7 +125,7 @@ data class Config(
     val meteoPrioritaNuvole: List<Int> = DEFAULT_PRIORITA_NUVOLE,
     /** festivi.paese se festivi.attivo, altrimenti null: i festivi nazionali contano come domenica. */
     val festivi: String? = null,
-    /** festivi.personali: contano come domenica anche con festivi.attivo falso e dentro un evento. */
+    /** festivi.personali: contano come domenica anche con festivi.attivo falso. */
     val festiviPersonali: List<FestivoPersonale> = emptyList(),
     private val latitude: JsonElement?,
     private val longitude: JsonElement?,

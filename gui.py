@@ -591,7 +591,7 @@ class ChametigerEditor(tk.Tk):
             "Ordine: fasce degli eventi, fasce della stagione, override del giorno, "
             "poi feriali/festivi. La prima che copre l'ora attuale vince.\n"
             "Festivi: sabato, domenica, i giorni festivi personali e, se attive nelle "
-            "impostazioni, le feste nazionali che nessun evento copre."
+            "impostazioni, le feste nazionali."
         )
 
         for key, label in (("weekday", "Feriali"), ("weekend", "Festivi")):
@@ -1131,8 +1131,8 @@ class ImpostazioniTab(tk.Frame):
         self._nota(
             f,
             'Nelle feste "rosse" (8 dicembre, 25 aprile, Pasquetta...) valgono le '
-            "fasce Festivi e gli override della domenica, come di domenica. Se un evento "
-            "copre il giorno (es. Natale) vince l'evento, come sempre. Accendile solo "
+            "fasce Festivi e gli override della domenica, come di domenica. Anche durante "
+            "un evento: il 25 dicembre si usano le fasce Festivi di Natale. Accendile solo "
             "quando tutti i PC e il telefono sono aggiornati.",
         )
 

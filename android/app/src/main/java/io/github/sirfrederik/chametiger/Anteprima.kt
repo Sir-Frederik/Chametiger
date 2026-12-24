@@ -27,7 +27,7 @@ data class Anteprima(
     val impronta: String,
     /** 'Inverno > Natale > Capodanno', dal basso. */
     val pila: String,
-    /** I festivi oggi: spenti, giorno normale, festivo personale, festa, o festa coperta da un evento. */
+    /** I festivi oggi: spenti, giorno normale, o il nome del festivo. */
     val festivi: String,
     /** config.festivi: il paese se i festivi sono attivi, null se spenti. */
     val paeseFestivi: String?,
@@ -114,10 +114,7 @@ private val HM = DateTimeFormatter.ofPattern("HH:mm")
 fun nomePaeseFestivi(paese: String): String = if (paese.uppercase() == "IT") "Italia" else paese
 
 private fun festiviDiOggi(v: Valutazione.Pronta, giorno: java.time.LocalDate): String {
-    val motore = v.decisore.motore
-    motore.festivoPersonale(giorno)?.let { return "$it: conta come domenica" }
+    v.decisore.motore.festivoDelGiorno(giorno)?.let { return "$it: conta come domenica" }
     val paese = v.config.festivi ?: return "Spenti nel config"
-    val festa = motore.festaNazionale(giorno) ?: return "Attivi (${nomePaeseFestivi(paese)}): oggi non è festa"
-    return if (motore.festivoDelGiorno(giorno) != null) "$festa: conta come domenica"
-    else "$festa, ma vince l'evento del giorno"
+    return "Attivi (${nomePaeseFestivi(paese)}): oggi non è festa"
 }

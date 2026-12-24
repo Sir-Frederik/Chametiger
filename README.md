@@ -2,7 +2,7 @@
 
 **v4.15.0** — 24 dicembre 2026
 
-> **Giorni festivi personali (4.15.0, app 1.11):** in **Impostazioni → Generale → Giorni festivi personali...** si segnano a mano i giorni da trattare come festivi (ferie, compleanni), con un commento facoltativo. Valgono ogni anno, anche dentro un evento e anche con le feste nazionali spente. Aggiorna i PC e il telefono prima di segnarne: una versione vecchia li ignora, e in quei giorni mostrerebbe immagini diverse. Vedi [Festivi](#festivi).
+> **Giorni festivi personali (4.15.0, app 1.11):** in **Impostazioni → Generale → Giorni festivi personali...** si segnano a mano i giorni da trattare come festivi (ferie, compleanni), con un commento facoltativo. Valgono ogni anno, anche con le feste nazionali spente. **Le feste nazionali ora valgono anche dentro un evento:** il 25 dicembre usa le fasce Festivi di Natale, e non più quelle feriali con le immagini di lavoro. Aggiorna insieme i PC e il telefono: una versione vecchia in quei giorni mostrerebbe immagini diverse. Vedi [Festivi](#festivi).
 
 > **Il PC cambia all'inizio esatto della finestra (4.14.0, solo PC):** dopo ogni controllo il tray calcola quando comincia la prossima finestra (anche di un'altra fascia, o di un'ora con un altro meteo) e quando tocca il prossimo download del meteo, e si risveglia proprio a quell'ora, un secondo dopo. Prima se ne accorgeva fino a `check_interval_minutes` dopo, e un cambio alle 21:04 poteva arrivare alle 21:10. L'intervallo resta come rete di sicurezza. Il telefono non cambia. Riavvia il tray dopo l'aggiornamento.
 
@@ -467,9 +467,9 @@ Con **Feste nazionali come festivi** acceso nelle Impostazioni (`"festivi": { "a
 
 Italia: 1° gennaio, Epifania, Pasqua, lunedì dell'Angelo, 25 aprile, 1° maggio, 2 giugno, Ferragosto, San Francesco (4 ottobre, dal 2026), Ognissanti, Immacolata, Natale, Santo Stefano. I patroni restano fuori: cambiano da città a città, e un evento li copre già.
 
-**Un evento vince sulla festa nazionale.** Se un evento copre il giorno, il giorno resta quello che è, come senza festivi: il 25 dicembre è dentro l'evento Natale e usa le sue fasce e il suo pool, come sempre. L'8 dicembre, se nessun evento lo copre, è un festivo.
+**Dentro un evento** una festa resta un festivo: il 25 dicembre usa le fasce **Festivi** di Natale, poi le sue feriali dove i festivi non coprono, poi le regole di base allo stesso modo. Fino alla 4.14.0 vinceva l'evento e il giorno restava feriale.
 
-**Giorni personali.** Con **Giorni festivi personali...**, nella stessa sezione, si segnano a mano altri giorni da trattare come festivi, ognuno con un commento facoltativo: 24/12 (vigilia di Natale), 13/10 (compleanno). Nel config stanno in `"personali"`, con le date `MM-GG` di stagioni ed eventi, e valgono **ogni anno**. A differenza delle feste nazionali valgono anche **dentro un evento**: il 24 dicembre usa le fasce **Festivi** di Natale, poi quelle di base. Per avere lo stesso il 25 dicembre basta segnarlo. Non dipendono da **Feste nazionali come festivi**: valgono anche se è spento.
+**Giorni personali.** Con **Giorni festivi personali...**, nella stessa sezione, si segnano a mano altri giorni da trattare come festivi, ognuno con un commento facoltativo: 24/12 (vigilia di Natale), 13/10 (compleanno). Nel config stanno in `"personali"`, con le date `MM-GG` di stagioni ed eventi, e valgono **ogni anno**. Come le feste nazionali valgono anche dentro un evento. Non dipendono da **Feste nazionali come festivi**: valgono anche se è spento.
 
 Il nome della festa, o il commento del giorno personale, compare nell'intestazione dell'**Anteprima**.
 

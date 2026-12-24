@@ -432,11 +432,9 @@ def festivo_del_giorno(config: dict, giorno: date) -> str | None:
     Il nome del festivo di quel giorno: uno personale (config["festivi"]
     ["personali"]) o una festa nazionale, se config["festivi"] e' attivo.
 
-    Un festivo personale vale sempre, anche con le feste nazionali spente e
-    dentro un evento: chi segna il 24 dicembre vuole un giorno di festa, e
-    prende le fasce Festivi di Natale. Una festa nazionale invece no: se un
-    evento copre il giorno vince l'evento, e il giorno resta quello che e'
-    (feriale o weekend), come senza festivi.
+    Valgono tutti anche dentro un evento, che nei festivi usa le sue fasce
+    Festivi: il 25 dicembre prende quelle di Natale. I personali valgono anche
+    con le feste nazionali spente.
 
     Senza la chiave i festivi sono spenti: i config vecchi danno le stesse
     immagini di prima.
@@ -449,16 +447,13 @@ def festivo_del_giorno(config: dict, giorno: date) -> str | None:
         return personale
     if not impostazioni.get("attivo"):
         return None
-    nome = date_mobili.festivo(giorno, str(impostazioni.get("paese") or "IT"))
-    if nome is None or eventi_attivi(config, giorno):
-        return None
-    return nome
+    return date_mobili.festivo(giorno, str(impostazioni.get("paese") or "IT"))
 
 
 def nome_del_giorno(config: dict, giorno: date) -> str:
     """
-    Il giorno della settimana per le regole: un festivo personale, o una festa
-    nazionale senza evento, conta come domenica, quindi fasce del weekend e override della domenica.
+    Il giorno della settimana per le regole: un festivo, nazionale o personale,
+    conta come domenica, quindi fasce del weekend e override della domenica.
     """
     if festivo_del_giorno(config, giorno) is not None:
         return "sunday"

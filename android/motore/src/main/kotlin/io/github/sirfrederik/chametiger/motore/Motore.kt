@@ -119,23 +119,13 @@ class Motore(
             .map { it.value }
 
     /**
-     * festivo_del_giorno: la nota del festivo personale, che vale anche dentro
-     * un evento, o il nome della festa nazionale, se i festivi sono attivi e
-     * nessun evento copre il giorno (l'evento vince sulla festa nazionale).
+     * festivo_del_giorno: la nota del festivo personale o, se i festivi sono
+     * attivi, il nome della festa nazionale. Valgono anche dentro un evento,
+     * che nei festivi usa le sue fasce Festivi.
      */
-    fun festivoDelGiorno(giorno: LocalDate): String? {
-        festivoPersonale(giorno)?.let { return it }
-        val nome = festaNazionale(giorno) ?: return null
-        return if (eventiAttivi(giorno).isEmpty()) nome else null
-    }
-
-    /** La nota del giorno segnato a mano come festivo, null se non lo e'. */
-    fun festivoPersonale(giorno: LocalDate): String? =
+    fun festivoDelGiorno(giorno: LocalDate): String? =
         DateMobili.festivoPersonale(giorno, config.festiviPersonali)
-
-    /** La festa nazionale del giorno se i festivi sono attivi, anche quando un evento la copre. */
-    fun festaNazionale(giorno: LocalDate): String? =
-        config.festivi?.let { DateMobili.festivo(giorno, it) }
+            ?: config.festivi?.let { DateMobili.festivo(giorno, it) }
 
     fun stratiDelGiorno(giorno: LocalDate): List<Strato> {
         val stagioni = config.stagioni.filter { periodoAttivo(it, giorno) }
