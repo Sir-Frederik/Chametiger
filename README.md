@@ -4,6 +4,8 @@
 
 > **Fasce del periodo in schede (4.16.0, solo editor):** le fasce orarie di un evento o di una stagione non si aprono più in una seconda finestra. **Modifica** mostra una finestra sola con le schede **Generale**, **Fasce feriali**, **Fasce festive** e **Override giorno**, col numero di fasce accanto al nome; il pulsante **Fasce** apre la stessa finestra già sulle fasce. Anche a un periodo nuovo si possono dare subito le fasce. **OK** tiene tutto, **Annulla** scarta tutto.
 
+> **Giorni festivi personali (4.15.0, app 1.11):** in **Impostazioni → Generale → Giorni festivi personali...** si segnano a mano i giorni da trattare come festivi (ferie, compleanni), con un commento facoltativo. Valgono ogni anno, anche con le feste nazionali spente. **Le feste nazionali ora valgono anche dentro un evento:** il 25 dicembre usa le fasce Festivi di Natale, e non più quelle feriali con le immagini di lavoro. Aggiorna insieme i PC e il telefono: una versione vecchia in quei giorni mostrerebbe immagini diverse. Vedi [Festivi](#festivi).
+
 > **Il PC cambia all'inizio esatto della finestra (4.14.0, solo PC):** dopo ogni controllo il tray calcola quando comincia la prossima finestra (anche di un'altra fascia, o di un'ora con un altro meteo) e quando tocca il prossimo download del meteo, e si risveglia proprio a quell'ora, un secondo dopo. Prima se ne accorgeva fino a `check_interval_minutes` dopo, e un cambio alle 21:04 poteva arrivare alle 21:10. L'intervallo resta come rete di sicurezza. Il telefono non cambia. Riavvia il tray dopo l'aggiornamento.
 
 > **Eventi prima del meteo (4.13.2, app 1.10):** con nuvole o pioggia, nelle fasce di un evento entrano solo le immagini coi suoi tag. Escono prima quelle col tempo che fa (a Natale le `natale` con `pioggia`, o con `nuvole` nelle prime ore nuvolose), e quando sono uscite tutte oggi le altre dell'evento: un evento dura pochi giorni, e così le sue immagini si vedono anche col brutto tempo che dura. Vale per tutti gli eventi, Halloween compreso. Aggiorna insieme i PC e il telefono. Vedi [Meteo](#meteo).
@@ -110,7 +112,11 @@ Oppure: click destro sull'icona tray → **Apri editor config**
 
   "latitude": 40.8518,
   "longitude": 14.2681,
-  "festivi": { "attivo": true, "paese": "IT" },
+  "festivi": {
+    "attivo": true,
+    "paese": "IT",
+    "personali": [{ "data": "12-24", "nota": "vigilia di Natale" }]
+  },
 
   "base_path": "G:/Temi",
   "path_map": {
@@ -138,7 +144,7 @@ Oppure: click destro sull'icona tray → **Apri editor config**
 | Chiave                   | A cosa serve                                                                                                                                 |
 | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | `check_interval_minutes` | Ogni quanto lo scheduler ricontrolla comunque. Lo sfondo cambia all'inizio esatto di ogni finestra: l'intervallo serve per il config cambiato su Drive, un download del meteo fallito, il PC uscito dalla sospensione |
-| `festivi`                | Le feste nazionali contano come domenica (vedi [Festivi](#festivi)). Senza la chiave sono spente                                             |
+| `festivi`                | Le feste nazionali e i giorni in `personali` contano come domenica (vedi [Festivi](#festivi)). Senza la chiave sono spente                                             |
 | `history_days`           | Per quanti giorni conservare le righe di `log.json` (default 7). Non è nell'editor: **non** influenza quale immagine esce                    |
 | `latitude` / `longitude` | Posizione, per alba, tramonto e meteo. Default: Napoli                                                                                       |
 | `position_map`           | Posizione per singolo PC (hostname), sopra `latitude`/`longitude`                                                                            |
@@ -463,9 +469,11 @@ Con **Feste nazionali come festivi** acceso nelle Impostazioni (`"festivi": { "a
 
 Italia: 1° gennaio, Epifania, Pasqua, lunedì dell'Angelo, 25 aprile, 1° maggio, 2 giugno, Ferragosto, San Francesco (4 ottobre, dal 2026), Ognissanti, Immacolata, Natale, Santo Stefano. I patroni restano fuori: cambiano da città a città, e un evento li copre già.
 
-**Un evento vince sul festivo.** Se un evento copre il giorno, il giorno resta quello che è, come senza festivi: il 25 dicembre è dentro l'evento Natale e usa le sue fasce e il suo pool, come sempre. L'8 dicembre, se nessun evento lo copre, è un festivo.
+**Dentro un evento** una festa resta un festivo: il 25 dicembre usa le fasce **Festivi** di Natale, poi le sue feriali dove i festivi non coprono, poi le regole di base allo stesso modo. Fino alla 4.14.0 vinceva l'evento e il giorno restava feriale.
 
-Il nome della festa compare nell'intestazione dell'**Anteprima**.
+**Giorni personali.** Con **Giorni festivi personali...**, nella stessa sezione, si segnano a mano altri giorni da trattare come festivi, ognuno con un commento facoltativo: 24/12 (vigilia di Natale), 13/10 (compleanno). Nel config stanno in `"personali"`, con le date `MM-GG` di stagioni ed eventi, e valgono **ogni anno**. Come le feste nazionali valgono anche dentro un evento. Non dipendono da **Feste nazionali come festivi**: valgono anche se è spento.
+
+Il nome della festa, o il commento del giorno personale, compare nell'intestazione dell'**Anteprima**.
 
 ### La pila del giorno
 
@@ -578,7 +586,7 @@ Nel log e in **Anteprima** un'ora di pioggia compare come `@pioggia` (o `@tempor
 | Tag                    | Il vocabolario. Rinominare o cancellare un tag lo aggiorna anche in stagioni ed eventi          |
 | Libreria               | Assegna i tag alle immagini                                                                     |
 | **Stagioni ed eventi** | Il grafico dell'anno e le due tabelle. Avvisa sui giorni senza stagione, e ha **Verifica anno** |
-| Feriali / Festivi      | Le regole di base. Mostrano l'orario reale di oggi accanto alle ancore solari. Festivi vale sabato, domenica e le feste nazionali |
+| Feriali / Festivi      | Le regole di base. Mostrano l'orario reale di oggi accanto alle ancore solari. Festivi vale sabato, domenica, le feste nazionali e i giorni festivi personali |
 | Override giorno        | Regole di base per un singolo giorno della settimana                                            |
 | **Anteprima**          | Una data qualsiasi risolta ora per ora, con il motore vero                                      |
 

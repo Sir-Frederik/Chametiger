@@ -590,8 +590,8 @@ class ChametigerEditor(tk.Tk):
             "Le regole di base valgono tutto l'anno, filtrate dalla stagione del giorno.\n"
             "Ordine: fasce degli eventi, fasce della stagione, override del giorno, "
             "poi feriali/festivi. La prima che copre l'ora attuale vince.\n"
-            "Festivi: sabato, domenica e, se attive nelle impostazioni, le feste nazionali "
-            "che nessun evento copre."
+            "Festivi: sabato, domenica, i giorni festivi personali e, se attive nelle "
+            "impostazioni, le feste nazionali."
         )
 
         for key, label in (("weekday", "Feriali"), ("weekend", "Festivi")):
@@ -1122,7 +1122,7 @@ class ImpostazioniTab(tk.Frame):
             paese = "IT"
         self._festivi_var = tk.BooleanVar(value=bool(festivi0.get("attivo")))
 
-        f = self._riquadro(p, "Feste nazionali")
+        f = self._riquadro(p, "Festivi")
         ttk.Checkbutton(
             f,
             text=f"Feste nazionali come festivi ({date_mobili.PAESI_FESTIVI[paese]})",
@@ -1131,16 +1131,31 @@ class ImpostazioniTab(tk.Frame):
         self._nota(
             f,
             'Nelle feste "rosse" (8 dicembre, 25 aprile, Pasquetta...) valgono le '
-            "fasce Festivi e gli override della domenica, come di domenica. Se un evento "
-            "copre il giorno (es. Natale) vince l'evento, come sempre. Accendile solo "
+            "fasce Festivi e gli override della domenica, come di domenica. Anche durante "
+            "un evento: il 25 dicembre si usano le fasce Festivi di Natale. Accendile solo "
             "quando tutti i PC e il telefono sono aggiornati.",
         )
+
+        # Voci {"data", "nota"}: la finestra lavora su una copia, e passano nel
+        # config con le altre impostazioni (scrivi)
+        personali0 = festivi0.get("personali")
+        self._personali = [
+            dict(v)
+            for v in (personali0 if isinstance(personali0, list) else [])
+            if isinstance(v, dict)
+        ]
+        ttk.Button(
+            f, text="Giorni festivi personali...", command=self._apri_personali
+        ).pack(anchor="w", pady=(14, 0))
+        self._personali_lbl = self._nota(f)
+        self._descrivi_personali()
 
         def stato():
             return (
                 self._intervallo_var.get().strip(),
                 self._festivi_var.get(),
                 self._tema_var.get(),
+                json.dumps(self._personali, sort_keys=True),
             )
 
         def scrivi():
@@ -1156,15 +1171,19 @@ class ImpostazioniTab(tk.Frame):
             attivo = bool(self._festivi_var.get())
             vecchio = self.config_data.get("festivi")
             vecchio = vecchio if isinstance(vecchio, dict) else None
-            if vecchio is None and not attivo:
+            if vecchio is None and not attivo and not self._personali:
                 return None  # spente e mai accese: niente chiave nel config
             if (
                 vecchio is None
                 or bool(vecchio.get("attivo")) != attivo
                 or vecchio.get("paese") != paese
+                or (vecchio.get("personali") or []) != self._personali
             ):
                 nuovo = dict(vecchio or {})
                 nuovo.update(attivo=attivo, paese=paese)
+                nuovo.pop("personali", None)
+                if self._personali:
+                    nuovo["personali"] = [dict(v) for v in self._personali]
                 self.config_data["festivi"] = nuovo
             return None
 
@@ -1173,6 +1192,28 @@ class ImpostazioniTab(tk.Frame):
             stato,
             scrivi,
             (self._intervallo_var, self._festivi_var, self._tema_var),
+        )
+
+    def _apri_personali(self):
+        dlg = FestiviPersonaliDialog(self, self._personali)
+        if dlg.result is not None:
+            self._personali = dlg.result
+            self._descrivi_personali()
+            self._segna()
+
+    def _descrivi_personali(self):
+        """Sotto il pulsante, i giorni gia' impostati."""
+        giorni = [
+            gm_leggibile(v.get("data")) + (f" ({v['nota']})" if v.get("nota") else "")
+            for v in self._personali
+        ]
+        self._personali_lbl.config(
+            text=(
+                "Contano come festivi ogni anno: " + ", ".join(giorni) + "."
+                if giorni
+                else "Nessun giorno impostato. Qui puoi segnare ferie, compleanni e altri "
+                "giorni da trattare come festivi, anche durante un evento."
+            )
         )
 
     def _cambia_tema(self, _=None):
@@ -2080,6 +2121,176 @@ class ImpostazioniTab(tk.Frame):
         except Exception as e:
             messagebox.showerror("Avvio con Windows", str(e))
         self._avvio_var.set(motore.is_autostart_enabled())
+
+
+class FestiviPersonaliDialog(tk.Toplevel):
+    """
+    I giorni da trattare come festivi scelti a mano: giorno, mese e un commento
+    facoltativo. Lavora su una copia: `result` e' la lista nuova dopo OK, None
+    con Annulla. In elenco e nei campi le date sono GG/MM, nel config MM-GG
+    come quelle di stagioni ed eventi.
+    """
+
+    def __init__(self, parent, voci: list[dict]):
+        super().__init__(parent)
+        self.title("Chametiger - Giorni festivi personali")
+        self.configure(bg=BG)
+        self.resizable(False, False)
+        self.transient(parent.winfo_toplevel())
+        self.result: list[dict] | None = None
+        self._voci = [dict(v) for v in voci]
+        self._in_modifica: int | None = None
+
+        tk.Label(
+            self,
+            text="In questi giorni valgono le fasce Festivi e gli override della domenica, "
+            "ogni anno, anche durante un evento: a Natale si usano le fasce Festivi di Natale.",
+            bg=BG,
+            fg=FG2,
+            font=("Segoe UI", 9),
+            justify="left",
+            wraplength=600,
+        ).pack(anchor="w", padx=16, pady=(14, 10))
+
+        campi = tk.Frame(self, bg=BG)
+        campi.pack(fill="x", padx=16)
+        self._giorno = tk.StringVar()
+        self._nota = tk.StringVar()
+        for testo, var, larghezza in (
+            ("Giorno (GG/MM)", self._giorno, 7),
+            ("Commento", self._nota, 24),
+        ):
+            tk.Label(campi, text=testo, bg=BG, fg=FG, font=("Segoe UI", 9)).pack(
+                side="left"
+            )
+            campo = tk.Entry(
+                campi,
+                textvariable=var,
+                bg=ENTRY_BG,
+                fg=FG,
+                insertbackground=FG,
+                relief="flat",
+                width=larghezza,
+                font=("Segoe UI", 10),
+            )
+            campo.pack(side="left", padx=(6, 12))
+            campo.bind("<Return>", lambda e: self._aggiungi())
+            if var is self._giorno:
+                self._campo_giorno = campo
+        self._btn_aggiungi = ttk.Button(campi, text="Aggiungi", command=self._aggiungi)
+        self._btn_aggiungi.pack(side="left")
+
+        self._errore = tk.Label(
+            self, bg=BG, fg=DANGER, font=("Segoe UI", 9), anchor="w"
+        )
+        self._errore.pack(fill="x", padx=16, pady=(4, 4))
+
+        tabella = tk.Frame(self, bg=BG)
+        tabella.pack(fill="both", expand=True, padx=16)
+        self._tree = ttk.Treeview(
+            tabella, columns=("giorno", "nota"), show="headings", height=8
+        )
+        for c, t, w in (("giorno", "Giorno", 90), ("nota", "Commento", 340)):
+            self._tree.heading(c, text=t, anchor="w")
+            self._tree.column(c, width=w, anchor="w")
+        sb = ttk.Scrollbar(tabella, orient="vertical", command=self._tree.yview)
+        self._tree.configure(yscrollcommand=sb.set)
+        sb.pack(side="right", fill="y")
+        self._tree.pack(side="left", fill="both", expand=True)
+        self._tree.bind("<Double-1>", lambda e: self._modifica())
+        self._tree.bind("<Delete>", lambda e: self._elimina())
+
+        bar = tk.Frame(self, bg=BG)
+        bar.pack(fill="x", padx=16, pady=12)
+        ttk.Button(bar, text="Modifica", command=self._modifica).pack(side="left")
+        ttk.Button(bar, text="Elimina", command=self._elimina).pack(side="left", padx=6)
+        ttk.Button(bar, text="Annulla", command=self.destroy).pack(side="right")
+        ttk.Button(bar, text="OK", style="Accent.TButton", command=self._ok).pack(
+            side="right", padx=8
+        )
+
+        self._riempi()
+        self._campo_giorno.focus_set()
+        self.bind("<Escape>", lambda e: self.destroy())
+        self.grab_set()
+        self.wait_window()
+
+    def _riempi(self):
+        # In ordine di calendario; una data scritta male nel config va in fondo
+        self._voci.sort(key=lambda v: md_ordinale(v.get("data")) or 9999)
+        self._tree.delete(*self._tree.get_children())
+        for i, v in enumerate(self._voci):
+            self._tree.insert(
+                "",
+                "end",
+                iid=str(i),
+                values=(gm_leggibile(v.get("data")), v.get("nota") or ""),
+            )
+
+    def _fine_modifica(self):
+        self._in_modifica = None
+        self._giorno.set("")
+        self._nota.set("")
+        self._errore.config(text="")
+        self._btn_aggiungi.config(text="Aggiungi")
+
+    def _aggiungi(self) -> bool:
+        """I campi nell'elenco, come voce nuova o al posto di quella in modifica."""
+        data = gm_in_md(self._giorno.get())
+        if data is None:
+            self._errore.config(
+                text="Scrivi il giorno come GG/MM, senza anno: per esempio 24/12."
+            )
+            return False
+        for i, v in enumerate(self._voci):
+            if i != self._in_modifica and md_ordinale(v.get("data")) == md_ordinale(data):
+                self._errore.config(text=f"Il {gm_leggibile(data)} e' gia' in elenco.")
+                return False
+        voce = {"data": data}
+        nota = self._nota.get().strip()
+        if nota:
+            voce["nota"] = nota
+        if self._in_modifica is None:
+            self._voci.append(voce)
+        else:
+            self._voci[self._in_modifica] = voce
+        self._fine_modifica()
+        self._riempi()
+        self._campo_giorno.focus_set()
+        return True
+
+    def _scelta(self) -> int | None:
+        sel = self._tree.selection()
+        return int(sel[0]) if sel else None
+
+    def _modifica(self):
+        i = self._scelta()
+        if i is None:
+            return
+        self._fine_modifica()
+        self._in_modifica = i
+        self._giorno.set(gm_leggibile(self._voci[i].get("data")))
+        self._nota.set(self._voci[i].get("nota") or "")
+        self._btn_aggiungi.config(text="Aggiorna")
+        self._campo_giorno.focus_set()
+
+    def _elimina(self):
+        i = self._scelta()
+        if i is None:
+            return
+        del self._voci[i]
+        # Gli indici sono cambiati: una modifica a meta' non ha piu' la sua voce
+        if self._in_modifica is not None:
+            self._fine_modifica()
+        self._riempi()
+
+    def _ok(self):
+        # Un giorno scritto senza premere Aggiungi conta lo stesso
+        if self._giorno.get().strip() or self._nota.get().strip():
+            if not self._aggiungi():
+                return
+        self.result = self._voci
+        self.destroy()
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -3644,6 +3855,27 @@ def md_breve(s: str) -> str:
     if o is None:
         return str(s)
     return f"{o % 100} {MESI_IT[o // 100 - 1][:3]}"
+
+
+def gm_leggibile(s) -> str:
+    """'12-24' -> '24/12'. Una data relativa a Pasqua, o non valida, resta scritta com'e'."""
+    o = md_ordinale(s)
+    if o is None or date_mobili.e_mobile(s):
+        return str(s or "?").strip()
+    return f"{o % 100:02d}/{o // 100:02d}"
+
+
+def gm_in_md(s: str) -> str | None:
+    """'24/12' (o '24.12') -> '12-24'. None se non e' un giorno valido; Pasqua si accetta com'e'."""
+    s = s.strip()
+    if date_mobili.e_mobile(s):
+        return s.lower()
+    pezzi = s.replace(".", "/").split("/")
+    if len(pezzi) != 2 or not all(p.strip().isdecimal() for p in pezzi):
+        return None
+    giorno, mese = (int(p) for p in pezzi)
+    data = f"{mese:02d}-{giorno:02d}"
+    return data if md_valido(data) else None
 
 
 def md_copre(inizio: int, fine: int, giorno: date) -> bool:

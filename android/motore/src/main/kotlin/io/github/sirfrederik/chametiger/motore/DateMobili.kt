@@ -59,6 +59,9 @@ internal object DateMobili {
     /** Una festa nazionale: data come quelle dei periodi, nome, primo anno in cui vale. */
     private data class Festa(val data: String, val nome: String, val dal: Int = 0)
 
+    /** Il nome di un festivo personale senza nota. */
+    private const val NOME_PERSONALE = "festivo personale"
+
     /** date_mobili.FESTIVI: le feste "rosse" nazionali, per paese. */
     private val FESTIVI = mapOf(
         "IT" to listOf(
@@ -78,6 +81,13 @@ internal object DateMobili {
             Festa("12-26", "Santo Stefano"),
         ),
     )
+
+    /** festivo_personale: la nota del festivo personale di quel giorno, null se non c'e'. */
+    fun festivoPersonale(giorno: LocalDate, personali: List<FestivoPersonale>): String? {
+        val oggi = giorno.monthValue * 100 + giorno.dayOfMonth
+        return personali.firstOrNull { ordinale(it.data, giorno.year) == oggi }
+            ?.let { it.nota.trim().ifEmpty { NOME_PERSONALE } }
+    }
 
     /** Il nome della festa nazionale di quel giorno, null se non e' festivo (o il paese non e' noto). */
     fun festivo(giorno: LocalDate, paese: String = "IT"): String? {

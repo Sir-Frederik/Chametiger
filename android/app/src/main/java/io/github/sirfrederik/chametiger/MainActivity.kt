@@ -233,11 +233,15 @@ private fun SchermataAnteprima(modifier: Modifier = Modifier) {
                 giro++
             }
             Voce(
-                "Festivi nazionali",
+                "Festivi",
                 when (val paese = (stato as? Stato.Pronta)?.anteprima?.paeseFestivi) {
                     null -> "Spenti."
                     else -> "Attivi (${nomePaeseFestivi(paese)})."
-                } + " Si accendono e spengono dall'editor del PC (Impostazioni): stanno nel config, " +
+                } + when (val n = (stato as? Stato.Pronta)?.anteprima?.festiviPersonali ?: 0) {
+                    0 -> ""
+                    1 -> " Più 1 giorno personale."
+                    else -> " Più $n giorni personali."
+                } + " Si impostano dall'editor del PC (Impostazioni): stanno nel config, " +
                     "così valgono uguali su tutti i dispositivi.",
             )
             Anticipo(context, abilitato = !occupato) { esegui { it.giro() } }

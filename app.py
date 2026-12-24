@@ -429,26 +429,31 @@ def strati_del_giorno(config: dict, giorno: date) -> list[dict]:
 
 def festivo_del_giorno(config: dict, giorno: date) -> str | None:
     """
-    Il nome della festa nazionale di quel giorno, se config["festivi"] e' attivo.
-    None anche quando un evento copre il giorno: l'evento vince sul festivo, e
-    il giorno resta quello che e' (feriale o weekend), come senza festivi.
+    Il nome del festivo di quel giorno: uno personale (config["festivi"]
+    ["personali"]) o una festa nazionale, se config["festivi"] e' attivo.
+
+    Valgono tutti anche dentro un evento, che nei festivi usa le sue fasce
+    Festivi: il 25 dicembre prende quelle di Natale. I personali valgono anche
+    con le feste nazionali spente.
 
     Senza la chiave i festivi sono spenti: i config vecchi danno le stesse
     immagini di prima.
     """
     impostazioni = config.get("festivi")
-    if not isinstance(impostazioni, dict) or not impostazioni.get("attivo"):
+    if not isinstance(impostazioni, dict):
         return None
-    nome = date_mobili.festivo(giorno, str(impostazioni.get("paese") or "IT"))
-    if nome is None or eventi_attivi(config, giorno):
+    personale = date_mobili.festivo_personale(giorno, impostazioni.get("personali"))
+    if personale is not None:
+        return personale
+    if not impostazioni.get("attivo"):
         return None
-    return nome
+    return date_mobili.festivo(giorno, str(impostazioni.get("paese") or "IT"))
 
 
 def nome_del_giorno(config: dict, giorno: date) -> str:
     """
-    Il giorno della settimana per le regole: un festivo senza evento conta come
-    domenica, quindi fasce del weekend e override della domenica.
+    Il giorno della settimana per le regole: un festivo, nazionale o personale,
+    conta come domenica, quindi fasce del weekend e override della domenica.
     """
     if festivo_del_giorno(config, giorno) is not None:
         return "sunday"
@@ -1316,7 +1321,7 @@ def _regole_del_giorno(config: dict, giorno: date) -> list[tuple[dict, str, int,
       1. fasce dello strato, override del giorno
       2. fasce dello strato, feriali / weekend
       3. fasce dello strato, ripiego su feriali quando il weekend non copre
-    I festivi senza evento contano come domenica (nome_del_giorno).
+    I festivi contano come domenica (nome_del_giorno).
     E in fondo le regole di base, con la stessa sequenza, filtrate dalla
     stagione. Un evento quindi cambia solo le ore che copre con le sue fasce:
     nelle altre si scende allo strato sotto, fino alla stagione.
