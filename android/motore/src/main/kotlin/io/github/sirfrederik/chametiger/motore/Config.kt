@@ -23,8 +23,8 @@ const val FONTE_MET_NORWAY = "met_norway"
 const val FONTE_OPEN_METEO = "open_meteo"
 /** I mm in un'ora da cui Open-Meteo conta come pioggia, come meteo.DEFAULT_SOGLIA_MM. */
 const val DEFAULT_SOGLIA_MM = 1.0
-/** La copertura del cielo (%) da cui Open-Meteo conta come nuvoloso, come meteo.DEFAULT_SOGLIA_NUVOLE. */
-const val DEFAULT_SOGLIA_NUVOLE = 90.0
+/** La copertura di nubi basse e medie (%) da cui il cielo conta come nuvoloso, come meteo.DEFAULT_SOGLIA_NUVOLE. */
+const val DEFAULT_SOGLIA_NUVOLE = 80.0
 /**
  * Nelle prime ore nuvolose di fila, la probabilita' (%) che una finestra peschi
  * solo fra le immagini di nuvole, come meteo.DEFAULT_PRIORITA_NUVOLE.
@@ -119,7 +119,7 @@ data class Config(
     val meteoFonte: String = FONTE_MET_NORWAY,
     /** meteo.soglia_mm: vale solo per Open-Meteo. */
     val meteoSogliaMm: Double = DEFAULT_SOGLIA_MM,
-    /** meteo.soglia_nuvole: vale solo per Open-Meteo. */
+    /** meteo.soglia_nuvole: vale per tutte e due le fonti. */
     val meteoSogliaNuvole: Double = DEFAULT_SOGLIA_NUVOLE,
     /** meteo.priorita_nuvole: una percentuale per ora nuvolosa di fila; vuota, nessuna priorita'. */
     val meteoPrioritaNuvole: List<Int> = DEFAULT_PRIORITA_NUVOLE,
