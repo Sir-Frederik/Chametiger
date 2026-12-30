@@ -129,8 +129,8 @@ def prepara() -> dict[str, dict]:
     # Il coperto con gli strati: velo di nubi alte, basse fitte, basse e medie
     # che insieme passano la soglia, appena sotto, un solo strato, nessuno
     strati = [
-        ("cloudy", 16.4, 0.0), ("cloudy", 95.0, 0.0), ("cloudy", 60.0, 80.0), ("cloudy", 89.9, 0.0),
-        ("cloudy", None, 95.0), ("cloudy", None, None), ("lightrain", 0.0, 0.0), ("cloudy_night", 90.0, 0.0),
+        ("cloudy", 16.4, 0.0), ("cloudy", 95.0, 0.0), ("cloudy", 60.0, 80.0), ("cloudy", 79.9, 0.0),
+        ("cloudy", None, 95.0), ("cloudy", None, None), ("lightrain", 0.0, 0.0), ("cloudy_night", 80.0, 0.0),
         ("partlycloudy_day", 99.0, 99.0), ("rain", 5.0, 0.0), ("cloudy", 50.0, 50.0), ("cloudy", 75.0, 60.0),
     ]
     passi = [(t, *s) for t, s in zip(ore_utc(datetime(2027, 6, 10, 6, tzinfo=timezone.utc), len(strati)), strati)]
@@ -156,7 +156,7 @@ def risposte_open_meteo() -> dict[str, dict]:
     da = datetime(2027, 3, 27, 18, tzinfo=timezone.utc)
     mm = [0.0, 0.4, 0.5, 3.6, None, 0.1, 0.0, 1.2, 0.49, 0.0, 2.0, 0.0, 0.3, None, 0.0, 0.6, 0.0, 0.0]
     codici = [3, 61, 61, 63, None, 95, 2, None, 51, 96, 65, 99, 3, 95, 1, 61, 94, 0]
-    basse = [10, 95, 100, 20, 100, 0, 90, 89, None, 100, 30, 60, 100, 100, 91, 0, None, 50]
+    basse = [10, 95, 100, 20, 100, 0, 80, 79, None, 100, 30, 60, 100, 100, 79, 0, None, 50]
     medie = [0, 0, 0, 0, 40, 0, 0, 10, 95, None, 30, 80, 0, 0, 0, 0, None, 50]
     return {
         "om_reale.json": json.loads((USCITA / "om_reale.json").read_text(encoding="utf-8")),

@@ -90,7 +90,7 @@ class MeteoTest {
                 "longitude": 14.3414, "meteo": {"attivo": true, "aggiorna_ore": 5, "fonte": "open_meteo"}}""",
         )
         assertEquals(1.0, openMeteo.meteoSogliaMm, 0.0)
-        assertEquals(90.0, openMeteo.meteoSogliaNuvole, 0.0)
+        assertEquals(80.0, openMeteo.meteoSogliaNuvole, 0.0)
         assertEquals("met_norway", config.meteoFonte)
         val adesso = LocalDateTime.of(2027, 3, 27, 20, 30)
         val rete = ReteFinta(risorsa("om_casi.json"))

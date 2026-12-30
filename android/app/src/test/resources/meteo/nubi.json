@@ -63,7 +63,7 @@
      "instant": {
       "details": {
        "air_temperature": 15.0,
-       "cloud_area_fraction_low": 89.9,
+       "cloud_area_fraction_low": 79.9,
        "cloud_area_fraction_medium": 0.0
       }
      },
@@ -132,7 +132,7 @@
      "instant": {
       "details": {
        "air_temperature": 15.0,
-       "cloud_area_fraction_low": 90.0,
+       "cloud_area_fraction_low": 80.0,
        "cloud_area_fraction_medium": 0.0
       }
      },

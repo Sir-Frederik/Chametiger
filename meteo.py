@@ -87,7 +87,7 @@ DEFAULT_SOGLIA_MM = 1
 # copertura del cielo non lo dice.
 PIOGGIA_LEGGERA_MM = 0.1
 # Copertura di nubi basse e medie (%) da cui il cielo conta come nuvoloso.
-DEFAULT_SOGLIA_NUVOLE = 90
+DEFAULT_SOGLIA_NUVOLE = 80
 # Nelle prime ore nuvolose di fila, la probabilita' (%) che una finestra peschi
 # solo fra le immagini di nuvole: la prima ora, la seconda, la terza. Dopo, il
 # pool e' quello misto.
